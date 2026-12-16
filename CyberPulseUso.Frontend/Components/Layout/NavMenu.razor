@@ -3,25 +3,38 @@
     <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">@Localizer["Home"]</MudNavLink>
     <AuthorizeView Roles="SAdm,Admi">
         <Authorized>
-
             <MudNavGroup Title="@Localizer["Setting"]" Icon="@Icons.Material.Filled.Settings" Expanded="false">
                 <MudNavLink Href="users" Icon="@Icons.Material.Filled.People" IconColor="Color.Success"> @Localizer["Users"]</MudNavLink>
                 <MudDivider Class="my-2" DividerType="DividerType.Middle" />
                 <MudNavLink Href="Categories" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Category"> @Localizer["Categories"]</MudNavLink>
-                <MudNavLink Href="groups" Icon="@Icons.Material.Filled.Group" IconColor="Color.Primary"> @Localizer["Groups"]</MudNavLink>
-                <MudNavLink Href="charges" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.CreditCard" IconColor="Color.Info"> @Localizer["Charges"]</MudNavLink>
+
+                <MudNavGroup Title="@Localizer["Groups"]" Icon="@Icons.Material.Filled.GroupWork" Expanded="false">
+                    <MudNavLink Href="groups" Icon="@Icons.Material.Filled.GroupWork" IconColor="Color.Primary"> @Localizer["Contractors"]</MudNavLink>
+                    <MudNavLink Href="directgroups" Icon="@Icons.Material.Filled.DirectionsWalk" IconColor="Color.Warning"> @Localizer["Directs"]</MudNavLink>
+                </MudNavGroup>
+
+                <MudNavLink Href="chargeTypes" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Bolt" IconColor="Color.Info"> @Localizer["ChargeTypes"]</MudNavLink>
+                <MudNavLink Href="charges" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Toll" IconColor="Color.Info"> @Localizer["Charges"]</MudNavLink>
+
                 <MudDivider Class="my-2" DividerType="DividerType.Middle" />
                 <MudNavLink Href="conventions" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.CreditCard" IconColor="Color.Warning"> @Localizer["Convention"]</MudNavLink>
                 <MudNavLink Href="ConventionValues" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Cottage" IconColor="Color.Primary"> @Localizer["ConventionValues"]</MudNavLink>
-                <MudDivider Class="my-2" DividerType="DividerType.Middle" />
-                <MudNavLink Href="laborremunerationparameterss" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Crib" IconColor="Color.Success"> @Localizer["LaborRemunerationParameterss"]</MudNavLink>
 
-                <MudNavLink Href="laborremunerationparametersvalues" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.FoodBank" IconColor="Color.Secondary"> @Localizer["LaborRemunerationParametersValue"]</MudNavLink>
-                <MudNavLink Href="payrollconcepts" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Approval" IconColor="Color.Warning"> @Localizer["PayrollConcepts"]</MudNavLink>
-                <MudNavLink Href="laborremunerationparametersothervalues" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.FoodBank" IconColor="Color.Secondary"> @Localizer["laborremunerationparametersothervalues"]</MudNavLink>
+                <MudDivider Class="my-2" DividerType="DividerType.Middle" />
+                <MudNavGroup Title="@Localizer["Contractors"]" Icon="@Icons.Material.Filled.GroupWork" Expanded="false">
+                    <MudNavLink Href="laborremunerationparameterss" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Crib" IconColor="Color.Success"> @Localizer["LaborRemunerationParameterss"]</MudNavLink>
+                    <MudNavLink Href="laborremunerationparametersvalues" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.FoodBank" IconColor="Color.Secondary"> @Localizer["LaborRemunerationParametersValue"]</MudNavLink>
+                    <MudNavLink Href="payrollconcepts" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Approval" IconColor="Color.Warning"> @Localizer["PayrollConcepts"]</MudNavLink>
+                    <MudNavLink Href="laborremunerationparametersothervalues" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.FoodBank" IconColor="Color.Secondary"> @Localizer["laborremunerationparametersothervalues"]</MudNavLink>
+                </MudNavGroup>
+                <MudNavGroup Title="@Localizer["Directs"]" Icon="@Icons.Material.Filled.DirectionsWalk" Expanded="false">
+                    <MudNavLink Href="directlrps" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Crib" IconColor="Color.Success"> @Localizer["LaborRemunerationParameterss"]</MudNavLink>
+                    <MudNavLink Href="directlrpvs" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Crib" IconColor="Color.Secondary"> @Localizer["LaborRemunerationParametersValue"]</MudNavLink>
+                    <MudNavLink Href="directpayrollconcepts" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Approval" IconColor="Color.Warning"> @Localizer["PayrollConcepts"]</MudNavLink>
+                </MudNavGroup>
              </MudNavGroup>
 
-             <MudNavGroup Title="@Localizer["Reports"]" Icon="@Icons.Material.Filled.Settings" Expanded="false">
+             <MudNavGroup Title="@Localizer["Reports"]" Icon="@Icons.Material.Filled.Report" IconColor="Color.Success" Expanded="false">
 
                 <MudNavLink Href="laborremunerationreport"
                             Match="NavLinkMatch.Prefix"
@@ -48,6 +61,15 @@
             <MudNavGroup Title="@Localizer["Processes"]" Expanded="false" Icon="@Icons.Material.Filled.Memory">
                 <MudNavLink Href="payrollsettlements" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Approval" IconColor="Color.Warning"> @Localizer["Payrollsettlements"]</MudNavLink>
 
+                <MudNavLink Href="normatives" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.AccountTree" IconColor="Color.Success">Visor Doc Normativos</MudNavLink>
+            </MudNavGroup>
+        </Authorized>
+    </AuthorizeView>
+
+    <AuthorizeView Roles="SAdm,Admi,Dire">
+        <Authorized>
+            <MudNavGroup Title="@Localizer["Processes"]" Expanded="false" Icon="@Icons.Material.Filled.Memory">
+                <MudNavLink Href="directpayrollsettlements" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Approval" IconColor="Color.Primary"> @Localizer["Payrollsettlements"]</MudNavLink>
                 <MudNavLink Href="normatives" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.AccountTree" IconColor="Color.Success">Visor Doc Normativos</MudNavLink>
             </MudNavGroup>
         </Authorized>

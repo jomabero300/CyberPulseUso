@@ -13,6 +13,7 @@ public interface IChargeRepository
     Task<ActionResponse<Charge>> GetAsync(int id);
     Task<ActionResponse<IEnumerable<Charge>>> GetAsync(PaginationDTO pagination);
     Task<IEnumerable<Charge>> GetComboAsync();
+    Task<IEnumerable<Charge>> GetComboAsync(bool IndiEst);
     Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination);
     Task<ActionResponse<Charge>> UpdateAsync(ChargeDTO entity);
 }

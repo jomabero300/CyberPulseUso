@@ -91,6 +91,7 @@ public class LaborRemunerationParametersOtherValueRepository : GenericRepository
             //    .Set<LaborRemunerationParametersOtherValue>()
             //    .Where(x => x.StatuId == 1 && !excludedIds.Contains(x.Id))
             //    .ToListAsync();
+
             var currentRecords = await _context
                 .Set<LaborRemunerationParametersOtherValue>()
                 .Where(x => x.StatuId == 1)

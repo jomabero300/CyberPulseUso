@@ -1,9 +1,6 @@
-using CyberPulseUso.Backend.Controllers.Gene;
 using CyberPulseUso.Backend.UnitsOfWork.Interfaces;
 using CyberPulseUso.Backend.UnitsOfWork.Interfaces.Gene;
 using CyberPulseUso.Shared.Entities.Gene;
-using CyberPulseUso.Shared.EntitiesDTO;
-using CyberPulseUso.Shared.EntitiesDTO.Gene;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -22,8 +19,6 @@ public class NeighborhoodsController : GenericController<Neighborhood>
     {
         _modelUnitOfWork = modelUnitOfWork;
     }
-
-
 
     [AllowAnonymous]
     [HttpGet("Combo")]

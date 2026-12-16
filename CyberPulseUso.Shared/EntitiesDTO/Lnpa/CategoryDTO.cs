@@ -7,6 +7,7 @@ namespace CyberPulseUso.Shared.EntitiesDTO.Lnpa;
 public class CategoryDTO
 {
     public int Id { get; set; }
+
     [Display(Name = "Name", ResourceType = typeof(Literals))]
     [MaxLength(100, ErrorMessageResourceName = "MaxLength", ErrorMessageResourceType = typeof(Literals))]
     [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]

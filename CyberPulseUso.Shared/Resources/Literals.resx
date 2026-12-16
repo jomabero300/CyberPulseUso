@@ -1006,4 +1006,31 @@
   <data name="LaborRemunerationParametersValues" xml:space="preserve">
     <value>Remunerations Value</value>
   </data>
+  <data name="ChargeType" xml:space="preserve">
+    <value>Charge Type</value>
+  </data>
+  <data name="ChargeTypes" xml:space="preserve">
+    <value>Charge Types</value>
+  </data>
+  <data name="SelectAChargeType" xml:space="preserve">
+    <value>--Select a Charge Type--</value>
+  </data>
+  <data name="DirectGroups" xml:space="preserve">
+    <value>Direct Groups</value>
+  </data>
+  <data name="Contractors" xml:space="preserve">
+    <value>Contractors</value>
+  </data>
+  <data name="Directs" xml:space="preserve">
+    <value>Directs</value>
+  </data>
+  <data name="Dire" xml:space="preserve">
+    <value>Direct</value>
+  </data>
+  <data name="CargeType" xml:space="preserve">
+    <value>Carge Type</value>
+  </data>
+  <data name="Settlement" xml:space="preserve">
+    <value>Settlement</value>
+  </data>
 </root>

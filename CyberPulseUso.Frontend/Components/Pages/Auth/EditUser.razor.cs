@@ -3,7 +3,7 @@ using CyberPulseUso.Frontend.Services;
 using CyberPulseUso.Shared.Entities.Gene;
 using CyberPulseUso.Shared.Entities.Lnpa;
 using CyberPulseUso.Shared.EntitiesDTO.Gene;
-using CyberPulseUso.Shared.EntitiesDTO.Lnpa;
+using CyberPulseUso.Shared.Enums;
 using CyberPulseUso.Shared.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components;
@@ -23,6 +23,8 @@ public partial class EditUser
     private Country selectedCountry = new();
     private List<Charge>? charges;
     private Charge selectedCharge = new();
+    private List<DirectGroup>? directGroups;
+    private DirectGroup selectedDirectGroup = new();
 
     [Inject] private NavigationManager NavigationManager { get; set; } = null!;
     [Inject] private IDialogService DialogService { get; set; } = null!;
@@ -36,10 +38,18 @@ public partial class EditUser
         await LoadUserAsync();
         await LoadCountiesAsync();
         await LoadChargesAsync();
-
+        if(user!.UserType==UserType.Dire)
+        {
+            await LoadDirectGroupAsync();
+            if(user.DirectGroupId!=null)
+            {
+                selectedDirectGroup=directGroups!.FirstOrDefault(x=>x.Id==user.DirectGroupId)!;
+                user.DirectGroup = selectedDirectGroup;
+            }
+        }
         selectedCountry = user!.Country!;
 
-        if(user.ChargeId != null)
+        if (user.ChargeId != null)
         {
             selectedCharge = charges!.FirstOrDefault(x => x.Id == user.ChargeId)!;
             //user.Charge = selectedCharge;
@@ -52,6 +62,42 @@ public partial class EditUser
             user.Photo = null;
         }
     }
+
+    private async Task LoadDirectGroupAsync()
+    {
+        var responseHttp = await repository.GetAsync<List<DirectGroup>>("/api/directgroups/combo");
+
+        if (responseHttp.Error)
+        {
+            var message = await responseHttp.GetErrorMessageAsync();
+            Snackbar.Add(Localizer[message!], Severity.Error);
+            return;
+        }
+
+        directGroups = responseHttp.Response;
+
+    }
+    private void DirectGroupChanged(DirectGroup DirectGroups)
+    {
+        selectedDirectGroup = DirectGroups;
+        user!.DirectGroupId = DirectGroups.Id;
+        user.DirectGroup = DirectGroups;
+    }
+    private async Task<IEnumerable<DirectGroup>> SearchDirectGroups(string searchText, CancellationToken cancellationToken)
+    {
+        await Task.Delay(5);
+
+        if (string.IsNullOrWhiteSpace(searchText))
+        {
+            return directGroups!;
+        }
+
+        return directGroups!
+            .Where(c => c.Name!.Contains(searchText, StringComparison.InvariantCultureIgnoreCase))
+            .ToList();
+    }
+
+
     private void ShowModal()
     {
         var closeOnEscapeKey = new DialogOptions() { CloseOnEscapeKey = true };
@@ -164,7 +210,7 @@ public partial class EditUser
 
         //var responseHttp = await repository.PutAsync<User, TokenDTO>("/api/accounts", user!);
 
-        var responseHttp = await repository.PutAsync<User, TokenDTO>($"/api/accounts?rememberMe={LoginService.RememberMe.ToString().ToLowerInvariant()}",user!);
+        var responseHttp = await repository.PutAsync<User, TokenDTO>($"/api/accounts?rememberMe={LoginService.RememberMe.ToString().ToLowerInvariant()}", user!);
 
 
         if (responseHttp.Error)
@@ -180,7 +226,7 @@ public partial class EditUser
 
         NavigationManager.NavigateTo("/");
     }
-    
+
     private void ReturnAction()
     {
         NavigationManager.NavigateTo("/");

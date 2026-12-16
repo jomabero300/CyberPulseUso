@@ -1,0 +1,13 @@
+﻿@if (directPayrollConceptDTO is null)
+{
+	<Loading />
+}
+else
+{
+	<MudDialog>
+		<DialogContent>
+			<DirectPayrollConceptForm @ref="DirectPayrollConceptFormRef" DirectPayrollConceptDTO="directPayrollConceptDTO" OnValidSubmit="EditAsync" ReturnAction="Return" />
+		</DialogContent>
+	</MudDialog>
+}
+

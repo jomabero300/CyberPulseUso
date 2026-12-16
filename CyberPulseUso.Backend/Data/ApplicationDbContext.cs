@@ -2,7 +2,6 @@ using CyberPulseUso.Shared.Entities.Gene;
 using CyberPulseUso.Shared.Entities.Lnpa;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Group = CyberPulseUso.Shared.Entities.Lnpa.Group;
 namespace CyberPulseUso.Backend.Data;
 
 public class ApplicationDbContext : IdentityDbContext<User>
@@ -22,8 +21,15 @@ public class ApplicationDbContext : IdentityDbContext<User>
     public DbSet<LogAuditoria> LogAuditorias { get; set; }
     public DbSet<Category> Categories { get; set; }
     public DbSet<Charge> Charges { get; set; }
+    public DbSet<ChargeType> ChargeTypes { get; set; }
     public DbSet<Convention> Conventions { get; set; }
     public DbSet<ConventionValue> ConventionValues { get; set; }
+    public DbSet<DirectGroup> DirectGroups { get; set; }
+    public DbSet<DirectLRP> DirectLRPs { get; set; }
+    public DbSet<DirectLRPOV> DirectLRPOVs { get; set; }
+    public DbSet<DirectLRPV> DirectLRPVs { get; set; }
+    public DbSet<DirectPayrollConcept> DirectPayrollConcepts { get; set; }
+    public DbSet<DirectPayrollSettlement> DirectPayrollSettlements { get; set; }
     public DbSet<Group> Groups { get; set; }
     public DbSet<LaborRemunerationParameters> LaborRemunerationParameterses { get; set; }
     public DbSet<LaborRemunerationParametersValue> LaborRemunerationParametersValues { get; set; }
@@ -98,20 +104,32 @@ public class ApplicationDbContext : IdentityDbContext<User>
             .HasIndex(x => x.Name)
             .IsUnique();
 
-        builder.Entity<Convention>()
-            .HasIndex(x => x.Name)
-            .IsUnique();
-
-        builder.Entity<LaborRemunerationParameters>()
-            .HasIndex(x => x.Name)
-            .IsUnique();
-
         builder.Entity<Charge>()
             .HasIndex(x => new { x.GroupId, x.Name })
             .IsUnique();
 
+        builder.Entity<ChargeType>()
+            .HasIndex(x => x.Name )
+            .IsUnique();
+
+        builder.Entity<Convention>()
+            .HasIndex(x => x.Name)
+            .IsUnique();
+
+        builder.Entity<DirectGroup>()
+            .HasIndex(x => x.Name)
+            .IsUnique();
+
+        builder.Entity<DirectLRP>()
+            .HasIndex(x => x.Name)
+            .IsUnique();
+
         builder.Entity<Group>()
             .HasIndex(x => new { x.CategoryId, x.Name })
+            .IsUnique();
+
+        builder.Entity<LaborRemunerationParameters>()
+            .HasIndex(x => x.Name)
             .IsUnique();
 
         builder.Entity<Normative>(entity =>

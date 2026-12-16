@@ -1,4 +1,3 @@
-using CyberPulseUso.Backend.Controllers.Gene;
 using CyberPulseUso.Backend.UnitsOfWork.Interfaces;
 using CyberPulseUso.Backend.UnitsOfWork.Interfaces.Gene;
 using CyberPulseUso.Shared.Entities.Gene;

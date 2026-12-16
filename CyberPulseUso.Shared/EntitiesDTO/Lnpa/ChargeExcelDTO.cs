@@ -6,5 +6,5 @@ public class ChargeExcelDTO
     public string? Cargo { get; set; }
     public string? Grupo { get; set; }
     public string? Estado { get; set; }
-
+    public string? CargoTipo { get; set; }
 }

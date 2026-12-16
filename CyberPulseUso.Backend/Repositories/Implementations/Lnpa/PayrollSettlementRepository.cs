@@ -50,149 +50,8 @@ public class PayrollSettlementRepository : GenericRepository<PayrollSettlement>,
         }
     }
 
-    //public override async Task<ActionResponse<IEnumerable<PayrollSettlement>>> GetAsync(PaginationDTO pagination)
-    //{
-    //    if (!string.IsNullOrWhiteSpace(pagination.Email))
-    //    {
-    //        var queryable = _context.PayrollSettlements
-    //            .AsNoTracking()
-    //            .Where(x => x.UserId == pagination.Email);
-
-    //        if (!string.IsNullOrWhiteSpace(pagination.Filter))
-    //        {
-    //            var filter = pagination.Filter.Trim();
-
-    //            if (DateTime.TryParse(filter, out DateTime date))
-    //            {
-    //                // Si es una fecha, busca exclusivamente por fecha.
-    //                var startDate = date.Date;
-    //                var endDate = startDate.AddDays(1);
-
-    //                queryable = queryable.Where(x =>
-    //                    x.Date >= startDate &&
-    //                    x.Date < endDate);
-    //            }
-    //            else
-    //            {
-    //                // Si no es una fecha, busca por cargo, nombre o apellido.
-    //                var search = filter.ToLower();
-
-    //                queryable = queryable.Where(x =>
-    //                    (x.Charge != null &&
-    //                     x.Charge.Name != null &&
-    //                     x.Charge.Name.ToLower().Contains(search)) ||
-
-    //                    (x.User != null &&
-    //                     x.User.FirstName != null &&
-    //                     x.User.FirstName.ToLower().Contains(search)) ||
-
-    //                    (x.User != null &&
-    //                     x.User.LastName != null &&
-    //                     x.User.LastName.ToLower().Contains(search))
-    //                );
-    //            }
-    //        }
-
-    //        var result = await queryable
-    //            .GroupBy(x => new { x.Date, x.ChargeId })
-    //            .Select(g => new PayrollSettlement
-    //            {
-    //                Id = 0,
-    //                Date = g.Key.Date,
-    //                UserId = g.First().UserId,
-    //                ChargeId = g.Key.ChargeId,
-    //                PayrollConceptId = 0,
-    //                Amount = 0,
-    //                UnitValue = 0,
-    //                AccruedValue = g.Sum(p => p.AccruedValue),
-    //                DeductedValue = g.Sum(p => p.DeductedValue),
-    //                Charge = g.First().Charge,
-    //                User = g.First().User
-    //            })
-    //            .OrderBy(x => x.Date)
-    //            .ToListAsync();
-
-    //        return new ActionResponse<IEnumerable<PayrollSettlement>>
-    //        {
-    //            WasSuccess = true,
-    //            Result = result
-    //        };
-
-    //    }
-    //    else
-    //    {
-    //        var queryable = _context.PayrollSettlements
-    //            .AsNoTracking()
-    //            .Include(x => x.User)
-    //            .Include(x => x.Charge)
-    //            .AsQueryable();
-
-    //        if (!string.IsNullOrWhiteSpace(pagination.Filter))
-    //        {
-    //            var filter = pagination.Filter.Trim();
-
-    //            if (DateTime.TryParse(filter, out DateTime date))
-    //            {
-    //                // Buscar exclusivamente por fecha.
-    //                var startDate = date.Date;
-    //                var endDate = startDate.AddDays(1);
-
-    //                queryable = queryable.Where(x =>
-    //                    x.Date >= startDate &&
-    //                    x.Date < endDate);
-    //            }
-    //            else
-    //            {
-    //                // Buscar exclusivamente por nombre del cargo.
-    //                var search = filter.ToLower();
-
-    //                queryable = queryable.Where(x =>
-    //                    (x.Charge != null &&
-    //                    x.Charge.Name != null &&
-    //                    x.Charge.Name.ToLower().Contains(search)) ||
-
-    //                    (x.User != null &&
-    //                     x.User.FirstName != null &&
-    //                     x.User.FirstName.ToLower().Contains(search)) ||
-
-    //                    (x.User != null &&
-    //                     x.User.LastName != null &&
-    //                     x.User.LastName.ToLower().Contains(search))
-    //                );
-    //            }
-    //        }
-
-    //        var result = await queryable
-    //            .GroupBy(x => new { x.Date, x.ChargeId })
-    //            .Select(g => new PayrollSettlement
-    //            {
-    //                Id = 0,
-    //                Date = g.Key.Date,
-    //                UserId = g.First().UserId,
-    //                ChargeId = g.Key.ChargeId,
-    //                PayrollConceptId = 0,
-    //                Amount = 0,
-    //                UnitValue = 0,
-    //                AccruedValue = g.Sum(p => p.AccruedValue),
-    //                DeductedValue = g.Sum(p => p.DeductedValue),
-    //                Charge = g.First().Charge,
-    //                User = g.First().User
-    //            })
-    //            .OrderBy(x => x.Date)
-    //            .ToListAsync();
-
-    //        return new ActionResponse<IEnumerable<PayrollSettlement>>
-    //        {
-    //            WasSuccess = true,
-    //            Result = result
-    //        };
-
-    //    }
-    //}
-
     public override async Task<ActionResponse<IEnumerable<PayrollSettlement>>> GetAsync(PaginationDTO pagination)
     {
-        var stopwatch = Stopwatch.StartNew();
         var query = GetGroupedQuery(pagination);
 
         query = query
@@ -203,11 +62,6 @@ public class PayrollSettlementRepository : GenericRepository<PayrollSettlement>,
         var result = await query
             .Paginate(pagination)
             .ToListAsync();
-
-        stopwatch.Stop();
-
-        Console.WriteLine(
-            $"PayrollSettlement GetAsync: {stopwatch.ElapsedMilliseconds} ms");
 
         return new ActionResponse<IEnumerable<PayrollSettlement>>
         {
@@ -245,66 +99,14 @@ public class PayrollSettlementRepository : GenericRepository<PayrollSettlement>,
             .OrderBy(x => x.Id).ToListAsync();
     }
 
-    //public async Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination)
-    //{
-    //    //DateTime Fecha = DateTime.Parse(pagination.Filter!);
-
-    //    if (!string.IsNullOrWhiteSpace(pagination.Email))
-    //    {
-    //        var queryable = !string.IsNullOrWhiteSpace(pagination.Filter) ?
-    //                                _context.PayrollSettlements
-    //                                            .AsNoTracking()
-    //                                            .Where(x => x.UserId == pagination.Email && x.Charge!.Name!.Contains(pagination.Filter))
-    //                                            .GroupBy(x => new { x.Date, x.ChargeId })
-    //                                            .Select(g => g.Sum(p => (decimal?)p.AccruedValue) - g.Sum(p => (decimal?)p.DeductedValue))
-    //                                            .AsQueryable() :
-    //                                _context.PayrollSettlements
-    //                                            .AsNoTracking()
-    //                                            .Where(x => x.UserId == pagination.Email)
-    //                                            .GroupBy(x => new { x.Date, x.ChargeId })
-    //                                            .Select(g => g.Sum(p => (decimal?)p.AccruedValue) - g.Sum(p => (decimal?)p.DeductedValue))
-    //                                            .AsQueryable();
-    //        int count = await queryable.CountAsync();
-    //        return new ActionResponse<int>
-    //        {
-    //            WasSuccess = true,
-    //            Result = count
-    //        };
-    //    }
-    //    else
-    //    {
-    //        var queryable = !string.IsNullOrWhiteSpace(pagination.Filter) ?
-    //                                _context.PayrollSettlements
-    //                                            .AsNoTracking()
-    //                                            .Where(x=>x.Charge!.Name!.Contains(pagination.Filter))
-    //                                            .GroupBy(x => new { x.Date, x.ChargeId })
-    //                                            .Select(g => g.Sum(p => (decimal?)p.AccruedValue) - g.Sum(p => (decimal?)p.DeductedValue))
-    //                                            .AsQueryable() :
-    //                                _context.PayrollSettlements
-    //                                            .AsNoTracking()
-    //                                            .GroupBy(x => new { x.Date, x.ChargeId })
-    //                                            .Select(g => g.Sum(p => (decimal?)p.AccruedValue) - g.Sum(p => (decimal?)p.DeductedValue))
-    //                                            .AsQueryable();
-    //        int count = await queryable.CountAsync();
-    //        return new ActionResponse<int>
-    //        {
-    //            WasSuccess = true,
-    //            Result = count
-    //        };
-    //    }
-    //}
 
     public async Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination)
     {
-        var stopwatch = Stopwatch.StartNew();
 
         var query = GetGroupedQuery(pagination);
 
         var totalRecords = await query.CountAsync();
-        stopwatch.Stop();
 
-        Console.WriteLine(
-            $"PayrollSettlement GetTotalRecordsAsync: {stopwatch.ElapsedMilliseconds} ms");
         return new ActionResponse<int>
         {
             WasSuccess = true,

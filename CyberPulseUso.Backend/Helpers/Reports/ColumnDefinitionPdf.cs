@@ -19,4 +19,3 @@ public class ColumnDefinitionPdf<T>
     /// <summary>Alineación del encabezado. Si null usa Align.</summary>
     public TextAlign? HeaderAlign { get; set; }
 }
-

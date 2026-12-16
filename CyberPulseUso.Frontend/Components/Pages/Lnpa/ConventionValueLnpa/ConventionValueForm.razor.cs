@@ -67,7 +67,6 @@ public partial class ConventionValueForm
         loading = false;
     }
 
-
     private async Task OnBeforeInternalNavigation(LocationChangingContext context)
     {
         var formwasEditad = editContext.IsModified();

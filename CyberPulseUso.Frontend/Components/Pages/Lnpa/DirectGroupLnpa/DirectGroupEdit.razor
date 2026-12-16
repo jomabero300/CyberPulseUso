@@ -1,0 +1,14 @@
+﻿@if (directGroupDTO is null)
+{
+    <Loading />
+}
+else
+{
+    <MudDialog>
+        <DialogContent>
+            <DirectGroupForm @ref="directGroupFormRef" directGroupDTO="directGroupDTO" OnValidSubmit="EditAsync" ReturnAction="Return" />
+        </DialogContent>
+    </MudDialog>
+}
+
+

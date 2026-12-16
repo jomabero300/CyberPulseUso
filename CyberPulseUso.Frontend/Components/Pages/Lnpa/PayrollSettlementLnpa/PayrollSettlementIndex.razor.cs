@@ -38,6 +38,7 @@ public partial class PayrollSettlementIndex
     protected override async Task OnInitializedAsync()
     {
         await LoadTotalRecordsAsync();
+
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
 
         var user = authState.User;
@@ -228,5 +229,4 @@ public partial class PayrollSettlementIndex
 
         await JS.InvokeVoidAsync("displayPdf", response.Response);
     }
-
 }

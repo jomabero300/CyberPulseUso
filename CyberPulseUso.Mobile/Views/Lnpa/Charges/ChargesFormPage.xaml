@@ -29,6 +29,13 @@
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="5">
+                <Label Text="Tipo de cargo" FontAttributes="Bold" />
+                <Picker x:Name="PkrChargeType"
+                        Title="-- Seleccionar un tipo de cargo --"
+                        ItemDisplayBinding="{Binding Name}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
                 <Label Text="Estado" FontAttributes="Bold" />
                 <Picker x:Name="PkrStatus"
                         Title="Seleccione un estado"

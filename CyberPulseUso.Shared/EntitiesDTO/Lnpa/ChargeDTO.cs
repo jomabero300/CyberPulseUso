@@ -8,6 +8,7 @@ namespace CyberPulseUso.Shared.EntitiesDTO.Lnpa;
 public class ChargeDTO
 {
     public int Id { get; set; }
+
     [Display(Name = "Group", ResourceType = typeof(Literals))]
     [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
     public int GroupId { get; set; }
@@ -24,6 +25,13 @@ public class ChargeDTO
     [Display(Name = "Statu", ResourceType = typeof(Literals))]
     [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
     public int StatuId { get; set; }
-    
-    public StatuDTO? Statu { get; set; }    
+
+    [Display(Name = "ChargeType", ResourceType = typeof(Literals))]
+    [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
+    public int ChargeTypeId { get; set; }
+    public StatuDTO? Statu { get; set; }
+
+    [Display(Name = "ChargeType", ResourceType = typeof(Literals))]
+    [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
+    public ChargeTypeDTO? ChargeType { get; set; }
 }

@@ -1,5 +1,4 @@
-﻿using CyberPulseUso.Shared.Entities.Lnpa;
-using QuestPDF.Fluent;
+﻿using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 
@@ -45,7 +44,6 @@ public class GeneReports
             });
         });
     }
-
 
     ////CATEGORIAS
     //public static byte[] CategoryPdf(List<Category> entity, string rutaPath, string Title)

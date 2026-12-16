@@ -1,0 +1,28 @@
+﻿<MudDialog>
+
+    <TitleContent>
+        <div class="payroll-dialog-title">
+
+            <MudText Typo="Typo.h6">
+                @DialogTitle
+            </MudText>
+
+            <MudText Typo="Typo.subtitle2" Class="charge-title">
+                @ChargeName
+            </MudText>
+
+            <MudText Typo="Typo.subtitle2" Class="operator-title">
+                @OperatorName
+            </MudText>
+
+        </div>
+    </TitleContent>
+    <DialogContent>
+        <DirectPayrollSettlementForm 
+            @ref="DirectPayrollSettlementFormRef" 
+            directPayrollSettlementDTO="@directPayrollSettlementDTO"                       
+            OnValidSubmit="CreateAsync" 
+            ReturnAction="Return" />
+
+    </DialogContent>
+</MudDialog>

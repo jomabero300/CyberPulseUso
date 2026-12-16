@@ -55,7 +55,6 @@ public partial class ConventionForm
         loading = false;
     }
 
-
     private async Task OnBeforeInternalNavigation(LocationChangingContext context)
     {
         var formwasEditad = editContext.IsModified();
@@ -114,5 +113,4 @@ public partial class ConventionForm
         ConventionDTO.StatuId = entity.Id;
         ConventionDTO.Statu = entity;
     }
-
 }

@@ -44,6 +44,4 @@ public partial class PayrollConceptCreate
         PayrollConceptForm!.FormPostedSuccessfully = true;
         MudDialog.Cancel();
     }
-
-
 }

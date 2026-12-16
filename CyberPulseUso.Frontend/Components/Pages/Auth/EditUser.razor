@@ -40,6 +40,21 @@ else
                             </ItemTemplate>
                         </MudAutocomplete>
 
+                        @if(user.UserType==UserType.Dire)
+                        {
+                            <MudAutocomplete T="DirectGroup"
+                                                Label=@Localizer["Group"]
+                                                Placeholder=@Localizer["SelectAGroup"]
+                                                SearchFunc="SearchDirectGroups"
+                                                Value="selectedDirectGroup"
+                                                ValueChanged="DirectGroupChanged"
+                                                ToStringFunc="@(e=> e==null?null : $"{e.Name}   {e.Description}")">
+                                <ItemTemplate Context="itemContext">
+                                    @itemContext.Name   @itemContext.Description
+                                </ItemTemplate>
+                            </MudAutocomplete>                            
+                        }
+
                     </MudCardContent>
                 </MudItem>
                 <MudItem xs="12" sm="6">

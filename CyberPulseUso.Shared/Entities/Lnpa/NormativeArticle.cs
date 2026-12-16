@@ -24,9 +24,9 @@ public class NormativeArticle
     [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
     public string Description { get; set; } = null!;
 
-    [Column(TypeName = "varchar(2700)")]
+    [Column(TypeName = "varchar(7000)")]
     [Display(Name = "Content", ResourceType = typeof(Literals))]
-    [MaxLength(2700, ErrorMessageResourceName = "MaxLength", ErrorMessageResourceType = typeof(Literals))]
+    [MaxLength(7000, ErrorMessageResourceName = "MaxLength", ErrorMessageResourceType = typeof(Literals))]
     [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
     public string Content { get; set; } = null!;
 

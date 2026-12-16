@@ -50,24 +50,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 
-//builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("https://localhost:7093") });
-//builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("https://cyberpulseusoapi.runasp.net") });
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.Configuration["ApiSettings:BaseUrl"]!) });
-
-
-//var apiBaseUrl = builder.Configuration["ApiSettings:BaseUrl"];
-
-//if (string.IsNullOrWhiteSpace(apiBaseUrl))
-//{
-//    throw new InvalidOperationException(
-//        "No se encontró ApiSettings:BaseUrl en la configuración.");
-//}
-
-//builder.Services.AddScoped(sp => new HttpClient
-//{
-//    BaseAddress = new Uri(apiBaseUrl)
-//});
-
 
 builder.Services.AddScoped<IRepository, Repository>();
 
@@ -76,9 +59,6 @@ builder.Services.AddAuthorizationCore();
 builder.Services.AddSweetAlert2();
 
 builder.Services.AddAuthentication("CustomJwtScheme").AddCookie("CustomJwtScheme");
-
-
-//builder.Services.AddScoped<AuthenticationStateProvider, AuthenticationProviderTest>();
 
 builder.Services.AddScoped<AuthenticationProviderJWT>();
 builder.Services.AddScoped<AuthenticationStateProvider, AuthenticationProviderJWT>(x => x.GetRequiredService<AuthenticationProviderJWT>());

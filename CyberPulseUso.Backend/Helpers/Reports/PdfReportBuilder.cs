@@ -1,6 +1,4 @@
-﻿using CyberPulseUso.Shared.EntitiesDTO.Lnpa.Reports;
-using DocumentFormat.OpenXml.Office2010.Excel;
-using QuestPDF.Fluent;
+﻿using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 
@@ -12,7 +10,7 @@ public class PdfReportBuilder
     private static readonly string AccentColor = "#3182CE";    // Azul brillante para totales
     private static readonly string BgColor = "#F7FAFC";        // Gris claro de fondo
     private static readonly string BorderColor = "#E2E8F0";    // Gris de bordes
-    
+
     private static void ComposeHeader(IContainer container, string rutaPath, string titulo)
     {
         const float tamañoDeLetra = 0.7f;
@@ -61,7 +59,7 @@ public class PdfReportBuilder
 
         container.BorderTop(1).BorderColor(BorderColor).PaddingTop(4).Row(row =>
         {
-            row.ConstantItem(150).Text("Total de registros:").FontSize(7.5f).Italic(); 
+            row.ConstantItem(150).Text("Total de registros:").FontSize(7.5f).Italic();
             row.RelativeItem().Text(totalRegistros.ToString()).FontSize(7.5f).Bold();
             row.RelativeItem().Scale(tamañoDeLetraTitle).Text(text =>
             {
@@ -135,7 +133,6 @@ public class PdfReportBuilder
                  .PaddingVertical(5);
         });
     }
-
     public static byte[] GeneratePdf<T>(IEnumerable<T> entity, string rutaPath, string title, IReadOnlyList<ColumnDefinitionPdf<T>> columns, bool landscape = false)
     {
         QuestPDF.Settings.License = LicenseType.Community;

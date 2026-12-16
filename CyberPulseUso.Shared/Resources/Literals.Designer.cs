@@ -286,6 +286,15 @@ namespace CyberPulseUso.Shared.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Carge Type.
+        /// </summary>
+        public static string CargeType {
+            get {
+                return ResourceManager.GetString("CargeType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Categories.
         /// </summary>
         public static string Categories {
@@ -336,6 +345,24 @@ namespace CyberPulseUso.Shared.Resources {
         public static string Charges {
             get {
                 return ResourceManager.GetString("Charges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Charge Type.
+        /// </summary>
+        public static string ChargeType {
+            get {
+                return ResourceManager.GetString("ChargeType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Charge Types.
+        /// </summary>
+        public static string ChargeTypes {
+            get {
+                return ResourceManager.GetString("ChargeTypes", resourceCulture);
             }
         }
         
@@ -507,6 +534,15 @@ namespace CyberPulseUso.Shared.Resources {
         public static string ConfirmEmailMessage {
             get {
                 return ResourceManager.GetString("ConfirmEmailMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Contractors.
+        /// </summary>
+        public static string Contractors {
+            get {
+                return ResourceManager.GetString("Contractors", resourceCulture);
             }
         }
         
@@ -723,6 +759,33 @@ namespace CyberPulseUso.Shared.Resources {
         public static string Description {
             get {
                 return ResourceManager.GetString("Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Direct.
+        /// </summary>
+        public static string Dire {
+            get {
+                return ResourceManager.GetString("Dire", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Direct Groups.
+        /// </summary>
+        public static string DirectGroups {
+            get {
+                return ResourceManager.GetString("DirectGroups", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Directs.
+        /// </summary>
+        public static string Directs {
+            get {
+                return ResourceManager.GetString("Directs", resourceCulture);
             }
         }
         
@@ -2158,6 +2221,15 @@ namespace CyberPulseUso.Shared.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a --Select a Charge Type--.
+        /// </summary>
+        public static string SelectAChargeType {
+            get {
+                return ResourceManager.GetString("SelectAChargeType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a -- Select a chip program --.
         /// </summary>
         public static string SelectAChipProgram {
@@ -2388,6 +2460,15 @@ namespace CyberPulseUso.Shared.Resources {
         public static string Setting {
             get {
                 return ResourceManager.GetString("Setting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Settlement.
+        /// </summary>
+        public static string Settlement {
+            get {
+                return ResourceManager.GetString("Settlement", resourceCulture);
             }
         }
         

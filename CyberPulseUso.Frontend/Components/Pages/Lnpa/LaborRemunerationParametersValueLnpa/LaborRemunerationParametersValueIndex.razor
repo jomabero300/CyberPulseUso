@@ -74,7 +74,7 @@ else
             
             <MudTd>@modelo.LRP!.Name!</MudTd>
             <MudTd>@modelo.Group!.Name</MudTd>
-            <MudTd>@modelo.Value</MudTd>
+            <MudTd>@modelo.Value.ToString("N2") </MudTd>
             <MudTd>@modelo.Statu!.Name</MudTd>
             <MudTd Class="text-center">
                 <MudTooltip Text="@Localizer["Edit"]">

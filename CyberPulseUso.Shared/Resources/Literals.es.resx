@@ -1026,4 +1026,31 @@
   <data name="LaborRemunerationParametersValues" xml:space="preserve">
     <value>Remuneraciones Valor</value>
   </data>
+  <data name="ChargeType" xml:space="preserve">
+    <value>Tipo de Cargo</value>
+  </data>
+  <data name="ChargeTypes" xml:space="preserve">
+    <value>Tipos de Cargo</value>
+  </data>
+  <data name="SelectAChargeType" xml:space="preserve">
+    <value>-- Seleccione un tipo de cargo --</value>
+  </data>
+  <data name="DirectGroups" xml:space="preserve">
+    <value>Directo Grupos</value>
+  </data>
+  <data name="Contractors" xml:space="preserve">
+    <value>Contratistas</value>
+  </data>
+  <data name="Directs" xml:space="preserve">
+    <value>Directos</value>
+  </data>
+  <data name="Dire" xml:space="preserve">
+    <value>Directo</value>
+  </data>
+  <data name="CargeType" xml:space="preserve">
+    <value>Tipo de cargo</value>
+  </data>
+  <data name="Settlement" xml:space="preserve">
+    <value>Liquidación</value>
+  </data>
 </root>

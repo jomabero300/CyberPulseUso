@@ -16,5 +16,4 @@ public interface ILoginService
     Task LogoutAsync();
 
     bool RememberMe { get; }
-
 }

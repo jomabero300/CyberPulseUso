@@ -9,7 +9,6 @@ namespace CyberPulseUso.Backend.UnitsOfWork.Interfaces.Gene;
 
 public interface IUserUnitOfWork
 {
-
     Task<ActionResponse<IEnumerable<User>>> GetAsync(PaginationDTO pagination);
     Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination);
     Task<string> GeneratePasswordResetTokenAsync(User user);
@@ -41,5 +40,4 @@ public interface IUserUnitOfWork
 
     Task<IdentityResult> ResetPasswordAsNoTrackingAsync(string userId, string token, string newPassword);
     Task<ActionResponse<IEnumerable<User>>> GetReportAsync(PaginationDTO pagination);
-
 }

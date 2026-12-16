@@ -9,7 +9,7 @@ public class UserDTO : User
     [DataType(DataType.Password)]
     [Display(Name = "Password", ResourceType = typeof(Literals))]
     [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
-    [StringLength(20, MinimumLength = 6, ErrorMessageResourceName = "LengthField", ErrorMessageResourceType = typeof(Literals))]
+    [StringLength(20, MinimumLength = 6, ErrorMessageResourceName = "MinLength", ErrorMessageResourceType = typeof(Literals))]
     [RegularExpression(
         "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
         ErrorMessageResourceName = "PasswordParameters",
@@ -20,7 +20,7 @@ public class UserDTO : User
     [DataType(DataType.Password)]
     [Display(Name = "PasswordConfirm", ResourceType = typeof(Literals))]
     [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
-    [StringLength(20, MinimumLength = 6, ErrorMessageResourceName = "LengthField", ErrorMessageResourceType = typeof(Literals))]
+    [StringLength(20, MinimumLength = 6, ErrorMessageResourceName = "MinLength", ErrorMessageResourceType = typeof(Literals))]
     public string PasswordConfirm { get; set; } = null!;
 
     public string Language { get; set; } = null!;

@@ -1,4 +1,3 @@
-using CyberPulseUso.Shared.EntitiesDTO.Gene;
 using CyberPulseUso.Shared.Resources;
 using System.ComponentModel.DataAnnotations;
 
@@ -15,8 +14,6 @@ public class StateDTO
     [Display(Name = "CountryId", ResourceType = typeof(Literals))]
     [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
     public int CountryId { get; set; }
-    
-    public CountryDTO Country { get; set; } = null!;
-    
-}
 
+    public CountryDTO Country { get; set; } = null!;
+}

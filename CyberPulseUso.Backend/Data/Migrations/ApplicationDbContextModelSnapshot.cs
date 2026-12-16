@@ -18,7 +18,7 @@ namespace CyberPulseUso.Backend.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("Admi")
-                .HasAnnotation("ProductVersion", "10.0.13")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -293,6 +293,9 @@ namespace CyberPulseUso.Backend.Data.Migrations
                     b.Property<int>("CountryId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("DirectGroupId")
+                        .HasColumnType("int");
+
                     b.Property<string>("DocumentId")
                         .IsRequired()
                         .HasMaxLength(12)
@@ -360,6 +363,8 @@ namespace CyberPulseUso.Backend.Data.Migrations
 
                     b.HasIndex("CountryId");
 
+                    b.HasIndex("DirectGroupId");
+
                     b.HasIndex("FirstName");
 
                     b.HasIndex("LastName");
@@ -409,6 +414,9 @@ namespace CyberPulseUso.Backend.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("ChargeTypeId")
+                        .HasColumnType("int");
+
                     b.Property<int>("GroupId")
                         .HasColumnType("int");
 
@@ -422,6 +430,8 @@ namespace CyberPulseUso.Backend.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ChargeTypeId");
+
                     b.HasIndex("Name");
 
                     b.HasIndex("StatuId");
@@ -430,6 +440,32 @@ namespace CyberPulseUso.Backend.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Charges", "Lnpa");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.ChargeType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.Property<int>("StatuId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.HasIndex("StatuId");
+
+                    b.ToTable("ChargeTypes", "Lnpa");
                 });
 
             modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.Convention", b =>
@@ -485,6 +521,203 @@ namespace CyberPulseUso.Backend.Data.Migrations
                     b.HasIndex("StatuId");
 
                     b.ToTable("ConventionValues", "Lnpa");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectGroup", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.Property<int>("StatuId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.HasIndex("StatuId");
+
+                    b.ToTable("DirectGroups", "Lnpa");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectLRP", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(170)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<int>("StatuId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.HasIndex("StatuId");
+
+                    b.ToTable("DirectLRPs", "Lnpa");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectLRPOV", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DLRPId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StatuId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Value")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DLRPId");
+
+                    b.HasIndex("StatuId");
+
+                    b.ToTable("DirectLRPOVs", "Lnpa");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectLRPV", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DLRPId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DirectGroupId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StatuId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Value")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DLRPId");
+
+                    b.HasIndex("DirectGroupId");
+
+                    b.HasIndex("StatuId");
+
+                    b.ToTable("DirectLRPVs", "Lnpa");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectPayrollConcept", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("DLRPId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<int>("StatuId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DLRPId");
+
+                    b.HasIndex("StatuId");
+
+                    b.ToTable("DirectPayrollConcepts", "Lnpa");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectPayrollSettlement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<double>("AccruedValue")
+                        .HasMaxLength(80)
+                        .HasColumnType("float");
+
+                    b.Property<int>("Amount")
+                        .HasMaxLength(80)
+                        .HasColumnType("int");
+
+                    b.Property<int>("ChargeId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<double>("DeductedValue")
+                        .HasMaxLength(80)
+                        .HasColumnType("float");
+
+                    b.Property<int>("DirectPayrollConceptId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StatuId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("UnitValue")
+                        .HasMaxLength(80)
+                        .HasColumnType("float");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChargeId");
+
+                    b.HasIndex("DirectPayrollConceptId");
+
+                    b.HasIndex("StatuId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("DirectPayrollSettlements", "Lnpa");
                 });
 
             modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.Group", b =>
@@ -643,8 +876,8 @@ namespace CyberPulseUso.Backend.Data.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasMaxLength(2700)
-                        .HasColumnType("varchar(2700)");
+                        .HasMaxLength(7000)
+                        .HasColumnType("varchar(7000)");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -989,9 +1222,16 @@ namespace CyberPulseUso.Backend.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("CyberPulseUso.Shared.Entities.Lnpa.DirectGroup", "DirectGroup")
+                        .WithMany()
+                        .HasForeignKey("DirectGroupId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Charge");
 
                     b.Navigation("Country");
+
+                    b.Navigation("DirectGroup");
                 });
 
             modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.Category", b =>
@@ -1007,6 +1247,12 @@ namespace CyberPulseUso.Backend.Data.Migrations
 
             modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.Charge", b =>
                 {
+                    b.HasOne("CyberPulseUso.Shared.Entities.Lnpa.ChargeType", "ChargeType")
+                        .WithMany()
+                        .HasForeignKey("ChargeTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("CyberPulseUso.Shared.Entities.Lnpa.Group", "Group")
                         .WithMany("Charges")
                         .HasForeignKey("GroupId")
@@ -1019,7 +1265,20 @@ namespace CyberPulseUso.Backend.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.Navigation("ChargeType");
+
                     b.Navigation("Group");
+
+                    b.Navigation("Statu");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.ChargeType", b =>
+                {
+                    b.HasOne("CyberPulseUso.Shared.Entities.Gene.Statu", "Statu")
+                        .WithMany()
+                        .HasForeignKey("StatuId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("Statu");
                 });
@@ -1052,6 +1311,127 @@ namespace CyberPulseUso.Backend.Data.Migrations
                     b.Navigation("Convention");
 
                     b.Navigation("Statu");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectGroup", b =>
+                {
+                    b.HasOne("CyberPulseUso.Shared.Entities.Gene.Statu", "Statu")
+                        .WithMany()
+                        .HasForeignKey("StatuId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Statu");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectLRP", b =>
+                {
+                    b.HasOne("CyberPulseUso.Shared.Entities.Gene.Statu", "Statu")
+                        .WithMany()
+                        .HasForeignKey("StatuId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Statu");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectLRPOV", b =>
+                {
+                    b.HasOne("CyberPulseUso.Shared.Entities.Lnpa.DirectLRP", "DLRP")
+                        .WithMany()
+                        .HasForeignKey("DLRPId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CyberPulseUso.Shared.Entities.Gene.Statu", "Statu")
+                        .WithMany()
+                        .HasForeignKey("StatuId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DLRP");
+
+                    b.Navigation("Statu");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectLRPV", b =>
+                {
+                    b.HasOne("CyberPulseUso.Shared.Entities.Lnpa.DirectLRP", "DLRP")
+                        .WithMany()
+                        .HasForeignKey("DLRPId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CyberPulseUso.Shared.Entities.Lnpa.DirectGroup", "DirectGroup")
+                        .WithMany()
+                        .HasForeignKey("DirectGroupId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CyberPulseUso.Shared.Entities.Gene.Statu", "Statu")
+                        .WithMany()
+                        .HasForeignKey("StatuId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DLRP");
+
+                    b.Navigation("DirectGroup");
+
+                    b.Navigation("Statu");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectPayrollConcept", b =>
+                {
+                    b.HasOne("CyberPulseUso.Shared.Entities.Lnpa.DirectLRP", "DLRP")
+                        .WithMany()
+                        .HasForeignKey("DLRPId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("CyberPulseUso.Shared.Entities.Gene.Statu", "Statu")
+                        .WithMany()
+                        .HasForeignKey("StatuId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DLRP");
+
+                    b.Navigation("Statu");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectPayrollSettlement", b =>
+                {
+                    b.HasOne("CyberPulseUso.Shared.Entities.Lnpa.Charge", "Charge")
+                        .WithMany()
+                        .HasForeignKey("ChargeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CyberPulseUso.Shared.Entities.Lnpa.DirectPayrollConcept", "DirectPayrollConcept")
+                        .WithMany()
+                        .HasForeignKey("DirectPayrollConceptId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CyberPulseUso.Shared.Entities.Gene.Statu", "Statu")
+                        .WithMany()
+                        .HasForeignKey("StatuId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CyberPulseUso.Shared.Entities.Gene.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Charge");
+
+                    b.Navigation("DirectPayrollConcept");
+
+                    b.Navigation("Statu");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.Group", b =>

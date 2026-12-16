@@ -53,6 +53,10 @@ public partial class Dashboard
             {
                 url = "/api/PayrollDashboard/worker";
             }
+            else if (user.IsInRole("Dire"))
+            {
+                url = "/api/PayrollDashboard/Direct";
+            }
             else
             {
                 Snackbar.Add("No tienes un perfil autorizado para consultar este dashboard.",Severity.Warning);

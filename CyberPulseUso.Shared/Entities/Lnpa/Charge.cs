@@ -23,6 +23,11 @@ public class Charge
     public int StatuId { get; set; }
     public Statu? Statu { get; set; }
 
+    [Display(Name = "CargeType", ResourceType = typeof(Literals))]
+    [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
+    public int ChargeTypeId { get; set; }
+
+    public ChargeType? ChargeType { get; set; }
     public ICollection<User>? Users { get; set; }
     public ICollection<PayrollSettlement>? PayrollSettlements { get; set; }
 }

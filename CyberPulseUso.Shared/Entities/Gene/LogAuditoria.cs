@@ -1,5 +1,4 @@
-﻿
-using CyberPulseUso.Shared.Resources;
+﻿using CyberPulseUso.Shared.Resources;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 

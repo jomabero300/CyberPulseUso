@@ -54,8 +54,8 @@ public class User : IdentityUser
         string.IsNullOrEmpty(Photo)
             ? "/Images/NoImage.png"
             : Photo;
-
+    public int? DirectGroupId { get; set; }
     public Country Country { get; set; } = null!;
-
     public Charge? Charge { get; set; }
+    public DirectGroup? DirectGroup { get; set; }
 }

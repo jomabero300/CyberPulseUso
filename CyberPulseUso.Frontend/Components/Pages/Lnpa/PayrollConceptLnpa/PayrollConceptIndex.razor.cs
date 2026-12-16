@@ -175,7 +175,6 @@ public partial class PayrollConceptIndex
 
         Snackbar.Add(Localizer["RecordDeletedOk"], Severity.Success);
     }
-
     private async Task ExportAsync(string type)
     {
         if (type == "pdf")
@@ -211,5 +210,4 @@ public partial class PayrollConceptIndex
             _isProcessing2 = false;
         }
     }
-
 }

@@ -71,11 +71,13 @@
                 <HeaderContent>
                     <MudTh>@Localizer["Name"]</MudTh>
                     <MudTh>@Localizer["Group"]</MudTh>
+                    <MudTh>@Localizer["ChargeType"]</MudTh>
                     <MudTh Class="text-center">@Localizer["Actions"]</MudTh>
                 </HeaderContent>
                 <RowTemplate>
                     <MudTd>@charge.Name</MudTd>
                     <MudTd>@charge.Group?.Name</MudTd>
+                    <MudTd>@charge.ChargeType?.Name</MudTd>
                     <MudTd Class="text-center">
                         <MudTooltip Text="@Localizer["Edit"]">
                             <MudButton Variant="Variant.Filled"

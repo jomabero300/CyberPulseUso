@@ -1,6 +1,5 @@
 ﻿using CyberPulseUso.Backend.Helpers;
 using CyberPulseUso.Backend.Helpers.Reports.Gene;
-using CyberPulseUso.Backend.UnitsOfWork.Implementations.Gene;
 using CyberPulseUso.Backend.UnitsOfWork.Interfaces.Gene;
 using CyberPulseUso.Shared.Entities.Gene;
 using CyberPulseUso.Shared.EntitiesDTO;
@@ -10,9 +9,7 @@ using CyberPulseUso.Shared.Responses;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.IdentityModel.Tokens;
-using System.Diagnostics;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
@@ -64,9 +61,9 @@ public class AccountsController : ControllerBase
     {
         var user = await _userUnitOfWork.GetUserAsync(model.Email);
 
-        if (user == null) 
+        if (user == null)
             return NotFound();
-        
+
         var response = await SendRecoverEmailAsync(user, model.Language);
 
         return response.WasSuccess ? NoContent() : BadRequest(response.Message);
@@ -83,7 +80,7 @@ public class AccountsController : ControllerBase
         }
 
         //var result = await _usersUnitOfWork.ResetPasswordAsync(user, HttpUtility.UrlDecode(model.Token), model.NewPassword);
-     
+
 
         var result = await _userUnitOfWork.ResetPasswordAsNoTrackingAsync(user.Id, model.Token, model.NewPassword);
 
@@ -107,9 +104,9 @@ public class AccountsController : ControllerBase
         try
         {
             var result = await _userUnitOfWork.UpdateUserAsync(user);
-            
+
             if (!result.Succeeded) return BadRequest(result.Errors.FirstOrDefault()?.Description);
-            
+
             var updatedUser = await _userUnitOfWork.GetUserAsync(user.Email!);
 
             return updatedUser == null
@@ -250,7 +247,7 @@ public class AccountsController : ControllerBase
 
                 if (storedRefreshToken != null && storedRefreshToken.RevokedAt == null)
                 {
-                    await _userUnitOfWork.RevokeRefreshTokenFamilyAsync(storedRefreshToken.FamilyId,DateTime.UtcNow);
+                    await _userUnitOfWork.RevokeRefreshTokenFamilyAsync(storedRefreshToken.FamilyId, DateTime.UtcNow);
                 }
 
             }
@@ -445,9 +442,6 @@ public class AccountsController : ControllerBase
         return Ok(tokenDTO);
     }
 
-
-
-
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     [HttpGet("Report")]
     public async Task<IActionResult> GetReportAsync([FromQuery] PaginationDTO pagination)
@@ -500,10 +494,9 @@ public class AccountsController : ControllerBase
 
 
 
-
     private async Task<ActionResponse<string>> SendConfirmationEmailAsync(User user, string language)
     {
-        
+
         // Generar el token y el enlace de confirmación
         var myToken = await _userUnitOfWork.GenerateEmailConfirmationTokenAsync(user);
         var tokenLink = Url.Action("ConfirmEmail", "accounts", new
@@ -518,29 +511,11 @@ public class AccountsController : ControllerBase
 
         // 2. Construir las rutas físicas absolutas en el servidor
         string rutaPlantillaHtml = Path.Combine(_env.WebRootPath, "Pages", nombreArchivoHtml);
-        string rutaLogoLocal = Path.Combine(_env.WebRootPath, "Images","Reports", "Logo.jpg");
+        string rutaLogoLocal = Path.Combine(_env.WebRootPath, "Images", "Reports", "Logo.jpg");
 
         // 3. Enviar los datos al Helper (dejamos el subject vacío para que lo extraiga del HTML)
-        return await _mailHelper.SendMail(user.FullName,user.Email!,subject: string.Empty,rutaPlantillaHtml,language,tokenLink!,rutaLogoLocal);
+        return await _mailHelper.SendMail(user.FullName, user.Email!, subject: string.Empty, rutaPlantillaHtml, language, tokenLink!, rutaLogoLocal);
     }
-
-
-
-
-    //private async Task<ActionResponse<string>> SendConfirmationEmailAsync(User user, string language)
-    //{
-    //    var myToken = await _userUnitOfWork.GenerateEmailConfirmationTokenAsync(user);
-    //    var tokenLink = Url.Action("ConfirmEmail", "accounts", new
-    //    {
-    //        userid = user.Id,
-    //        token = HttpUtility.UrlEncode(myToken)
-    //    }, HttpContext.Request.Scheme, _configuration["Url Frontend"]);
-
-    //    var subjectKey = language == "es" ? "Mail:SubjectConfirmationEs" : "Mail:SubjectConfirmationEn";
-    //    var bodyKey = language == "es" ? "Mail:BodyConfirmationEs" : "Mail:BodyConfirmationEn";
-
-    //    return await _mailHelper.SendMail(user.FullName, user.Email!, _configuration[subjectKey]!, string.Format(_configuration[bodyKey]!, tokenLink), language);
-    //}
     private async Task<ActionResponse<string>> SendRecoverEmailAsync(User user, string language)
     {
         var myToken = await _userUnitOfWork.GeneratePasswordResetTokenAsync(user);
@@ -588,9 +563,9 @@ public class AccountsController : ControllerBase
 
         //var expiration = DateTime.UtcNow.AddHours(5);
         var token = new JwtSecurityToken(claims: claims, expires: expiration, signingCredentials: credentials);
-        return new TokenDTO 
-        { 
-            Token = new JwtSecurityTokenHandler().WriteToken(token), 
+        return new TokenDTO
+        {
+            Token = new JwtSecurityTokenHandler().WriteToken(token),
             Expiration = expiration,
             RememberMe = rememberMe
         };
@@ -608,7 +583,7 @@ public class AccountsController : ControllerBase
 
         return Convert.ToHexString(bytes);
     }
-    private void SetRefreshTokenCookie(string refreshToken,DateTime expiration)
+    private void SetRefreshTokenCookie(string refreshToken, DateTime expiration)
     {
         var cookieOptions = new CookieOptions
         {
@@ -679,9 +654,9 @@ public class AccountsController : ControllerBase
             : BadRequest(response.Message);
     }
 
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,Roles = "SAdm,Admi")]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme, Roles = "SAdm,Admi")]
     [HttpPut("mobile/usertype")]
-    public async Task<IActionResult> UpdateMobileUserTypeAsync([FromQuery] string id,[FromQuery] UserType userType)
+    public async Task<IActionResult> UpdateMobileUserTypeAsync([FromQuery] string id, [FromQuery] UserType userType)
     {
         if (string.IsNullOrWhiteSpace(id))
             return BadRequest("Identificador de usuario inválido.");

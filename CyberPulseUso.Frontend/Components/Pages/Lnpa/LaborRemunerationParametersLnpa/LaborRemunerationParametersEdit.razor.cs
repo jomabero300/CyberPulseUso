@@ -1,5 +1,4 @@
 using CyberPulseUso.Frontend.Repositories;
-using CyberPulseUso.Shared.Entities.Lnpa;
 using CyberPulseUso.Shared.EntitiesDTO.Lnpa;
 using CyberPulseUso.Shared.Resources;
 using Microsoft.AspNetCore.Components;
@@ -10,7 +9,8 @@ namespace CyberPulseUso.Frontend.Components.Pages.Lnpa.LaborRemunerationParamete
 
 public partial class LaborRemunerationParametersEdit
 {
-    private LaborRemunerationParametersForm? laborRemunerationParametersForm;
+
+    private LaborRemunerationParametersForm? laborRemunerationParametersFormRef;
 
     private LaborRemunerationParametersDTO laborRemunerationParametersDTO = new();
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = null!;
@@ -69,7 +69,7 @@ public partial class LaborRemunerationParametersEdit
 
     private void Return()
     {
-        laborRemunerationParametersForm!.FormPostedSuccessfully = true;
+        laborRemunerationParametersFormRef!.FormPostedSuccessfully = true;
 
         MudDialog.Cancel();
     }

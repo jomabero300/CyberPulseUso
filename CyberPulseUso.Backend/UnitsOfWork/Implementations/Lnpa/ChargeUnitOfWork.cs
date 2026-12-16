@@ -22,7 +22,9 @@ public class ChargeUnitOfWork : GenericUnitOfWork<Charge>, IChargeUnitOfWork
     public override Task<ActionResponse<IEnumerable<Charge>>> GetAsync(PaginationDTO pagination) => _repository.GetAsync(pagination);
     public override Task<ActionResponse<Charge>> DeleteAsync(int id) => _repository.DeleteAsync(id);
     public Task<ActionResponse<Charge>> AddAsync(ChargeDTO entity) => _repository.AddAsync(entity);
-    public Task<IEnumerable<Charge>> GetComboAsync() => _repository.GetComboAsync();
+    public async Task<IEnumerable<Charge>> GetComboAsync() => await _repository.GetComboAsync();
+    public async Task<IEnumerable<Charge>> GetComboAsync(bool IndiEst)=>await _repository.GetComboAsync(IndiEst);
     public Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination) => _repository.GetTotalRecordsAsync(pagination);
     public Task<ActionResponse<Charge>> UpdateAsync(ChargeDTO entity) => _repository.UpdateAsync(entity);
+
 }

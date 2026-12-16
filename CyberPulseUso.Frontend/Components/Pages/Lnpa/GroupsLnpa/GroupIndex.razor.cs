@@ -12,7 +12,6 @@ using System.Net;
 namespace CyberPulseUso.Frontend.Components.Pages.Lnpa.GroupsLnpa;
 
 [Authorize(Roles = "SAdm,Admi")]
-[Authorize]
 public partial class GroupIndex
 {
     private List<Group>? groups { get; set; }

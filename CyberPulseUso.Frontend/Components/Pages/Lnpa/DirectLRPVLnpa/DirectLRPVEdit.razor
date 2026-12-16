@@ -1,0 +1,12 @@
+﻿@if (DirectLRPVDTO is null)
+{
+	<Loading />
+}
+else
+{
+	<MudDialog>
+		<DialogContent>
+			<DirectLRPVForm @ref="DirectLRPVFormRef" DirectLRPVDTO="DirectLRPVDTO" OnValidSubmit="EditAsync" ReturnAction="Return" />
+		</DialogContent>
+	</MudDialog>
+}

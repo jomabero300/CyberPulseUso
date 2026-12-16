@@ -16,7 +16,7 @@ public class ChargesViewModel : INotifyPropertyChanged
     private const string _baseUrl = "api/charges";
     private const string _groupUrl = "api/groups";
     private const string _statusUrl = "api/status";
-
+    private const string _chargeTypeUrl = "api/chargetypes";
     private int _page = 1;
     private int _recordsNumber = 10;
     private int _totalRecords;
@@ -25,10 +25,12 @@ public class ChargesViewModel : INotifyPropertyChanged
     private string _errorMessage = string.Empty;
 
     private List<Group> _allGroups = [];
+    private List<ChargeType> _allChargeTypes = [];
 
     public ObservableCollection<Charge> Charges { get; } = [];
     public ObservableCollection<Group> Groups { get; } = [];
     public ObservableCollection<Statu> Statuses { get; } = [];
+    public ObservableCollection<ChargeType> ChargeTypes { get; } = [];
 
     public int Page
     {
@@ -121,6 +123,7 @@ public class ChargesViewModel : INotifyPropertyChanged
 
             await LoadStatusesAsync();
             await LoadGroupsAsync();
+            await LoadChargeTypesAsync();
             await LoadChargesAsync();
         }
         catch (Exception ex)
@@ -165,7 +168,6 @@ public class ChargesViewModel : INotifyPropertyChanged
             Groups.Add(group);
         }
     }
-
     public List<Group> GetGroupsForEdit(int selectedGroupId)
     {
         var availableGroups = Groups.ToList();
@@ -183,6 +185,42 @@ public class ChargesViewModel : INotifyPropertyChanged
             .OrderBy(x => x.Name)
             .ToList();
     }
+
+    private async Task LoadChargeTypesAsync()
+    {
+        var chargeTypes = await _apiRepository.GetAsync<List<ChargeType>>(
+            $"{_chargeTypeUrl}/Combo");
+
+        _allChargeTypes = chargeTypes ?? [];
+
+        ChargeTypes.Clear();
+
+        var activeStatusId = GetActiveStatusId();
+
+        foreach (var chargeType in _allChargeTypes.Where(
+            x => x.StatuId == activeStatusId))
+        {
+            ChargeTypes.Add(chargeType);
+        }
+    }
+    public List<ChargeType> GetChargeTypesForEdit(int selectedChargeTypeId)
+    {
+        var availableChargeTypes = ChargeTypes.ToList();
+
+        var selectedChargeType = _allChargeTypes.FirstOrDefault(
+            x => x.Id == selectedChargeTypeId);
+
+        if (selectedChargeType != null &&
+            !availableChargeTypes.Any(x => x.Id == selectedChargeTypeId))
+        {
+            availableChargeTypes.Add(selectedChargeType);
+        }
+
+        return availableChargeTypes
+            .OrderBy(x => x.Name)
+            .ToList();
+    }
+
 
     private async Task LoadChargesAsync()
     {
@@ -251,7 +289,7 @@ public class ChargesViewModel : INotifyPropertyChanged
         return activeStatus.Id;
     }
 
-    public async Task CreateAsync(string name, int groupId)
+    public async Task CreateAsync(string name, int groupId, int chargeTypeId)
     {
         if (string.IsNullOrWhiteSpace(name) || IsBusy)
             return;
@@ -261,17 +299,22 @@ public class ChargesViewModel : INotifyPropertyChanged
             IsBusy = true;
             ErrorMessage = string.Empty;
 
-            var group = Groups.FirstOrDefault(
-                x => x.Id == groupId);
+            var group = Groups.FirstOrDefault(x => x.Id == groupId);
 
             if (group == null)
                 throw new InvalidOperationException(
                     "Seleccione un grupo activo.");
 
+            var chargeType = ChargeTypes.FirstOrDefault(x => x.Id == chargeTypeId);
+            if (chargeType == null)
+                throw new InvalidOperationException("Seleccione un tipo de cargo activo.");
+
+
             var charge = new ChargeDTO
             {
                 Name = name.Trim(),
                 GroupId = group.Id,
+                ChargeTypeId=chargeType.Id,
                 StatuId = GetActiveStatusId(),
 
                 Group = new GroupDTO
@@ -286,6 +329,12 @@ public class ChargesViewModel : INotifyPropertyChanged
                         Name = group.Category.Name,
                         StatuId = group.Category.StatuId
                     }
+                },
+                ChargeType = new ChargeTypeDTO
+                {
+                    Id = chargeType.Id,
+                    Name = chargeType.Name,
+                    StatuId = chargeType.StatuId
                 }
             };
 
@@ -305,7 +354,7 @@ public class ChargesViewModel : INotifyPropertyChanged
         }
     }
 
-    public async Task UpdateAsync(int id, string name, int groupId, int originalGroupId, int statusId)
+    public async Task UpdateAsync(int id, string name, int groupId, int originalGroupId, int chargeTypeId, int originalChargeTypeId, int statusId)
     {
         if (string.IsNullOrWhiteSpace(name) || IsBusy)
             return;
@@ -324,12 +373,22 @@ public class ChargesViewModel : INotifyPropertyChanged
                 throw new InvalidOperationException(
                     "Seleccione un grupo activo.");
 
-            var group = _allGroups.FirstOrDefault(
-                x => x.Id == groupId);
+            var group = _allGroups.FirstOrDefault(x => x.Id == groupId);
 
             if (group == null)
                 throw new InvalidOperationException(
                     "No se encontró el grupo seleccionado.");
+
+            var isActiveChargeType = ChargeTypes.Any(x => x.Id == chargeTypeId);
+            var isOriginalChargeType = chargeTypeId == originalChargeTypeId;
+
+            if (!isActiveChargeType && !isOriginalChargeType)
+                throw new InvalidOperationException("Seleccione un tipo de cargo activo.");
+
+            var chargeType = _allChargeTypes.FirstOrDefault(x => x.Id == chargeTypeId);
+            if (chargeType == null)
+                throw new InvalidOperationException("No se encontró el tipo de cargo seleccionado.");
+
 
             if (!Statuses.Any(x => x.Id == statusId))
                 throw new InvalidOperationException(
@@ -341,7 +400,7 @@ public class ChargesViewModel : INotifyPropertyChanged
                 Name = name.Trim(),
                 GroupId = group.Id,
                 StatuId = statusId,
-
+                ChargeTypeId=chargeType.Id,
                 Group = new GroupDTO
                 {
                     Id = group.Id,
@@ -354,6 +413,12 @@ public class ChargesViewModel : INotifyPropertyChanged
                         Name = group.Category.Name,
                         StatuId = group.Category.StatuId
                     }
+                },
+                ChargeType = new ChargeTypeDTO
+                {
+                    Id = chargeType.Id,
+                    Name = chargeType.Name,
+                    StatuId = chargeType.StatuId
                 }
             };
 
@@ -447,8 +512,7 @@ public class ChargesViewModel : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    private void OnPropertyChanged(
-        [CallerMemberName] string? propertyName = null)
+    private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
         PropertyChanged?.Invoke(
             this,

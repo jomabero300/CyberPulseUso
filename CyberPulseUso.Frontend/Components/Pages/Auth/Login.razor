@@ -11,7 +11,10 @@
                 <MudItem xs="12" sm="12">
                     <MudTextField Label="@Localizer["Password"]" 
                                         @bind-Value="@loginDTO.Password" 
-                                        InputType="InputType.Password" />
+                                        InputType="@PasswordInput"
+                                        Adornment="Adornment.End" 
+                                        AdornmentIcon="@PasswordInputIcon" 
+                                        OnAdornmentClick="TogglePasswordVisibility" />
 
                     <ValidationMessage For="@(() => loginDTO.Password)" />
                 </MudItem>

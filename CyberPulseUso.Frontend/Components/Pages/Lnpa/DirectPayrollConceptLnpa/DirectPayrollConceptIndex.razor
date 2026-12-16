@@ -1,0 +1,105 @@
+﻿@page "/directpayrollconcepts"
+
+<AuthorizeView Roles="Admi,SAdm">
+    <Authorized>
+
+        @if (loading)
+        {
+            <Loading />
+        }
+        else
+        {
+            <MudTable Items="@DirectPayrollConcepts"
+                      @ref="table"
+                      ServerData="LoadListAsync"
+                      Dense="true"
+                      Hover="true"
+                      Striped="true"
+                      FixedHeader="true"
+                      FixedFooter="true"
+                      Context="model">
+                <ToolBarContent>
+                    <div class="d-flex justify-content-between">
+                        <MudText Typo="Typo.h6" Class="me-4"> @Localizer["PayrollConcept"]</MudText>
+                        <MudButton Variant="Variant.Outlined"
+                                   EndIcon="@Icons.Material.Filled.Add"
+                                   Color="Color.Info" OnClick="@(() => ShowModalAsync())">
+                            @Localizer["New"]
+                        </MudButton>
+                    </div>
+                    <MudSpacer />
+                    <div class="d-flex gap-4">
+                        <div class="d-flex justify-center align-center font-sans" style="height: 200px;">
+                            @if (_isProcessing)
+                            {
+                                <MudProgressCircular Color="Color.Primary" Size="Size.Medium" Indeterminate="true" />
+                            }
+                            else
+                            {
+                                <MudIconButton Icon="@Icons.Material.Filled.PictureAsPdf"
+                                               Color="Color.Primary"
+                                               aria-label="Exportar PDF"
+                                               Variant="Variant.Outlined"
+                                               OnClick="@(() => ExportAsync("pdf"))" />
+                            }
+                        </div>
+
+                        <div class="d-flex justify-center align-center font-sans" style="height: 200px;">
+                            @if (_isProcessing2)
+                            {
+                                <MudProgressCircular Color="Color.Primary" Size="Size.Medium" Indeterminate="true" />
+                            }
+                            else
+                            {
+                                <MudIconButton Icon="@Icons.Material.Filled.GridOn"
+                                               Color="Color.Success"
+                                               aria-label="Exportar Excel"
+                                               Variant="Variant.Outlined"
+                                               OnClick="@(() => ExportAsync("excel"))" />
+
+                            }
+                        </div>
+                    </div>
+                    <MudSpacer />
+                    <FilterComponent ApplyFilter="SetFilterValue" />
+                </ToolBarContent>
+                <HeaderContent>
+                    <MudTh>@Localizer["Name"]</MudTh>
+                    <MudTh>@Localizer["Statu"]</MudTh>
+                    <MudTh Class="text-center">@Localizer["Actions"]</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd>@model.Name</MudTd>
+                    <MudTd>@model.Statu!.Name</MudTd>
+                    <MudTd Class="text-center">
+                        <MudTooltip Text="@Localizer["Edit"]">
+                            <MudButton Variant="Variant.Filled"
+                                       Color="Color.Warning"
+                                       Size="Size.Small"
+                                       OnClick="@(() => ShowModalAsync(model.Id, true))">
+                                <MudIcon Icon="@Icons.Material.Filled.Edit" />
+                            </MudButton>
+                        </MudTooltip>
+                        <MudTooltip Text="@Localizer["Delete"]">
+                            <MudButton Variant="Variant.Filled"
+                                       Color="Color.Error"
+                                       Size="Size.Small"
+                                       OnClick="@(() => DeleteAsync(model))">
+                                <MudIcon Icon="@Icons.Material.Filled.Delete" />
+                            </MudButton>
+                        </MudTooltip>
+                    </MudTd>
+                </RowTemplate>
+                <NoRecordsContent>
+                    <MudText>@Localizer["NoRecords"]</MudText>
+                </NoRecordsContent>
+                <PagerContent>
+                    <MudTablePager RowsPerPageString=@Localizer["RecordsNumber"]
+                                   PageSizeOptions="pageSizeOptions"
+                                   AllItemsText=@Localizer["All"]
+                                   InfoFormat="@infoFormat" />
+                </PagerContent>
+            </MudTable>
+        }
+    </Authorized>
+</AuthorizeView>

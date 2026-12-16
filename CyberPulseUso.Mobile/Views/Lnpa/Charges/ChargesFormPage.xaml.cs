@@ -31,7 +31,8 @@ public partial class ChargesFormPage : ContentPage
         try
         {
             if (_viewModel.Statuses.Count == 0 ||
-                _viewModel.Groups.Count == 0)
+                _viewModel.Groups.Count == 0||
+                _viewModel.ChargeTypes.Count==0)
             {
                 await _viewModel.LoadAsync();
             }
@@ -51,19 +52,23 @@ public partial class ChargesFormPage : ContentPage
 
                 TxtName.Text = _charge.Name;
 
-                var groups = _viewModel.GetGroupsForEdit(
-                    _charge.GroupId);
-
+                var groups = _viewModel.GetGroupsForEdit(_charge.GroupId);
                 PkrGroup.ItemsSource = groups;
-
                 PkrGroup.SelectedItem = groups.FirstOrDefault(
                     x => x.Id == _charge.GroupId);
+
+
+                var chargeTypes = _viewModel.GetChargeTypesForEdit(_charge.ChargeTypeId);
+                PkrChargeType.ItemsSource = chargeTypes;
+                PkrChargeType.SelectedItem = chargeTypes.FirstOrDefault(
+                    x => x.Id == _charge.ChargeTypeId);
 
                 PkrStatus.SelectedItem =
                     _viewModel.Statuses.FirstOrDefault(
                         x => x.Id == _charge.StatuId);
 
                 PkrGroup.IsEnabled = true;
+                PkrChargeType.IsEnabled = true;
                 PkrStatus.IsEnabled = true;
             }
             else
@@ -71,11 +76,13 @@ public partial class ChargesFormPage : ContentPage
                 LblTitle.Text = "Nuevo cargo";
                 Title = "Nuevo cargo";
 
-                PkrGroup.ItemsSource =
-                    _viewModel.Groups.ToList();
-
+                PkrGroup.ItemsSource =_viewModel.Groups.ToList();
                 PkrGroup.SelectedItem = null;
                 PkrGroup.Title = "-- Seleccionar un grupo --";
+
+                PkrChargeType.ItemsSource = _viewModel.ChargeTypes.ToList();
+                PkrChargeType.SelectedItem = null;
+                PkrChargeType.Title = "-- Seleccionar un tipo de cargo --";
 
                 var activeStatus = _viewModel.Statuses.FirstOrDefault(
                     x => string.Equals(
@@ -134,6 +141,15 @@ public partial class ChargesFormPage : ContentPage
                 return;
             }
 
+            if (PkrChargeType.SelectedItem is not ChargeType chargeType)
+            {
+                await DisplayAlertAsync(
+                    "Validación",
+                    "Seleccione un tipo de cargo.",
+                    "Aceptar");
+                return;
+            }
+
             if (PkrStatus.SelectedItem is not Statu status)
             {
                 await DisplayAlertAsync(
@@ -154,13 +170,16 @@ public partial class ChargesFormPage : ContentPage
                     TxtName.Text,
                     group.Id,
                     _charge.GroupId,
+                    chargeType.Id,
+                    _charge.ChargeTypeId,
                     status.Id);
             }
             else
             {
                 await _viewModel.CreateAsync(
                     TxtName.Text,
-                    group.Id);
+                    group.Id,
+                    chargeType.Id);
             }
 
             if (!string.IsNullOrWhiteSpace(_viewModel.ErrorMessage))

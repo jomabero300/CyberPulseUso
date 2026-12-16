@@ -27,6 +27,11 @@ public partial class InputImg
 
     private async Task OnChange(InputFileChangeEventArgs e)
     {
+        if (e.FileCount == 0)
+        {
+            return;
+        }
+
         var file = e.File;
         if (file != null)
         {

@@ -13,6 +13,9 @@ public partial class Login
 {
     private LoginDTO loginDTO = new();
     private bool wasClore;
+    private bool _isShow;
+    private string PasswordInputIcon = Icons.Material.Filled.VisibilityOff;
+    private InputType PasswordInput = InputType.Password;
 
     [Inject] private NavigationManager NavigationManager { get; set; } = null!;
     [Inject] private IDialogService DialogService { get; set; } = null!;
@@ -24,6 +27,7 @@ public partial class Login
     private MudBlazor.MudTextField<string>? myTextField;
 
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = null!;
+
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -98,6 +102,22 @@ public partial class Login
             // Esto atrapará cualquier fallo de conexión, conversión de JSON o error interno de Blazor
             Snackbar.Add($"Error crítico: {ex.Message}", Severity.Error);
             Console.WriteLine(ex.ToString()); // Volcará la traza completa en la consola del navegador (F12)
+        }
+    }
+
+    private void TogglePasswordVisibility()
+    {
+        if (_isShow)
+        {
+            _isShow = false;
+            PasswordInputIcon = Icons.Material.Filled.VisibilityOff;
+            PasswordInput = InputType.Password;
+        }
+        else
+        {
+            _isShow = true;
+            PasswordInputIcon = Icons.Material.Filled.Visibility;
+            PasswordInput = InputType.Text;
         }
     }
 }

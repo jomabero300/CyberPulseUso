@@ -22,6 +22,10 @@ public partial class Register
     private MudBlazor.MudTextField<string>? myTextField;
     private Country selectedCountry = new();
 
+    private bool _isShow;
+    private string PasswordInputIcon = Icons.Material.Filled.VisibilityOff;
+    private InputType PasswordInput = InputType.Password;
+
     [Inject] private NavigationManager NavigationManager { get; set; } = null!;
     [Inject] private ILoginService LogInService { get; set; } = null!;
     [Inject] private IDialogService DialogService { get; set; } = null!;
@@ -213,4 +217,21 @@ public partial class Register
         }
         return !hasErrors;
     }
+
+    private void TogglePasswordVisibility()
+    {
+        if (_isShow)
+        {
+            _isShow = false;
+            PasswordInputIcon = Icons.Material.Filled.VisibilityOff;
+            PasswordInput = InputType.Password;
+        }
+        else
+        {
+            _isShow = true;
+            PasswordInputIcon = Icons.Material.Filled.Visibility;
+            PasswordInput = InputType.Text;
+        }
+    }
+
 }

@@ -92,11 +92,20 @@ builder.Services.AddScoped<ICategoryUnitOfWork, CategoryUnitOfWork>();
 builder.Services.AddScoped<IChargeRepository, ChargeRepository>();
 builder.Services.AddScoped<IChargeUnitOfWork, ChargeUnitOfWork>();
 
+builder.Services.AddScoped<IChargeTypeRepository, ChargeTypeRepository>();
+builder.Services.AddScoped<IChargeTypeUnitOfWork, ChargeTypeUnitOfWork>();
+
 builder.Services.AddScoped<IConventionRepository, ConventionRepository>();
 builder.Services.AddScoped<IConventionUnitOfWork, ConventionUnitOfWork>();
 
 builder.Services.AddScoped<IConventionValueRepository, ConventionValueRepository>();
 builder.Services.AddScoped<IConventionValueUnitOfWork, ConventionValueUnitOfWork>();
+
+builder.Services.AddScoped<IDirectGroupRepository, DirectGroupRepository>();
+builder.Services.AddScoped<IDirectGroupUnitOfWork, DirectGroupUnitOfWork>();
+
+builder.Services.AddScoped<IDirectLRPRepository, DirectLRPRepository>();
+builder.Services.AddScoped<IDirectLRPUnitOfWork, DirectLRPUnitOfWork>();
 
 builder.Services.AddScoped<IGroupRepository, GroupRepository>();
 builder.Services.AddScoped<IGroupUnitOfWork, GroupUnitOfWork>();
@@ -124,6 +133,16 @@ builder.Services.AddScoped<INormativeArticleRepository, NormativeArticleReposito
 builder.Services.AddScoped<INormativeUnitOfWork, NormativeUnitOfWork>();
 builder.Services.AddScoped<INormativeChapterUnitOfWork, NormativeChapterUnitOfWork>();
 builder.Services.AddScoped<INormativeArticleUnitOfWork, NormativeArticleUnitOfWork>();
+        builder.Services.AddScoped<IDirectLRPVRepository, DirectLRPVRepository>();
+        builder.Services.AddScoped<IDirectLRPVUnitOfWork, DirectLRPVUnitOfWork>(); 
+        builder.Services.AddScoped<IDirectPayrollConceptRepository, DirectPayrollConceptRepository>();
+        builder.Services.AddScoped<IDirectPayrollConceptUnitOfWork, DirectPayrollConceptUnitOfWork>(); 
+        builder.Services.AddScoped<IDirectPayrollSettlementRepository, DirectPayrollSettlementRepository>();
+        builder.Services.AddScoped<IDirectPayrollSettlementUnitOfWork, DirectPayrollSettlementUnitOfWork>(); 
+
+
+
+
 
 builder.Services.AddScoped<IMailHelper, MailHelper>();
 
@@ -158,10 +177,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     ClockSkew = TimeSpan.Zero
 });
 
-builder.Services.Configure<JwtSettings>(
-    builder.Configuration.GetSection("JwtSettings"));
+builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
 
 builder.Services.AddLocalization(option => option.ResourcesPath = "Resources");
+
 var app = builder.Build();
 
 SeedDataAsync(app);

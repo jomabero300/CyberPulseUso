@@ -11,6 +11,8 @@ public enum UserType
     Admi,
     [Display(Name = "Work", ResourceType = typeof(Literals))]
     work,
+    [Display(Name = "Dire", ResourceType = typeof(Literals))]
+    Dire,
     [Display(Name = "User", ResourceType = typeof(Literals))]
     User
 }

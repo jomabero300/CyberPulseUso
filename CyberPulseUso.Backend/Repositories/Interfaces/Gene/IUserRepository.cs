@@ -23,7 +23,6 @@ public interface IUserRepository
     Task<IEnumerable<User>> GetAsync(string id);
     Task<string> GenerateEmailConfirmationTokenAsync(User user);
     Task<IdentityResult> ConfirmEmailAsync(User user, string token);
-    //Task<IdentityResult> ConfirmEmailAsync(string email, string token);
     Task<SignInResult> LoginAsync(LoginDTO model);
     Task ResetAccessFailedCountAsync(User user);
     Task LogoutAsync();
@@ -33,6 +32,5 @@ public interface IUserRepository
     Task AddUserToRoleAsync(User user, string roleName);
     Task<bool> IsUserInRoleAsync(User user, string roleName);
     Task<IdentityResult> ResetPasswordAsNoTrackingAsync(string userId, string token, string newPassword);
-
     Task<ActionResponse<IEnumerable<User>>> GetReportAsync(PaginationDTO pagination);
 }

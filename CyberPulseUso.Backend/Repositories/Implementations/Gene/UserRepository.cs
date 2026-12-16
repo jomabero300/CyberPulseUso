@@ -32,14 +32,11 @@ public class UserRepository : IUserRepository
 
         return result;
     }
-
-
     public async Task CheckRoleAsync(string roleName) { if (!await _roleManager.RoleExistsAsync(roleName)) await _roleManager.CreateAsync(new IdentityRole { Name = roleName }); }
     public async Task<IdentityResult> ConfirmEmailAsync(User user, string token)
     {
         return await _userManager.ConfirmEmailAsync(user, token);
     }
-
     public async Task<string> GenerateEmailConfirmationTokenAsync(User user) => await _userManager.GenerateEmailConfirmationTokenAsync(user);
     public async Task<string> GeneratePasswordResetTokenAsync(User user) => await _userManager.GeneratePasswordResetTokenAsync(user);
     public async Task<IEnumerable<User>> GetAsync() => await _context.Users.AsNoTracking().OrderBy(x => x.FirstName).ToListAsync();
@@ -54,9 +51,6 @@ public class UserRepository : IUserRepository
         return user!;
     }
     public async Task<bool> IsUserInRoleAsync(User user, string roleName) => await _userManager.IsInRoleAsync(user, roleName);
-    //public async Task<SignInResult> LoginAsync(LoginDTO model) => await _signInManager.PasswordSignInAsync(model.Email, model.Password, false, true);
-
-
     public async Task<SignInResult> LoginAsync(LoginDTO model)
     {
         var user = await _userManager.FindByEmailAsync(model.Email);
@@ -71,7 +65,6 @@ public class UserRepository : IUserRepository
     }
 
 
-
     public async Task LogoutAsync() => await _signInManager.SignOutAsync();
     public async Task<IdentityResult> ResetPasswordAsync(User user, string token, string password)
     {
@@ -81,7 +74,7 @@ public class UserRepository : IUserRepository
     {
         var oldUser = await _context.Users.FirstOrDefaultAsync(x => x.Email == user.Email);
         if (oldUser == null) return IdentityResult.Failed(new IdentityError { Description = "Usuario no encontrado" });
-        oldUser.FirstName = user.FirstName; oldUser.LastName = user.LastName; oldUser.PhoneNumber = user.PhoneNumber; oldUser.ChargeId = user.ChargeId;
+        oldUser.FirstName = user.FirstName; oldUser.LastName = user.LastName; oldUser.PhoneNumber = user.PhoneNumber; oldUser.ChargeId = user.ChargeId; oldUser.DirectGroupId = user.DirectGroupId;
         if (!string.IsNullOrWhiteSpace(user.Photo) && !user.Photo.Contains(_configuration["FolderUsers"]!)) { var oldImage = !string.IsNullOrWhiteSpace(oldUser.Photo) ? $"{_env.WebRootPath}{_configuration["FolderUsers"]!}{oldUser.Photo}" : ""; oldUser.Photo = await HtmlUtilities.UploadImageAsync(user.Photo, $"{_env.WebRootPath}{_configuration["FolderUsers"]!}", oldImage); }
         return await _userManager.UpdateAsync(oldUser);
     }

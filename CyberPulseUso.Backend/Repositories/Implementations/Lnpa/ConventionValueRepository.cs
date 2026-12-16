@@ -118,13 +118,16 @@ public class ConventionValueRepository : GenericRepository<ConventionValue>, ICo
     public async Task<ActionResponse<ConventionValue>> UpdateAsync(ConventionValueDTO entity)
     {
         var model = await _context.Set<ConventionValue>().FindAsync(entity.Id);
+
         if (model == null)
             return new ActionResponse<ConventionValue> { WasSuccess = false, Message = "ERR005" };
 
         CopyMatchingProperties(entity, model, isUpdate: true);
+
         try
         {
             await _context.SaveChangesAsync();
+
             return new ActionResponse<ConventionValue> { WasSuccess = true, Result = model };
         }
         catch (DbUpdateException)

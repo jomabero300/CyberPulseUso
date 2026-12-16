@@ -1,6 +1,4 @@
-using Azure;
 using CyberPulseUso.Backend.Controllers.Gene;
-using CyberPulseUso.Backend.Helpers.Reports.Lnpa;
 using CyberPulseUso.Backend.Helpers.Reports.Lnpa.Liquidacion;
 using CyberPulseUso.Backend.UnitsOfWork.Interfaces;
 using CyberPulseUso.Backend.UnitsOfWork.Interfaces.Gene;
@@ -11,7 +9,6 @@ using CyberPulseUso.Shared.EntitiesDTO.Lnpa;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
 namespace CyberPulseUso.Backend.Controllers.Lnpa;
 

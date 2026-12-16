@@ -74,7 +74,7 @@
                             StrokeThickness="1">
 
                         <Grid ColumnDefinitions="*,Auto,Auto"
-                              RowDefinitions="Auto,Auto,Auto"
+                              RowDefinitions="Auto,Auto,Auto,Auto"
                               ColumnSpacing="8"
                               RowSpacing="4">
 
@@ -85,6 +85,10 @@
                             <Label Grid.Row="1"
                                    Text="{Binding Group.Name,
                                                   StringFormat='Grupo: {0}'}"
+                                   FontSize="13"/>
+
+                            <Label Grid.Row="2"
+                                   Text="{Binding ChargeType.Name, StringFormat='Tipo: {0}'}"
                                    FontSize="13"/>
 
                             <Label Grid.Row="2"

@@ -1,5 +1,4 @@
-﻿
-namespace CyberPulseUso.Backend.Helpers.Reports;
+﻿namespace CyberPulseUso.Backend.Helpers.Reports;
 
 public enum TextAlign
 {

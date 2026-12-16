@@ -19,18 +19,16 @@ public class ChargeRepository : GenericRepository<Charge>, IChargeRepository
         _context = context;
     }
 
-
     public override async Task<ActionResponse<IEnumerable<Charge>>> GetAsync()
     {
-        var query = await _context.Set<Charge>().Include(x=>x.Group).Include(x => x.Statu).AsNoTracking().OrderBy(x => x.Name).ToListAsync();
+        var query = await _context.Set<Charge>().Include(x=>x.Group).Include(x => x.Statu).Include(x=>x.ChargeType).AsNoTracking().OrderBy(x => x.Name).ToListAsync();
 
         return new ActionResponse<IEnumerable<Charge>> { WasSuccess = true, Result = query };
-
     }
 
     public override async Task<ActionResponse<Charge>> GetAsync(int id)
     {
-        var entity = await _context.Set<Charge>().AsNoTracking()
+        var entity = await _context.Set<Charge>().Include(x => x.Group).Include(x => x.Statu).Include(x => x.ChargeType).AsNoTracking()
             .FirstOrDefaultAsync(x => x.Id == id);
         if (entity == null)
             return new ActionResponse<Charge> { WasSuccess = false, Message = "ERR001" };
@@ -59,12 +57,13 @@ public class ChargeRepository : GenericRepository<Charge>, IChargeRepository
     public override async Task<ActionResponse<IEnumerable<Charge>>> GetAsync(PaginationDTO pagination)
     {
         IQueryable<Charge> query = _context.Set<Charge>().AsNoTracking();
-        query = query.Include(x => x.Group).Include(x => x.Statu);
+        query = query.Include(x => x.Group).Include(x => x.Statu).Include(x=>x.ChargeType);
                 if (!string.IsNullOrWhiteSpace(pagination.Filter))
         {
             var filter = pagination.Filter.Trim().ToLower();
             query = query.Where(x =>
                 (x.Name != null && x.Name.ToLower().Contains(filter)) ||
+                (x.ChargeType != null && x.ChargeType.Name!.ToLower().Contains(filter)) ||
                 (x.Statu != null && x.Statu.Name.ToLower().Contains(filter)));
         }
         query = query.OrderBy(x => x.Name);
@@ -78,8 +77,11 @@ public class ChargeRepository : GenericRepository<Charge>, IChargeRepository
     public async Task<ActionResponse<Charge>> AddAsync(ChargeDTO entity)
     {
         var model = new Charge();
+
         CopyMatchingProperties(entity, model, isUpdate: false);
+
         _context.Set<Charge>().Add(model);
+
         try
         {
             await _context.SaveChangesAsync();
@@ -100,17 +102,25 @@ public class ChargeRepository : GenericRepository<Charge>, IChargeRepository
         return await _context.Set<Charge>().AsNoTracking()
             .OrderBy(x => x.Id).ToListAsync();
     }
+    public async Task<IEnumerable<Charge>> GetComboAsync(bool IndiEst)
+    {
+        var ids = new[] { 70, 75, 81, 87 };
+        return await _context.Set<Charge>().AsNoTracking()
+            .Where(x=> ids.Contains( x.Id))
+            .OrderBy(x => x.Id).ToListAsync();
+    }
 
     public async Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination)
     {
         IQueryable<Charge> query = _context.Set<Charge>().AsNoTracking();
-        query = query.Include(x => x.Statu);
+        query = query.Include(x => x.Statu).Include(x=>x.ChargeType);
         
         if (!string.IsNullOrWhiteSpace(pagination.Filter))
         {
             var filter = pagination.Filter.Trim().ToLower();
             query = query.Where(x =>
                 (x.Name != null && x.Name.ToLower().Contains(filter)) ||
+                (x.ChargeType!= null && x.ChargeType.Name!.ToLower().Contains(filter)) ||
                 (x.Statu != null && x.Statu.Name.ToLower().Contains(filter)));
         }
 
@@ -164,4 +174,5 @@ public class ChargeRepository : GenericRepository<Charge>, IChargeRepository
             targetProperty.SetValue(target, value);
         }
     }
+
 }

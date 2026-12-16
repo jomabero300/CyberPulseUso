@@ -1,0 +1,12 @@
+﻿@if (chargeTypeDTO is null)
+{
+    <Loading />
+}
+else
+{
+    <MudDialog>
+        <DialogContent>
+            <ChargeTypeForm @ref="chargeTypeFormRef" ChargeTypeDTO="chargeTypeDTO" OnValidSubmit="EditAsync" ReturnAction="Return" />
+        </DialogContent>
+    </MudDialog>
+}

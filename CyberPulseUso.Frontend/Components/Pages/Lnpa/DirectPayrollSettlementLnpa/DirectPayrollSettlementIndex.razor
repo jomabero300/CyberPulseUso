@@ -1,0 +1,100 @@
+﻿@page "/directpayrollsettlements"
+
+<AuthorizeView Roles="Admi,SAdm,Dire" Context="auth">
+    <Authorized>
+
+        @if (loading)
+        {
+            <Loading />
+        }
+        else
+        {
+            <MudTable Items="@DirectPayrollSettlements"
+                      @ref="table"
+                      ServerData="LoadListAsync"
+                      Dense="true"
+                      Hover="true"
+                      Striped="true"
+                      FixedHeader="true"
+                      FixedFooter="true"
+                      Context="model">
+                <ToolBarContent>
+                    @if (auth.User.IsInRole("Dire"))
+                    {
+                        <div class="d-flex justify-content-between">
+                            <MudText Typo="Typo.h6" Class="me-4">@Localizer["Settlement"]</MudText>
+                            <MudButton Variant="Variant.Outlined"
+                                       EndIcon="@Icons.Material.Filled.Add"
+                                       Color="Color.Info" OnClick="@(() => ShowModalAsync())">
+                                @Localizer["New"]
+                            </MudButton>
+                        </div>
+                    }
+
+                
+                    <MudSpacer />
+
+                    <FilterComponent ApplyFilter="SetFilterValue" />
+                </ToolBarContent>
+                <HeaderContent>
+                    @if (!auth.User.IsInRole("Dire"))
+                    {
+                        <MudTh Style="text-align: center;">@Localizer["User"]</MudTh>
+                    }
+                    <MudTh Style="text-align: center;">@Localizer["Charge"]</MudTh>
+                    <MudTh Style="text-align: center;">@Localizer["Date"]</MudTh>
+                    <MudTh Style="text-align: center;">@Localizer["AccruedValue"]</MudTh>
+                    <MudTh Style="text-align: center;">@Localizer["DeductedValue"]</MudTh>
+                    <MudTh Style="text-align: center;">@Localizer["Total"]</MudTh>
+                    <MudTh Style="text-align: center;">@Localizer["Actions"]</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    @if (!auth.User.IsInRole("Dire"))
+                    {
+                        <MudTd>@model.User!.FullName</MudTd>
+                    }
+                    <MudTd> @model.Charge!.Name</MudTd>
+                    <MudTd Style="text-align: center;">@model.Date.ToString("dd/MM/yyyy HH:mm")</MudTd>
+                    <MudTd Style="text-align: right;">@model.AccruedValue.ToString("N2")</MudTd>
+                    <MudTd Style="text-align: right;">@model.DeductedValue.ToString("N2")</MudTd>
+                    <MudTd Style="text-align: right;">@((model.AccruedValue - model.DeductedValue).ToString("N2"))</MudTd>
+                    <MudTd Style="text-align: center;" Class="text-center align-middle">
+                        <MudTooltip Text="@Localizer["Edit"]">
+                            <MudButton Variant="Variant.Filled"
+                                       Color="Color.Warning"
+                                       Size="Size.Small"
+                                       OnClick="@(() => ShowModalAsync(model.ChargeId, model.Date.ToString(),model.UserId!, true))">
+                                <MudIcon Icon="@Icons.Material.Filled.Edit" />
+                            </MudButton>
+                        </MudTooltip>
+                        <MudTooltip Text="@Localizer["Delete"]">
+                            <MudButton Variant="Variant.Filled"
+                                       Color="Color.Error"
+                                       Size="Size.Small"
+                                       OnClick="@(() => DeleteAsync(@model))">
+                                <MudIcon Icon="@Icons.Material.Filled.Delete" />
+                            </MudButton>
+                        </MudTooltip>
+                        <MudTooltip Text="@Localizer["Pdf"]">
+                            <MudButton Variant="Variant.Filled"
+                                       Color="Color.Error"
+                                       Size="Size.Small"
+                                       OnClick="@(() => GeneReportAsync(model))">
+                                <MudIcon Icon="@Icons.Material.Filled.PictureAsPdf" />
+                            </MudButton>
+                        </MudTooltip>
+                    </MudTd>
+                </RowTemplate>
+                <NoRecordsContent>
+                    <MudText>@Localizer["NoRecords"]</MudText>
+                </NoRecordsContent>
+                <PagerContent>
+                    <MudTablePager RowsPerPageString=@Localizer["RecordsNumber"]
+                                   PageSizeOptions="pageSizeOptions"
+                                   AllItemsText=@Localizer["All"]
+                                   InfoFormat="@infoFormat" />
+                </PagerContent>
+            </MudTable>
+        }
+    </Authorized>
+</AuthorizeView>

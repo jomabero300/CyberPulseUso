@@ -1,6 +1,5 @@
 ﻿using CurrieTechnologies.Razor.SweetAlert2;
 using CyberPulseUso.Frontend.Repositories;
-using CyberPulseUso.Shared.Entities.Lnpa;
 using CyberPulseUso.Shared.EntitiesDTO.Gene;
 using CyberPulseUso.Shared.EntitiesDTO.Lnpa;
 using CyberPulseUso.Shared.Resources;
@@ -22,6 +21,9 @@ public partial class ChargeForm
     private StatuDTO selectedStatu = new();
     private List<StatuDTO>? status;
 
+    private ChargeTypeDTO selectedChargeType = new();
+    private List<ChargeTypeDTO>? chargeType;
+
 
     [EditorRequired, Parameter] public ChargeDTO ChargeDTO { get; set; } = null!;
     [EditorRequired, Parameter] public EventCallback OnValidSubmit { get; set; }
@@ -42,12 +44,18 @@ public partial class ChargeForm
 
         await LoadStatusAsync();
         await LoadGroupsAsync();
+        await LoadChargeTypeAsync();
+
 
         if (ChargeDTO.Id > 0)
         {
             selectedGroup = groups!.FirstOrDefault(x => x.Id == ChargeDTO.GroupId)!;
             ChargeDTO.Group = selectedGroup;
             ChargeDTO.GroupId = selectedGroup.Id;
+
+            selectedChargeType = chargeType!.FirstOrDefault(x => x.Id == ChargeDTO.ChargeTypeId)!;
+            ChargeDTO.ChargeType = selectedChargeType;
+            ChargeDTO.ChargeTypeId= selectedChargeType.Id;
 
             selectedStatu = status!.FirstOrDefault(x => x.Id == ChargeDTO.StatuId)!;
             _disable = false;
@@ -66,6 +74,7 @@ public partial class ChargeForm
 
         loading = false;
     }
+
     private async Task OnBeforeInternalNavigation(LocationChangingContext context)
     {
         var formwasEditad = editContext.IsModified();
@@ -150,5 +159,38 @@ public partial class ChargeForm
         selectedGroup = entity;
         ChargeDTO.GroupId = entity.Id;
         ChargeDTO.Group = entity;
+    }
+
+    private async Task LoadChargeTypeAsync()
+    {
+        var responseHttp = await Repository.GetAsync<List<ChargeTypeDTO>>("/api/chargetypes/combo");
+
+        if (responseHttp.Error)
+        {
+            var message = await responseHttp.GetErrorMessageAsync();
+            await SweetAlertService.FireAsync("Error", message, SweetAlertIcon.Error);
+            return;
+        }
+
+        chargeType = responseHttp.Response;
+    }
+    private async Task<IEnumerable<ChargeTypeDTO>> SearchChargeType(string searchText, CancellationToken cancellationToken)
+    {
+        await Task.Delay(5);
+
+        if (string.IsNullOrWhiteSpace(searchText))
+        {
+            return chargeType!;
+        }
+
+        return chargeType!
+            .Where(x => x.Name!.Contains(searchText, StringComparison.InvariantCultureIgnoreCase))
+            .ToList();
+    }
+    private void ChargeTypeChanged(ChargeTypeDTO entity)
+    {
+        selectedChargeType = entity;
+        ChargeDTO.ChargeTypeId= entity.Id;
+        ChargeDTO.ChargeType = entity;
     }
 }

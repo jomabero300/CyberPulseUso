@@ -151,11 +151,12 @@ public static class LiquidacionDocument
                         float porcentajeIngresos = totalComposicion > 0
                             ? (float)(model.TotalIngresos / totalComposicion)
                             : 1f;
-
+                        float relativo = (1 - porcentajeIngresos) * 100;
+                        if (relativo <= 0) relativo = 1;
                         c.Item().PaddingTop(4).Height(10).Background(BorderColor).Row(bar =>
                         {
                             bar.RelativeItem(porcentajeIngresos * 100).Background(AccentColor);
-                            bar.RelativeItem((1 - porcentajeIngresos) * 100).Background(Colors.Red.Lighten2);
+                            bar.RelativeItem(relativo).Background(Colors.Red.Lighten2);
                         });
                     });
 
