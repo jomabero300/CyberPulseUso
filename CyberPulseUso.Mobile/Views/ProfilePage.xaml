@@ -130,6 +130,49 @@
             </VerticalStackLayout>
 
 
+            <VerticalStackLayout Spacing="3"
+                                 IsVisible="{Binding IsDirectorRole}">
+                <Label Text="Grupo directo" />
+
+                <Button
+                    Text="{Binding DirectGroupDisplay}"
+                    Command="{Binding ToggleDirectGroupListCommand}"
+                    BackgroundColor="#EEEEEE"
+                    TextColor="Black"
+                    HorizontalOptions="Fill" />
+
+                <Border
+                    IsVisible="{Binding IsDirectGroupListVisible}"
+                    Stroke="#CCCCCC"
+                    Padding="5">
+
+                    <VerticalStackLayout>
+                        <SearchBar
+                            Placeholder="Buscar grupo directo..."
+                            Text="{Binding DirectGroupFilter}" />
+
+                        <CollectionView
+                            ItemsSource="{Binding FilteredDirectGroups}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedDirectGroup}"
+                            HeightRequest="150">
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Label
+                                        Text="{Binding Name}"
+                                        Padding="10" />
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}" />
+
             <ActivityIndicator
                 IsRunning="{Binding IsBusy}"
                 IsVisible="{Binding IsBusy}" />

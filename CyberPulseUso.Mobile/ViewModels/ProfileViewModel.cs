@@ -40,8 +40,6 @@ public partial class ProfileViewModel : ObservableObject
 
 
 
-
-
     private string countryFilter = string.Empty;
     public string CountryFilter
     {
@@ -139,6 +137,65 @@ public partial class ProfileViewModel : ObservableObject
             }
         }
     }
+
+    // --- PEGAR AQUÍ ---
+    public bool IsDirectorRole =>
+        string.Equals(User?.UserType.ToString(), "Dire", StringComparison.OrdinalIgnoreCase);
+
+    private ObservableCollection<DirectGroup> directGroups = new();
+    public ObservableCollection<DirectGroup> DirectGroups
+    {
+        get => directGroups;
+        set => SetProperty(ref directGroups, value);
+    }
+
+    private ObservableCollection<DirectGroup> filteredDirectGroups = new();
+    public ObservableCollection<DirectGroup> FilteredDirectGroups
+    {
+        get => filteredDirectGroups;
+        set => SetProperty(ref filteredDirectGroups, value);
+    }
+
+    private string directGroupFilter = string.Empty;
+    public string DirectGroupFilter
+    {
+        get => directGroupFilter;
+        set
+        {
+            if (SetProperty(ref directGroupFilter, value))
+                FilterDirectGroups();
+        }
+    }
+
+    private bool isDirectGroupListVisible;
+    public bool IsDirectGroupListVisible
+    {
+        get => isDirectGroupListVisible;
+        set => SetProperty(ref isDirectGroupListVisible, value);
+    }
+
+    private string directGroupDisplay = "Seleccione un grupo directo";
+    public string DirectGroupDisplay
+    {
+        get => directGroupDisplay;
+        set => SetProperty(ref directGroupDisplay, value);
+    }
+
+    private DirectGroup? selectedDirectGroup;
+    public DirectGroup? SelectedDirectGroup
+    {
+        get => selectedDirectGroup;
+        set
+        {
+            if (SetProperty(ref selectedDirectGroup, value) && value != null)
+            {
+                DirectGroupDisplay = value.Name!;
+                DirectGroupFilter = string.Empty;
+                IsDirectGroupListVisible = false;
+            }
+        }
+    }
+
     private string? imageUrl;
 
     public string? ImageUrl
@@ -232,6 +289,34 @@ public partial class ProfileViewModel : ObservableObject
 
             CountryDisplay = SelectedCountry?.Name ?? "Seleccione un país";
             ChargeDisplay = SelectedCharge?.Name ?? "Seleccione un cargo";
+
+
+            OnPropertyChanged(nameof(IsDirectorRole));
+
+            if (IsDirectorRole)
+            {
+                var directGroupsResponse =
+                    await _repository.GetAsync<ObservableCollection<DirectGroup>>(
+                        "api/directgroups/combo");
+
+                DirectGroups = directGroupsResponse ?? new ObservableCollection<DirectGroup>();
+
+                SelectedDirectGroup = User.DirectGroupId.HasValue
+                    ? DirectGroups.FirstOrDefault(x => x.Id == User.DirectGroupId.Value)
+                    : null;
+
+                FilteredDirectGroups = new ObservableCollection<DirectGroup>(DirectGroups);
+                DirectGroupDisplay = SelectedDirectGroup?.Name ?? "Seleccione un grupo directo";
+            }
+            else
+            {
+                DirectGroups.Clear();
+                FilteredDirectGroups.Clear();
+                SelectedDirectGroup = null;
+                DirectGroupDisplay = "Seleccione un grupo directo";
+                IsDirectGroupListVisible = false;
+            }
+
 
             // Mostrar fotografía actual.
             if (!string.IsNullOrWhiteSpace(User.Photo))
@@ -371,7 +456,9 @@ public partial class ProfileViewModel : ObservableObject
             // Actualizar los identificadores seleccionados.
             User.CountryId = SelectedCountry.Id;
             User.ChargeId = SelectedCharge?.Id;
-       
+
+            User.DirectGroupId = IsDirectorRole ? SelectedDirectGroup?.Id : null;
+
             // Conservar la preferencia de sesión.
             var rememberMe = await _tokenService.GetRememberMeAsync();
 
@@ -429,6 +516,7 @@ public partial class ProfileViewModel : ObservableObject
     {
         IsCountryListVisible = !IsCountryListVisible;
         IsChargeListVisible = false;
+        IsDirectGroupListVisible = false;
     }
 
     [RelayCommand]
@@ -437,6 +525,23 @@ public partial class ProfileViewModel : ObservableObject
         IsChargeListVisible = !IsChargeListVisible;
         IsCountryListVisible = false;
     }
+
+    private void FilterDirectGroups()
+    {
+        FilteredDirectGroups = new ObservableCollection<DirectGroup>(
+            DirectGroups.Where(x =>
+                !string.IsNullOrWhiteSpace(x.Name) &&
+                x.Name.Contains(DirectGroupFilter, StringComparison.OrdinalIgnoreCase)));
+    }
+
+    [RelayCommand]
+    private void ToggleDirectGroupList()
+    {
+        IsDirectGroupListVisible = !IsDirectGroupListVisible;
+        IsCountryListVisible = false;
+        IsChargeListVisible = false;
+    }
+
 
     private void LoadProfileImage()
     {

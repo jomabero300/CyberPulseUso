@@ -91,7 +91,7 @@
                                    Text="{Binding ChargeType.Name, StringFormat='Tipo: {0}'}"
                                    FontSize="13"/>
 
-                            <Label Grid.Row="2"
+                            <Label Grid.Row="3"
                                    Text="{Binding Statu.Name,
                                                   StringFormat='Estado: {0}'}"
                                    FontSize="13"

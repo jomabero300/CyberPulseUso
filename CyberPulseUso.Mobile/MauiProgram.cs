@@ -12,6 +12,8 @@ using CyberPulseUso.Mobile.Views.Lnpa.Categories;
 using CyberPulseUso.Mobile.Views.Lnpa.Charges;
 using CyberPulseUso.Mobile.Views.Lnpa.Conventions;
 using CyberPulseUso.Mobile.Views.Lnpa.ConventionValues;
+using CyberPulseUso.Mobile.Views.Lnpa.DirectGroups;
+using CyberPulseUso.Mobile.Views.Lnpa.DirectPayrollSettlements;
 using CyberPulseUso.Mobile.Views.Lnpa.Groups;
 using CyberPulseUso.Mobile.Views.Lnpa.LaborRemunerationParameter;
 using CyberPulseUso.Mobile.Views.Lnpa.LaborRemunerationParametersValues;
@@ -127,6 +129,12 @@ public static class MauiProgram
 
         builder.Services.AddTransient<NormativesViewModel>();
         builder.Services.AddTransient<NormativesPage>();
+
+        builder.Services.AddTransient<DirectGroupsViewModel>();
+        builder.Services.AddTransient<DirectGroupsPage>();
+
+        builder.Services.AddTransient<DirectPayrollSettlementsViewModel>();
+        builder.Services.AddTransient<DirectPayrollSettlementPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

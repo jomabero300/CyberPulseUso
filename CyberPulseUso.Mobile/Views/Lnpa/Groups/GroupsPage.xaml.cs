@@ -186,6 +186,4 @@ public partial class GroupsPage : ContentPage
                 "Aceptar");
         }
     }
-
-
 }

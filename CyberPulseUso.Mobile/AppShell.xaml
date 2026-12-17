@@ -101,10 +101,10 @@
             Clicked="OnLogoutMenuItemClicked"/>
         </Grid>
     </Shell.FlyoutFooter>
-
-    <ShellContent
+    <FlyoutItem FlyoutItemIsVisible="False" Route="Welcome">
+        <ShellContent
         Route="Welcome"
         FlyoutItemIsVisible="False"
         ContentTemplate="{DataTemplate views:WelcomePage}" />
-
+    </FlyoutItem>
 </Shell>

@@ -6,6 +6,8 @@ using CyberPulseUso.Mobile.Views.Lnpa.Categories;
 using CyberPulseUso.Mobile.Views.Lnpa.Charges;
 using CyberPulseUso.Mobile.Views.Lnpa.Conventions;
 using CyberPulseUso.Mobile.Views.Lnpa.ConventionValues;
+using CyberPulseUso.Mobile.Views.Lnpa.DirectGroups;
+using CyberPulseUso.Mobile.Views.Lnpa.DirectPayrollSettlements;
 using CyberPulseUso.Mobile.Views.Lnpa.Groups;
 using CyberPulseUso.Mobile.Views.Lnpa.LaborRemunerationParameter;
 using CyberPulseUso.Mobile.Views.Lnpa.LaborRemunerationParametersValues;
@@ -131,12 +133,16 @@ public partial class AppShell : Shell
         bool isWorker =
             string.Equals(role, "work", StringComparison.OrdinalIgnoreCase);
 
+        bool isDirect =
+            string.Equals(role, "Dire", StringComparison.OrdinalIgnoreCase);
+
         // Módulos exclusivos de administradores.
         if (isAdmin)
         {
             AddUsersFlyoutItem();
             AddCategoriesFlyoutItem();
             AddGroupsFlyoutItem();
+            AddDirectGroupsFlyoutItem();
             AddChargesFlyoutItem();
             AddConventionsFlyoutItem();
             AddConventionValuesFlyoutItem();
@@ -153,6 +159,11 @@ public partial class AppShell : Shell
         {
             AddPayrollSettlementsFlyoutItem();
         }
+        if (isAdmin || isDirect)
+        {
+            AddDirectPayrollSettlementsFlyoutItem();
+        }
+
     }
 
     private void AddLaborRemunerationParametersOtherValuesFlyoutItem()
@@ -186,15 +197,6 @@ public partial class AppShell : Shell
     public async Task NavigateToHomeAsync()
     {
         var user = await _tokenService.GetUserSessionAsync();
-
-        //await Shell.Current.DisplayAlertAsync(
-        //    "Datos de sesión",
-        //    $"Nombre: {user?.FullName}\n" +
-        //    $"Email: [{user?.Email}]\n" +
-        //    $"Tipo: [{user?.UserType}]\n" +
-        //    $"Cargo: [{user?.ChargeName}]",
-        //    "Aceptar");
-
 
         if (user is not null && !string.IsNullOrWhiteSpace(user.Photo))
         {
@@ -326,6 +328,8 @@ public partial class AppShell : Shell
 
         Items.Add(categoriesItem);
     }
+
+
     private void AddGroupsFlyoutItem()
     {
         if (Items.Any(x => x.Route == "Groups"))
@@ -357,6 +361,38 @@ public partial class AppShell : Shell
 
         Items.Add(groupsItem);
     }
+    private void AddDirectGroupsFlyoutItem()
+    {
+        if (Items.Any(x => x.Route == "DirectGroups"))
+            return;
+
+        var title = GetTitle("DirectGroups", "DirectGrupos1");
+
+        var groupsContent = new ShellContent
+        {
+            Title = title,
+            Route = "DirectGroupsContent",
+            ContentTemplate = new DataTemplate(
+                () => _serviceProvider.GetRequiredService<DirectGroupsPage>())
+        };
+
+        var groupsSection = new ShellSection
+        {
+            Items = { groupsContent }
+        };
+
+        var groupsItem = new FlyoutItem
+        {
+            Title = title,
+            Route = "DirectGroups",
+            Icon = "icon_groups.svg"
+        };
+
+        groupsItem.Items.Add(groupsSection);
+
+        Items.Add(groupsItem);
+    }
+
     private void AddChargesFlyoutItem()
     {
         if (Items.Any(x => x.Route == "Charges"))
@@ -447,6 +483,8 @@ public partial class AppShell : Shell
         item.Items.Add(section);
         Items.Add(item);
     }
+
+
     private void AddLaborRemunerationParametersFlyoutItem()
     {
         if (Items.Any(x => x.Route == "LaborRemunerationParameters"))
@@ -536,6 +574,36 @@ public partial class AppShell : Shell
 
         payrollSettlementsItem.Items.Add(payrollSettlementsSection);
         Items.Add(payrollSettlementsItem);
+    }
+    private void AddDirectPayrollSettlementsFlyoutItem()
+    {
+        if (Items.Any(x => x.Route == "DirectPayrollSettlements"))
+            return;
+
+        var title = GetTitle("DirectPayrollSettlement", "Liquidación directa");
+
+        var directPayrollSettlementsContent = new ShellContent
+        {
+            Title = title,
+            Route = "DirectPayrollSettlementsContent",
+            ContentTemplate = new DataTemplate(
+                () => _serviceProvider.GetRequiredService<DirectPayrollSettlementPage>())
+        };
+
+        var payrollSettlementsSection = new ShellSection
+        {
+            Items = { directPayrollSettlementsContent }
+        };
+
+        var directPayrollSettlementsItem = new FlyoutItem
+        {
+            Title = title,
+            Route = "DirectPayrollSettlements",
+            Icon = "icon_payroll.svg"
+        };
+
+        directPayrollSettlementsItem.Items.Add(payrollSettlementsSection);
+        Items.Add(directPayrollSettlementsItem);
     }
     private void AddPayrollConceptsFlyoutItem()
     {

@@ -25,5 +25,4 @@ public class DirectGroup
     [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
     public int StatuId { get; set; }
     public Statu? Statu { get; set; }
-
 }
