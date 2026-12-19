@@ -28,6 +28,8 @@ public class ApplicationDbContext : IdentityDbContext<User>
     public DbSet<DirectLRP> DirectLRPs { get; set; }
     public DbSet<DirectLRPOV> DirectLRPOVs { get; set; }
     public DbSet<DirectLRPV> DirectLRPVs { get; set; }
+    public DbSet<DirectOV> DirectOVs { get; set; }
+    public DbSet<DirectOVC> DirectOVCs { get; set; }
     public DbSet<DirectPayrollConcept> DirectPayrollConcepts { get; set; }
     public DbSet<DirectPayrollSettlement> DirectPayrollSettlements { get; set; }
     public DbSet<Group> Groups { get; set; }
@@ -186,6 +188,11 @@ public class ApplicationDbContext : IdentityDbContext<User>
 
                 entity.HasIndex(x => new { x.NormativeChapterId, x.SortOrder });
             });
+
+        builder.Entity<DirectOVC>()
+            .HasIndex(x => x.Name)
+            .IsUnique();
+
 
         builder.Entity<PayrollConcept>()
             .HasIndex(x => x.Name)

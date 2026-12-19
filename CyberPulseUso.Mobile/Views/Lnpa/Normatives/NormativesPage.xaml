@@ -4,8 +4,50 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="CyberPulseUso.Mobile.Views.Lnpa.Normatives.NormativesPage"
     Title="Documentos normativos">
-
     <Grid RowDefinitions="Auto,*"
+          Padding="15"
+          RowSpacing="12">
+
+        <Label Grid.Row="0"
+               Text="VISOR DE DOCUMENTOS NORMATIVOS"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Grid Grid.Row="1"
+              RowDefinitions="Auto,Auto,Auto,*"
+              RowSpacing="12">
+
+            <Picker Grid.Row="0"
+                    x:Name="NormativesPicker"
+                    Title="Seleccione un documento"
+                    ItemsSource="{Binding Normatives}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding SelectedNormative}" />
+
+            <ActivityIndicator Grid.Row="1"
+                               IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+            <Label Grid.Row="2"
+                   Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" />
+            <!-- Si no tienes converter, usa un bool HasError en el ViewModel -->
+
+            <ScrollView Grid.Row="3"
+                        VerticalOptions="Fill"
+                        HorizontalOptions="Fill">
+                <VerticalStackLayout
+                    x:Name="ChaptersContainer"
+                    Padding="0,0,0,24"
+                    Spacing="8" />
+            </ScrollView>
+        </Grid>
+
+    </Grid>
+    <!--<Grid RowDefinitions="Auto,*"
           Padding="15"
           RowSpacing="12">
 
@@ -41,12 +83,8 @@
                     x:Name="ChaptersContainer"
                     Spacing="8" />
             </ScrollView>
-
-
-
-
         </VerticalStackLayout>
 
-    </Grid>
+    </Grid>-->
 
 </ContentPage>

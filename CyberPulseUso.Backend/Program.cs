@@ -133,16 +133,19 @@ builder.Services.AddScoped<INormativeArticleRepository, NormativeArticleReposito
 builder.Services.AddScoped<INormativeUnitOfWork, NormativeUnitOfWork>();
 builder.Services.AddScoped<INormativeChapterUnitOfWork, NormativeChapterUnitOfWork>();
 builder.Services.AddScoped<INormativeArticleUnitOfWork, NormativeArticleUnitOfWork>();
-        builder.Services.AddScoped<IDirectLRPVRepository, DirectLRPVRepository>();
-        builder.Services.AddScoped<IDirectLRPVUnitOfWork, DirectLRPVUnitOfWork>(); 
-        builder.Services.AddScoped<IDirectPayrollConceptRepository, DirectPayrollConceptRepository>();
-        builder.Services.AddScoped<IDirectPayrollConceptUnitOfWork, DirectPayrollConceptUnitOfWork>(); 
-        builder.Services.AddScoped<IDirectPayrollSettlementRepository, DirectPayrollSettlementRepository>();
-        builder.Services.AddScoped<IDirectPayrollSettlementUnitOfWork, DirectPayrollSettlementUnitOfWork>(); 
 
-
-
-
+builder.Services.AddScoped<IDirectLRPVRepository, DirectLRPVRepository>();
+builder.Services.AddScoped<IDirectLRPVUnitOfWork, DirectLRPVUnitOfWork>(); 
+builder.Services.AddScoped<IDirectPayrollConceptRepository, DirectPayrollConceptRepository>();
+builder.Services.AddScoped<IDirectPayrollConceptUnitOfWork, DirectPayrollConceptUnitOfWork>(); 
+builder.Services.AddScoped<IDirectPayrollSettlementRepository, DirectPayrollSettlementRepository>();
+builder.Services.AddScoped<IDirectPayrollSettlementUnitOfWork, DirectPayrollSettlementUnitOfWork>(); 
+builder.Services.AddScoped<IDirectOVRepository, DirectOVRepository>();
+builder.Services.AddScoped<IDirectOVUnitOfWork, DirectOVUnitOfWork>(); 
+builder.Services.AddScoped<IDirectOVCRepository, DirectOVCRepository>();
+builder.Services.AddScoped<IDirectOVCUnitOfWork, DirectOVCUnitOfWork>(); 
+builder.Services.AddScoped<IDirectLRPOVRepository, DirectLRPOVRepository>();
+builder.Services.AddScoped<IDirectLRPOVUnitOfWork, DirectLRPOVUnitOfWork>(); 
 
 builder.Services.AddScoped<IMailHelper, MailHelper>();
 

@@ -781,6 +781,15 @@ namespace CyberPulseUso.Shared.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Other concepts.
+        /// </summary>
+        public static string Directovcs {
+            get {
+                return ResourceManager.GetString("Directovcs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Directs.
         /// </summary>
         public static string Directs {
@@ -1569,6 +1578,15 @@ namespace CyberPulseUso.Shared.Resources {
         public static string NotUserYet {
             get {
                 return ResourceManager.GetString("NotUserYet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Other Values.
+        /// </summary>
+        public static string OtherValues {
+            get {
+                return ResourceManager.GetString("OtherValues", resourceCulture);
             }
         }
         

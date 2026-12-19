@@ -1053,4 +1053,10 @@
   <data name="Settlement" xml:space="preserve">
     <value>Liquidación</value>
   </data>
+  <data name="Directovcs" xml:space="preserve">
+    <value>Otros Conceptos</value>
+  </data>
+  <data name="OtherValues" xml:space="preserve">
+    <value>Otros Valores</value>
+  </data>
 </root>

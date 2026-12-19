@@ -1,0 +1,12 @@
+﻿@if (directOVCDTO is null)
+{
+    <Loading />
+}
+else
+{
+    <MudDialog>
+        <DialogContent>
+            <DirectOVCForm @ref="DirectOVCFormRef" DirectOVCDTO="directOVCDTO" OnValidSubmit="EditAsync" ReturnAction="Return" />
+        </DialogContent>
+    </MudDialog>
+}

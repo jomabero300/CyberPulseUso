@@ -593,8 +593,8 @@ namespace CyberPulseUso.Backend.Data.Migrations
                     b.Property<int>("StatuId")
                         .HasColumnType("int");
 
-                    b.Property<double>("Value")
-                        .HasColumnType("float");
+                    b.Property<decimal>("Value")
+                        .HasColumnType("DECIMAL(18,2)");
 
                     b.HasKey("Id");
 
@@ -637,6 +637,58 @@ namespace CyberPulseUso.Backend.Data.Migrations
                     b.HasIndex("StatuId");
 
                     b.ToTable("DirectLRPVs", "Lnpa");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectOV", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DirectOVCId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StatuId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Value")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DirectOVCId");
+
+                    b.HasIndex("StatuId");
+
+                    b.ToTable("DirectOVs", "Lnpa");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectOVC", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.Property<int>("StatuId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.HasIndex("StatuId");
+
+                    b.ToTable("DirectOVCs", "Lnpa");
                 });
 
             modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectPayrollConcept", b =>
@@ -876,8 +928,8 @@ namespace CyberPulseUso.Backend.Data.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasMaxLength(7000)
-                        .HasColumnType("varchar(7000)");
+                        .HasMaxLength(8000)
+                        .HasColumnType("varchar(8000)");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -1377,6 +1429,36 @@ namespace CyberPulseUso.Backend.Data.Migrations
                     b.Navigation("DLRP");
 
                     b.Navigation("DirectGroup");
+
+                    b.Navigation("Statu");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectOV", b =>
+                {
+                    b.HasOne("CyberPulseUso.Shared.Entities.Lnpa.DirectOVC", "DirectOVC")
+                        .WithMany()
+                        .HasForeignKey("DirectOVCId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CyberPulseUso.Shared.Entities.Gene.Statu", "Statu")
+                        .WithMany()
+                        .HasForeignKey("StatuId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DirectOVC");
+
+                    b.Navigation("Statu");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.DirectOVC", b =>
+                {
+                    b.HasOne("CyberPulseUso.Shared.Entities.Gene.Statu", "Statu")
+                        .WithMany()
+                        .HasForeignKey("StatuId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("Statu");
                 });

@@ -31,6 +31,9 @@
                     <MudNavLink Href="directlrps" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Crib" IconColor="Color.Success"> @Localizer["LaborRemunerationParameterss"]</MudNavLink>
                     <MudNavLink Href="directlrpvs" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Crib" IconColor="Color.Secondary"> @Localizer["LaborRemunerationParametersValue"]</MudNavLink>
                     <MudNavLink Href="directpayrollconcepts" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Approval" IconColor="Color.Warning"> @Localizer["PayrollConcepts"]</MudNavLink>
+                    <MudNavLink Href="directlrpovs" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.FoodBank" IconColor="Color.Secondary"> @Localizer["laborremunerationparametersothervalues"]</MudNavLink>
+                    <MudNavLink Href="directovcs" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.FoodBank" IconColor="Color.Secondary"> @Localizer["OtherValues"]</MudNavLink>
+
                 </MudNavGroup>
              </MudNavGroup>
 
@@ -42,16 +45,7 @@
                             IconColor="Color.Error">
                     Remuneración laboral
                 </MudNavLink>
-
-@*                 <MudButton StartIcon="@Icons.Material.Filled.PictureAsPdf"
-                           Color="Color.Error"
-                           Variant="Variant.Text"
-                           Size="Size.Small"
-                           Style="margin-left: 24px; font-size: 0.75rem;text-transform: none;"
-                           OnClick="GenerarReportePivotAsync">
-                    Remuneración laboral
-                </MudButton>
- *@             </MudNavGroup>
+             </MudNavGroup>
 
         </Authorized>
     </AuthorizeView>

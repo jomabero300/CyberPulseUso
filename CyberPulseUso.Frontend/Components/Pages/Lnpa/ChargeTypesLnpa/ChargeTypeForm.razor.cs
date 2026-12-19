@@ -104,5 +104,4 @@ public partial class ChargeTypeForm
         ChargeTypeDTO.StatuId = entity.Id;
         ChargeTypeDTO.Statu = entity;
     }
-
 }

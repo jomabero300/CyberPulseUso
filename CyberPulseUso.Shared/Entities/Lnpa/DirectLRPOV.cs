@@ -14,6 +14,7 @@ public class DirectLRPOV
     [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
     public int DLRPId { get; set; }
 
+    [Column(TypeName = "DECIMAL(18,2)")]
     [Display(Name = "Value", ResourceType = typeof(Literals))]
     [Required(ErrorMessageResourceName = "RequiredField", ErrorMessageResourceType = typeof(Literals))]
     public double Value { get; set; }

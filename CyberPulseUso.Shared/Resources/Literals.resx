@@ -1033,4 +1033,10 @@
   <data name="Settlement" xml:space="preserve">
     <value>Settlement</value>
   </data>
+  <data name="Directovcs" xml:space="preserve">
+    <value>Other concepts</value>
+  </data>
+  <data name="OtherValues" xml:space="preserve">
+    <value>Other Values</value>
+  </data>
 </root>

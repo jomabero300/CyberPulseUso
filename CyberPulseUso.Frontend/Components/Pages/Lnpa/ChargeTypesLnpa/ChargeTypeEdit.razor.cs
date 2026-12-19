@@ -1,4 +1,3 @@
-using CyberPulseUso.Frontend.Components.Pages.Lnpa.ChargesLnpa;
 using CyberPulseUso.Frontend.Repositories;
 using CyberPulseUso.Shared.EntitiesDTO.Lnpa;
 using CyberPulseUso.Shared.Resources;
@@ -59,5 +58,4 @@ public partial class ChargeTypeEdit
     {
         MudDialog.Cancel();
     }
-
 }

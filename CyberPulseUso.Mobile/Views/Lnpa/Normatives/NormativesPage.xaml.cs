@@ -5,8 +5,8 @@ namespace CyberPulseUso.Mobile.Views.Lnpa.Normatives;
 
 public partial class NormativesPage : ContentPage
 {
-    private readonly NormativesViewModel _viewModel;    
-
+    private readonly NormativesViewModel _viewModel;
+    private bool _isLoadingSelection;
     public NormativesPage(NormativesViewModel viewModel)
     {
         InitializeComponent();
@@ -26,12 +26,38 @@ public partial class NormativesPage : ContentPage
         }
     }
 
+    //private async void NormativesPicker_SelectedIndexChanged(object? sender, EventArgs e)
+    //{
+    //    if (NormativesPicker.SelectedItem is NormativeDTO normative)
+    //    {
+    //        await _viewModel.LoadTreeAsync(normative);
+    //        LoadChapters();
+    //    }
+    //}
+
     private async void NormativesPicker_SelectedIndexChanged(object? sender, EventArgs e)
     {
-        if (NormativesPicker.SelectedItem is NormativeDTO normative)
+        if (_isLoadingSelection)
+            return;
+
+        if (NormativesPicker.SelectedItem is not NormativeDTO normative)
         {
+            ChaptersContainer.Children.Clear();
+            return;
+        }
+
+        try
+        {
+            _isLoadingSelection = true;
+            NormativesPicker.IsEnabled = false;
+
             await _viewModel.LoadTreeAsync(normative);
             LoadChapters();
+        }
+        finally
+        {
+            NormativesPicker.IsEnabled = true;
+            _isLoadingSelection = false;
         }
     }
     private void LoadChapters()
