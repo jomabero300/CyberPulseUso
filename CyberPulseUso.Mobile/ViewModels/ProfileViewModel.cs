@@ -4,10 +4,13 @@ using CyberPulseUso.Mobile.Configuration;
 using CyberPulseUso.Mobile.Services.Interfaces;
 using CyberPulseUso.Shared.Entities.Gene;
 using CyberPulseUso.Shared.Entities.Lnpa;
+using CyberPulseUso.Shared.Enums;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 
 namespace CyberPulseUso.Mobile.ViewModels;
+
+public sealed record UserTypeOption(UserType Value, string DisplayName);
 
 public partial class ProfileViewModel : ObservableObject
 {
@@ -15,30 +18,91 @@ public partial class ProfileViewModel : ObservableObject
     private readonly IAuthenticationService _authenticationService;
     private readonly ITokenService _tokenService;
 
-    private User _user = new();
+    private bool _isLoadingProfile;
 
+    private User _user = new();
     public User User
     {
         get => _user;
         set => SetProperty(ref _user, value);
     }
 
-    private ObservableCollection<Country> countries = new();
+    // --- ROL (UserType) ---
+    private ObservableCollection<UserTypeOption> roles = new();
+    public ObservableCollection<UserTypeOption> Roles
+    {
+        get => roles;
+        set => SetProperty(ref roles, value);
+    }
 
+    private ObservableCollection<UserTypeOption> filteredRoles = new();
+    public ObservableCollection<UserTypeOption> FilteredRoles
+    {
+        get => filteredRoles;
+        set => SetProperty(ref filteredRoles, value);
+    }
+
+    private string roleFilter = string.Empty;
+    public string RoleFilter
+    {
+        get => roleFilter;
+        set
+        {
+            if (SetProperty(ref roleFilter, value))
+                FilterRoles();
+        }
+    }
+
+    private bool isRoleListVisible;
+    public bool IsRoleListVisible
+    {
+        get => isRoleListVisible;
+        set => SetProperty(ref isRoleListVisible, value);
+    }
+
+    private string roleDisplay = "--Seleccionar un Rol--";
+    public string RoleDisplay
+    {
+        get => roleDisplay;
+        set => SetProperty(ref roleDisplay, value);
+    }
+
+    private UserTypeOption? selectedRole;
+    public UserTypeOption? SelectedRole
+    {
+        get => selectedRole;
+        set
+        {
+            if (!SetProperty(ref selectedRole, value))
+                return;
+
+            RoleDisplay = value?.DisplayName ?? "--Seleccionar un Rol--";
+            RoleFilter = string.Empty;
+            IsRoleListVisible = false;
+            OnPropertyChanged(nameof(IsDirectorRole));
+
+            if (!_isLoadingProfile)
+                _ = HandleRoleChangedAsync(value?.Value);
+        }
+    }
+
+    public bool IsDirectorRole =>
+        SelectedRole?.Value == UserType.Dire;
+
+    // --- PAÍS ---
+    private ObservableCollection<Country> countries = new();
     public ObservableCollection<Country> Countries
     {
         get => countries;
         set => SetProperty(ref countries, value);
     }
-    private ObservableCollection<Charge> charges = new();
 
-    public ObservableCollection<Charge> Charges
+    private ObservableCollection<Country> filteredCountries = new();
+    public ObservableCollection<Country> FilteredCountries
     {
-        get => charges;
-        set => SetProperty(ref charges, value);
+        get => filteredCountries;
+        set => SetProperty(ref filteredCountries, value);
     }
-
-
 
     private string countryFilter = string.Empty;
     public string CountryFilter
@@ -51,44 +115,11 @@ public partial class ProfileViewModel : ObservableObject
         }
     }
 
-    private ObservableCollection<Country> filteredCountries = new();
-    public ObservableCollection<Country> FilteredCountries
-    {
-        get => filteredCountries;
-        set => SetProperty(ref filteredCountries, value);
-    }
-
-    private string chargeFilter = string.Empty;
-    public string ChargeFilter
-    {
-        get => chargeFilter;
-        set
-        {
-            if (SetProperty(ref chargeFilter, value))
-                FilterCharges();
-        }
-    }
-
-    private ObservableCollection<Charge> filteredCharges = new();
-    public ObservableCollection<Charge> FilteredCharges
-    {
-        get => filteredCharges;
-        set => SetProperty(ref filteredCharges, value);
-    }
-
-
     private bool isCountryListVisible;
     public bool IsCountryListVisible
     {
         get => isCountryListVisible;
         set => SetProperty(ref isCountryListVisible, value);
-    }
-
-    private bool isChargeListVisible;
-    public bool IsChargeListVisible
-    {
-        get => isChargeListVisible;
-        set => SetProperty(ref isChargeListVisible, value);
     }
 
     private string countryDisplay = "Seleccione un país";
@@ -98,17 +129,7 @@ public partial class ProfileViewModel : ObservableObject
         set => SetProperty(ref countryDisplay, value);
     }
 
-    private string chargeDisplay = "Seleccione un cargo";
-    public string ChargeDisplay
-    {
-        get => chargeDisplay;
-        set => SetProperty(ref chargeDisplay, value);
-    }
-
-
-
     private Country? selectedCountry;
-
     public Country? SelectedCountry
     {
         get => selectedCountry;
@@ -122,26 +143,66 @@ public partial class ProfileViewModel : ObservableObject
             }
         }
     }
-    private Charge? selectedCharge;
 
+    // --- CARGO ---
+    private ObservableCollection<Charge> charges = new();
+    public ObservableCollection<Charge> Charges
+    {
+        get => charges;
+        set => SetProperty(ref charges, value);
+    }
+
+    private ObservableCollection<Charge> filteredCharges = new();
+    public ObservableCollection<Charge> FilteredCharges
+    {
+        get => filteredCharges;
+        set => SetProperty(ref filteredCharges, value);
+    }
+
+    private string chargeFilter = string.Empty;
+    public string ChargeFilter
+    {
+        get => chargeFilter;
+        set
+        {
+            if (SetProperty(ref chargeFilter, value))
+                FilterCharges();
+        }
+    }
+
+    private bool isChargeListVisible;
+    public bool IsChargeListVisible
+    {
+        get => isChargeListVisible;
+        set => SetProperty(ref isChargeListVisible, value);
+    }
+
+    private string chargeDisplay = "Seleccione un cargo";
+    public string ChargeDisplay
+    {
+        get => chargeDisplay;
+        set => SetProperty(ref chargeDisplay, value);
+    }
+
+    private Charge? selectedCharge;
     public Charge? SelectedCharge
     {
         get => selectedCharge;
         set
         {
-            if (SetProperty(ref selectedCharge, value) && value != null)
-            {
-                ChargeDisplay = value.Name!;
-                ChargeFilter = string.Empty;
-                IsChargeListVisible = false;
-            }
+            if (!SetProperty(ref selectedCharge, value))
+                return;
+
+            ChargeDisplay = value?.Name ?? "Seleccione un cargo";
+            ChargeFilter = string.Empty;
+            IsChargeListVisible = false;
+
+            if (!_isLoadingProfile)
+                _ = HandleChargeChangedAsync(value);
         }
     }
 
-    // --- PEGAR AQUÍ ---
-    public bool IsDirectorRole =>
-        string.Equals(User?.UserType.ToString(), "Dire", StringComparison.OrdinalIgnoreCase);
-
+    // --- GRUPO DIRECTO ---
     private ObservableCollection<DirectGroup> directGroups = new();
     public ObservableCollection<DirectGroup> DirectGroups
     {
@@ -196,8 +257,8 @@ public partial class ProfileViewModel : ObservableObject
         }
     }
 
+    // --- OTROS ---
     private string? imageUrl;
-
     public string? ImageUrl
     {
         get => imageUrl;
@@ -205,7 +266,6 @@ public partial class ProfileViewModel : ObservableObject
     }
 
     private string errorMessage = string.Empty;
-
     public string ErrorMessage
     {
         get => errorMessage;
@@ -213,13 +273,11 @@ public partial class ProfileViewModel : ObservableObject
     }
 
     private bool isBusy;
-
     public bool IsBusy
     {
         get => isBusy;
         set => SetProperty(ref isBusy, value);
     }
-
 
     private ImageSource? profileImage;
     public ImageSource? ProfileImage
@@ -228,9 +286,10 @@ public partial class ProfileViewModel : ObservableObject
         set => SetProperty(ref profileImage, value);
     }
 
-
-
-    public ProfileViewModel(IApiRepository repository, ITokenService tokenService, IAuthenticationService authenticationService)
+    public ProfileViewModel(
+        IApiRepository repository,
+        ITokenService tokenService,
+        IAuthenticationService authenticationService)
     {
         _repository = repository;
         _tokenService = tokenService;
@@ -246,9 +305,10 @@ public partial class ProfileViewModel : ObservableObject
         try
         {
             IsBusy = true;
+            _isLoadingProfile = true;
             ErrorMessage = string.Empty;
 
-            // Consultar usuario autenticado.
+            // 1. Consultar usuario autenticado.
             var user = await _repository.GetAsync<User>("api/accounts");
 
             if (user is null)
@@ -258,75 +318,47 @@ public partial class ProfileViewModel : ObservableObject
             }
 
             User = user;
-
             LoadProfileImage();
 
-            // Cargar países.
+            // 2. Cargar opciones de Rol (solo Dire y work) y seleccionar el actual si existe.
+            LoadRoleOptions(User.UserType);
+
+            // 3. Cargar países y seleccionar el actual.
             var countriesResponse =
                 await _repository.GetAsync<ObservableCollection<Country>>(
                     "api/countries/combo");
-
             Countries = countriesResponse ?? new ObservableCollection<Country>();
-
-            // Cargar cargos.
-            var chargesResponse =
-                await _repository.GetAsync<ObservableCollection<Charge>>(
-                    "api/charges/combo");
-
-            Charges = chargesResponse ?? new ObservableCollection<Charge>();
-
-            // Seleccionar país actual.
-            SelectedCountry = Countries.FirstOrDefault(
-                x => x.Id == User.CountryId);
-
-            // Seleccionar cargo actual.
-            SelectedCharge = User.ChargeId.HasValue
-                ? Charges.FirstOrDefault(x => x.Id == User.ChargeId.Value)
-                : null;
-
             FilteredCountries = new ObservableCollection<Country>(Countries);
-            FilteredCharges = new ObservableCollection<Charge>(Charges);
 
+            SelectedCountry = Countries.FirstOrDefault(x => x.Id == User.CountryId);
             CountryDisplay = SelectedCountry?.Name ?? "Seleccione un país";
-            ChargeDisplay = SelectedCharge?.Name ?? "Seleccione un cargo";
 
+            // 4. Cargar cargos solo si hay un rol seleccionado.
+            if (SelectedRole is not null)
+            {
+                await LoadChargesByRoleAsync(SelectedRole.Value, User.ChargeId);
+            }
+            else
+            {
+                ClearCharges();
+            }
 
             OnPropertyChanged(nameof(IsDirectorRole));
 
-            if (IsDirectorRole)
+            // 5. Cargar grupos directos solo si el rol es Dire y hay un cargo seleccionado.
+            if (IsDirectorRole && SelectedCharge is not null)
             {
-                var directGroupsResponse =
-                    await _repository.GetAsync<ObservableCollection<DirectGroup>>(
-                        "api/directgroups/combo");
-
-                DirectGroups = directGroupsResponse ?? new ObservableCollection<DirectGroup>();
-
-                SelectedDirectGroup = User.DirectGroupId.HasValue
-                    ? DirectGroups.FirstOrDefault(x => x.Id == User.DirectGroupId.Value)
-                    : null;
-
-                FilteredDirectGroups = new ObservableCollection<DirectGroup>(DirectGroups);
-                DirectGroupDisplay = SelectedDirectGroup?.Name ?? "Seleccione un grupo directo";
+                await LoadDirectGroupsByChargeAsync(SelectedCharge.Id, User.DirectGroupId);
             }
             else
             {
-                DirectGroups.Clear();
-                FilteredDirectGroups.Clear();
-                SelectedDirectGroup = null;
-                DirectGroupDisplay = "Seleccione un grupo directo";
-                IsDirectGroupListVisible = false;
+                ClearDirectGroups();
             }
 
-
-            // Mostrar fotografía actual.
-            if (!string.IsNullOrWhiteSpace(User.Photo))
-            {
-                ImageUrl = $"data:image/jpeg;base64,{User.Photo}";
-            }
-            else
-            {
-                ImageUrl = null;
-            }
+            // 6. Mostrar fotografía actual.
+            ImageUrl = !string.IsNullOrWhiteSpace(User.Photo)
+                ? $"data:image/jpeg;base64,{User.Photo}"
+                : null;
         }
         catch (HttpRequestException ex)
         {
@@ -340,10 +372,171 @@ public partial class ProfileViewModel : ObservableObject
         }
         finally
         {
+            _isLoadingProfile = false;
             IsBusy = false;
         }
     }
 
+    private async Task HandleChargeChangedAsync(Charge? newCharge)
+    {
+        ClearDirectGroups();
+
+        // Solo consultar si el rol es Dire y hay un cargo seleccionado.
+        if (!IsDirectorRole || newCharge is null)
+            return;
+
+        try
+        {
+            IsBusy = true;
+            ErrorMessage = string.Empty;
+
+            await LoadDirectGroupsByChargeAsync(newCharge.Id, selectedDirectGroupId: null);
+        }
+        catch (HttpRequestException ex)
+        {
+            Debug.WriteLine($"Error cargando grupos directos: {ex}");
+            ErrorMessage = "No fue posible cargar los grupos directos.";
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Error inesperado cargando grupos directos: {ex}");
+            ErrorMessage = "Ocurrió un error al consultar los grupos directos.";
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private async Task LoadDirectGroupsByChargeAsync(int chargeId, int? selectedDirectGroupId)
+    {
+        var directGroupsResponse =
+            await _repository.GetAsync<ObservableCollection<DirectGroup>>(
+                $"api/directgroups/combo/{chargeId}");
+
+        DirectGroups = directGroupsResponse ?? new ObservableCollection<DirectGroup>();
+        FilteredDirectGroups = new ObservableCollection<DirectGroup>(DirectGroups);
+
+        SelectedDirectGroup = selectedDirectGroupId.HasValue
+            ? DirectGroups.FirstOrDefault(x => x.Id == selectedDirectGroupId.Value)
+            : null;
+
+        DirectGroupDisplay = SelectedDirectGroup?.Name ?? "Seleccione un grupo directo";
+    }
+
+
+
+    private void LoadRoleOptions(UserType? currentUserType)
+    {
+        Roles = new ObservableCollection<UserTypeOption>
+        {
+            new(UserType.Dire, UserType.Dire.GetDisplayName()),
+            new(UserType.work, UserType.work.GetDisplayName())
+        };
+
+        FilteredRoles = new ObservableCollection<UserTypeOption>(Roles);
+
+        SelectedRole = currentUserType is UserType.Dire or UserType.work
+            ? Roles.FirstOrDefault(r => r.Value == currentUserType.Value)
+            : null;
+
+        RoleDisplay = SelectedRole?.DisplayName ?? "--Seleccionar un Rol--";
+    }
+
+    private async Task HandleRoleChangedAsync(UserType? newRole)
+    {
+        // Limpiar selección previa de Cargo y Grupo directo.
+        ClearCharges();
+
+        if (newRole != UserType.Dire)
+            ClearDirectGroups();
+
+        // Si se quitó el rol, no consultar la API.
+        if (newRole is null)
+            return;
+
+        try
+        {
+            IsBusy = true;
+            ErrorMessage = string.Empty;
+
+            await LoadChargesByRoleAsync(newRole.Value, selectedChargeId: null);
+        }
+        catch (HttpRequestException ex)
+        {
+            Debug.WriteLine($"Error cargando cargos: {ex}");
+            ErrorMessage = "No fue posible cargar los cargos.";
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Error inesperado cargando cargos: {ex}");
+            ErrorMessage = "Ocurrió un error al consultar los cargos.";
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private async Task LoadChargesByRoleAsync(UserType role, int? selectedChargeId)
+    {
+        bool indiEsta = role == UserType.Dire;
+        string url = $"api/charges/combo/{indiEsta.ToString().ToLowerInvariant()}";
+
+        var chargesResponse =
+            await _repository.GetAsync<ObservableCollection<Charge>>(url);
+
+        Charges = chargesResponse ?? new ObservableCollection<Charge>();
+        FilteredCharges = new ObservableCollection<Charge>(Charges);
+
+        SelectedCharge = selectedChargeId.HasValue
+            ? Charges.FirstOrDefault(x => x.Id == selectedChargeId.Value)
+            : null;
+
+        ChargeDisplay = SelectedCharge?.Name ?? "Seleccione un cargo";
+    }
+
+    private void ClearCharges()
+    {
+        Charges.Clear();
+        FilteredCharges.Clear();
+        SelectedCharge = null;
+        ChargeDisplay = "Seleccione un cargo";
+        ChargeFilter = string.Empty;
+        IsChargeListVisible = false;
+    }
+    private void ClearDirectGroups()
+    {
+        DirectGroups.Clear();
+        FilteredDirectGroups.Clear();
+        SelectedDirectGroup = null;
+        DirectGroupDisplay = "Seleccione un grupo directo";
+        DirectGroupFilter = string.Empty;
+        IsDirectGroupListVisible = false;
+    }
+
+
+    [RelayCommand]
+    private void ClearCharge()
+    {
+        SelectedCharge = null;
+        ClearDirectGroups();
+    }
+
+    [RelayCommand]
+    private void ClearDirectGroup()
+    {
+        SelectedDirectGroup = null;
+        DirectGroupDisplay = "Seleccione un grupo directo";
+        DirectGroupFilter = string.Empty;
+        IsDirectGroupListVisible = false;
+    }
+
+    [RelayCommand]
+    private void ClearRole()
+    {
+        SelectedRole = null;
+    }
 
     [RelayCommand]
     private async Task SelectImageAsync()
@@ -405,24 +598,17 @@ public partial class ProfileViewModel : ObservableObject
         await stream.CopyToAsync(memoryStream);
 
         User.Photo = Convert.ToBase64String(memoryStream.ToArray());
-
         ImageUrl = image.FullPath;
 
         OnPropertyChanged(nameof(User));
-
-        //User.Photo = Convert.ToBase64String(memoryStream.ToArray());
-
         LoadProfileImage();
     }
 
     [RelayCommand]
     private async Task SaveAsync()
     {
-
-
         if (IsBusy)
             return;
-
 
         if (string.IsNullOrWhiteSpace(User.FirstName))
         {
@@ -447,22 +633,15 @@ public partial class ProfileViewModel : ObservableObject
             IsBusy = true;
             ErrorMessage = string.Empty;
 
-            if (SelectedCountry is null)
-            {
-                ErrorMessage = "Debe seleccionar un país.";
-                return;
-            }
+            if (SelectedRole is not null)
+                User.UserType = SelectedRole.Value;
 
-            // Actualizar los identificadores seleccionados.
             User.CountryId = SelectedCountry.Id;
             User.ChargeId = SelectedCharge?.Id;
-
             User.DirectGroupId = IsDirectorRole ? SelectedDirectGroup?.Id : null;
 
-            // Conservar la preferencia de sesión.
             var rememberMe = await _tokenService.GetRememberMeAsync();
 
-            // Actualizar el perfil en el Backend.
             var response = await _authenticationService.UpdateProfileAsync(
                 User,
                 rememberMe);
@@ -473,9 +652,8 @@ public partial class ProfileViewModel : ObservableObject
                 return;
             }
 
-            await Shell.Current.DisplayAlertAsync("Mi perfil","Los datos se actualizaron correctamente.","Aceptar");
+            await Shell.Current.DisplayAlertAsync("Mi perfil", "Los datos se actualizaron correctamente.", "Aceptar");
 
-            // Actualizar la cabecera del menú.
             if (Shell.Current is AppShell appShell)
                 await appShell.RefreshFlyoutHeaderAsync();
         }
@@ -495,6 +673,14 @@ public partial class ProfileViewModel : ObservableObject
         }
     }
 
+    private void FilterRoles()
+    {
+        FilteredRoles = new ObservableCollection<UserTypeOption>(
+            Roles.Where(x =>
+                string.IsNullOrWhiteSpace(RoleFilter) ||
+                x.DisplayName.Contains(RoleFilter, StringComparison.OrdinalIgnoreCase)));
+    }
+
     private void FilterCountries()
     {
         FilteredCountries = new ObservableCollection<Country>(
@@ -511,21 +697,6 @@ public partial class ProfileViewModel : ObservableObject
                 x.Name.Contains(ChargeFilter, StringComparison.OrdinalIgnoreCase)));
     }
 
-    [RelayCommand]
-    private void ToggleCountryList()
-    {
-        IsCountryListVisible = !IsCountryListVisible;
-        IsChargeListVisible = false;
-        IsDirectGroupListVisible = false;
-    }
-
-    [RelayCommand]
-    private void ToggleChargeList()
-    {
-        IsChargeListVisible = !IsChargeListVisible;
-        IsCountryListVisible = false;
-    }
-
     private void FilterDirectGroups()
     {
         FilteredDirectGroups = new ObservableCollection<DirectGroup>(
@@ -535,13 +706,40 @@ public partial class ProfileViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void ToggleRoleList()
+    {
+        IsRoleListVisible = !IsRoleListVisible;
+        IsCountryListVisible = false;
+        IsChargeListVisible = false;
+        IsDirectGroupListVisible = false;
+    }
+
+    [RelayCommand]
+    private void ToggleCountryList()
+    {
+        IsCountryListVisible = !IsCountryListVisible;
+        IsRoleListVisible = false;
+        IsChargeListVisible = false;
+        IsDirectGroupListVisible = false;
+    }
+
+    [RelayCommand]
+    private void ToggleChargeList()
+    {
+        IsChargeListVisible = !IsChargeListVisible;
+        IsRoleListVisible = false;
+        IsCountryListVisible = false;
+        IsDirectGroupListVisible = false;
+    }
+
+    [RelayCommand]
     private void ToggleDirectGroupList()
     {
         IsDirectGroupListVisible = !IsDirectGroupListVisible;
+        IsRoleListVisible = false;
         IsCountryListVisible = false;
         IsChargeListVisible = false;
     }
-
 
     private void LoadProfileImage()
     {
@@ -554,8 +752,7 @@ public partial class ProfileViewModel : ObservableObject
         try
         {
             var imageBytes = Convert.FromBase64String(User.Photo);
-
-            ProfileImage = ImageSource.FromStream(                () => new MemoryStream(imageBytes));
+            ProfileImage = ImageSource.FromStream(() => new MemoryStream(imageBytes));
         }
         catch (FormatException ex)
         {
@@ -563,5 +760,4 @@ public partial class ProfileViewModel : ObservableObject
             ProfileImage = null;
         }
     }
-
 }

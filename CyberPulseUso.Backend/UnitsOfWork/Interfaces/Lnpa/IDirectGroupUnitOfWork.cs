@@ -12,7 +12,7 @@ public interface IDirectGroupUnitOfWork
     Task<ActionResponse<IEnumerable<DirectGroup>>> GetAsync();
     Task<ActionResponse<DirectGroup>> GetAsync(int id);
     Task<ActionResponse<IEnumerable<DirectGroup>>> GetAsync(PaginationDTO pagination);
-    Task<IEnumerable<DirectGroup>> GetComboAsync();
+    Task<IEnumerable<DirectGroup>> GetComboAsync(int id);
     Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination);
     Task<ActionResponse<DirectGroup>> UpdateAsync(DirectGroupDTO entity);
 }

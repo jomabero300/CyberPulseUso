@@ -55,7 +55,7 @@ public partial class LaborRemunerationParametersValueForm
             LaborRemunerationParametersValueDTO.GroupId = selectedGroup.Id;
 
             selectedLRP = lrps!.FirstOrDefault(x => x.Id == LaborRemunerationParametersValueDTO.LRPId)!;
-            LaborRemunerationParametersValueDTO.LaborRemunerationParameters = selectedLRP;
+            LaborRemunerationParametersValueDTO.LRP= selectedLRP;
             LaborRemunerationParametersValueDTO.LRPId = selectedLRP.Id;
 
             selectedStatu = status!.FirstOrDefault(x => x.Id == LaborRemunerationParametersValueDTO.StatuId)!;
@@ -68,7 +68,7 @@ public partial class LaborRemunerationParametersValueForm
             LaborRemunerationParametersValueDTO.GroupId = 0;
 
             selectedLRP = null!;
-            LaborRemunerationParametersValueDTO.LaborRemunerationParameters = null;
+            LaborRemunerationParametersValueDTO.LRP = null;
             LaborRemunerationParametersValueDTO.LRPId = 0;
 
             _disable = true;
@@ -204,7 +204,7 @@ public partial class LaborRemunerationParametersValueForm
     {
         selectedLRP = entity;
         LaborRemunerationParametersValueDTO.LRPId = entity.Id;
-        LaborRemunerationParametersValueDTO.LaborRemunerationParameters = entity;
+        LaborRemunerationParametersValueDTO.LRP = entity;
     }
 
     //OnClick="DiagnosticarErrores"

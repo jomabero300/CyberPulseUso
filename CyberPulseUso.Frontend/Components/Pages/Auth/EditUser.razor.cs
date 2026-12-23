@@ -19,12 +19,21 @@ public partial class EditUser
     private User? user;
     private bool loading = true;
     private string? imageUrl;
+    private UserType? _tipoSeleccionado;
+
     private List<Country>? countries;
     private Country selectedCountry = new();
     private List<Charge>? charges;
     private Charge selectedCharge = new();
     private List<DirectGroup>? directGroups;
     private DirectGroup selectedDirectGroup = new();
+
+    private static readonly HashSet<UserType> RolesPermitidosIniciales =
+[
+    UserType.Dire,
+    UserType.work
+];
+
 
     [Inject] private NavigationManager NavigationManager { get; set; } = null!;
     [Inject] private IDialogService DialogService { get; set; } = null!;
@@ -37,15 +46,25 @@ public partial class EditUser
     {
         await LoadUserAsync();
         await LoadCountiesAsync();
-        await LoadChargesAsync();
-        if(user!.UserType==UserType.Dire)
+        await LoadChargesAsync(user!.UserType==UserType.Dire?true:false);
+        
+        var rolInicial = user!.UserType; // o userDTO.UserType si ese es el objeto que llega
+        _tipoSeleccionado = RolesPermitidosIniciales.Contains(rolInicial)
+            ? rolInicial
+            : null;
+
+        if (user!.UserType==UserType.Dire)
         {
-            await LoadDirectGroupAsync();
+            await LoadDirectGroupAsync(user.ChargeId??0);
             if(user.DirectGroupId!=null)
             {
                 selectedDirectGroup=directGroups!.FirstOrDefault(x=>x.Id==user.DirectGroupId)!;
                 user.DirectGroup = selectedDirectGroup;
             }
+        }
+        else
+        {
+            await DirectGroupClearn();
         }
         selectedCountry = user!.Country!;
 
@@ -63,9 +82,9 @@ public partial class EditUser
         }
     }
 
-    private async Task LoadDirectGroupAsync()
+    private async Task LoadDirectGroupAsync(int Id)
     {
-        var responseHttp = await repository.GetAsync<List<DirectGroup>>("/api/directgroups/combo");
+        var responseHttp = await repository.GetAsync<List<DirectGroup>>($"/api/directgroups/combo/{Id}");
 
         if (responseHttp.Error)
         {
@@ -76,12 +95,6 @@ public partial class EditUser
 
         directGroups = responseHttp.Response;
 
-    }
-    private void DirectGroupChanged(DirectGroup DirectGroups)
-    {
-        selectedDirectGroup = DirectGroups;
-        user!.DirectGroupId = DirectGroups.Id;
-        user.DirectGroup = DirectGroups;
     }
     private async Task<IEnumerable<DirectGroup>> SearchDirectGroups(string searchText, CancellationToken cancellationToken)
     {
@@ -96,7 +109,24 @@ public partial class EditUser
             .Where(c => c.Name!.Contains(searchText, StringComparison.InvariantCultureIgnoreCase))
             .ToList();
     }
+    private async Task DirectGroupChanged(DirectGroup DirectGroups)
+    {
+        if(DirectGroups == null)
+        {
+            await DirectGroupClearn();
+            return;
+        }
+        selectedDirectGroup = DirectGroups;
+        user!.DirectGroupId = DirectGroups.Id;
+        user.DirectGroup = DirectGroups;
+    }
 
+    private async Task DirectGroupClearn()
+    {
+        selectedDirectGroup = null!;
+        user!.DirectGroupId = null;
+        user.DirectGroup = null;
+    }
 
     private void ShowModal()
     {
@@ -163,9 +193,9 @@ public partial class EditUser
     }
 
 
-    private async Task LoadChargesAsync()
+    private async Task LoadChargesAsync(bool indEsta)
     {
-        var responseHttp = await repository.GetAsync<List<Charge>>("/api/charges/combo");
+        var responseHttp = await repository.GetAsync<List<Charge>>($"/api/charges/combo/{indEsta}");
 
         if (responseHttp.Error)
         {
@@ -175,12 +205,6 @@ public partial class EditUser
         }
 
         charges = responseHttp.Response;
-    }
-    private void ChargeChanged(Charge charge)
-    {
-        selectedCharge = charge;
-        user!.ChargeId = charge.Id;
-        user.Charge = charge;
     }
     private async Task<IEnumerable<Charge>> SearchCharges(string searchText, CancellationToken cancellationToken)
     {
@@ -194,6 +218,67 @@ public partial class EditUser
         return charges!
             .Where(c => c.Name!.Contains(searchText, StringComparison.InvariantCultureIgnoreCase))
             .ToList();
+    }
+    private async Task ChargeChanged(Charge charge)
+    {
+
+        if(charge==null)
+        {
+            selectedCharge = null!;
+            user!.ChargeId = null;
+            user.Charge = null;
+            return;
+        }
+
+        selectedCharge = charge!;
+        user!.ChargeId = charge!.Id;
+        user.Charge = charge;
+        if(user!.UserType==UserType.Dire)
+        {
+            await LoadDirectGroupAsync(charge.Id);
+        }
+    }
+
+
+    private IEnumerable<UserType> TiposVisibles()
+    {
+        return Enum.GetValues<UserType>().Where(t => t != UserType.Admi && t != UserType.SAdm && t != UserType.User);
+    }
+
+
+    private async Task OnTipoChanged(UserType? nuevoTipo)
+    {
+        charges = null;
+        selectedCharge = null!;
+        directGroups = null;
+        selectedDirectGroup = null!;
+
+        _tipoSeleccionado = nuevoTipo;
+
+        if (!nuevoTipo.HasValue)
+        {
+            //limpiar Charge y DirectGroup
+
+            return;
+        }
+
+        user!.UserType = nuevoTipo.Value;
+
+        switch (nuevoTipo.Value)
+        {
+            case UserType.Dire:
+                // Operación para Direc
+                await LoadChargesAsync(true);
+                break;
+
+            case UserType.work:
+                // Operación para Work
+                await LoadChargesAsync(false);
+                break;
+
+            default:
+                break;
+        }
     }
 
 
@@ -231,4 +316,6 @@ public partial class EditUser
     {
         NavigationManager.NavigateTo("/");
     }
+
+
 }

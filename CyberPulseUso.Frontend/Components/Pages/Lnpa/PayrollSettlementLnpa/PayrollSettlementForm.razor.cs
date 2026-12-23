@@ -15,12 +15,10 @@ public partial class PayrollSettlementForm
     private EditContext editContext = null!;
 
     private StatuDTO selectedStatu = new();
-    private List<StatuDTO>? status;
+
     private bool loading;
     private bool _disable;
 
-
-    //private const double WithholdingPercentage = 10d;
 
     private double totalAccruedValue;
     private double totalDeductedValue;
@@ -34,8 +32,6 @@ public partial class PayrollSettlementForm
     [Inject] private SweetAlertService SweetAlertService { get; set; } = null!;
     [Inject] private IStringLocalizer<Literals> Localizer { get; set; } = null!;
     public bool FormPostedSuccessfully { get; set; } = false;
-    //[Parameter] public double WithholdingPercentage { get; set; } 
-    //[Parameter] public double HealthAndPensionDeductions { get; set; }
 
     protected override void OnInitialized()
     {

@@ -214,7 +214,10 @@ public class LaborRemunerationParametersValuesViewModel : INotifyPropertyChanged
         if (values != null)
         {
             foreach (var value in values)
+            {
                 LaborRemunerationParametersValues.Add(value);
+            }
+
         }
 
         TotalRecords = total;
@@ -283,8 +286,7 @@ public class LaborRemunerationParametersValuesViewModel : INotifyPropertyChanged
         return available.OrderBy(x => x.Name).ToList();
     }
 
-    public List<LaborRemunerationParametersDTO>
-        GetParametersForEdit(int selectedParameterId)
+    public List<LaborRemunerationParametersDTO> GetParametersForEdit(int selectedParameterId)
     {
         var available = Parameters.ToList();
 
@@ -300,8 +302,7 @@ public class LaborRemunerationParametersValuesViewModel : INotifyPropertyChanged
         return available.OrderBy(x => x.Name).ToList();
     }
 
-    public async Task<LaborRemunerationParametersValueDTO?> GetByIdAsync(
-        int id)
+    public async Task<LaborRemunerationParametersValueDTO?> GetByIdAsync(int id)
     {
         if (IsBusy) return null;
 

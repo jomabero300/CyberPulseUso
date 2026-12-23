@@ -31,14 +31,21 @@ public class PayrollSettlementRepository : GenericRepository<PayrollSettlement>,
         return new ActionResponse<PayrollSettlement> { WasSuccess = true, Result = entity };
     }
 
-    public override async Task<ActionResponse<PayrollSettlement>> DeleteAsync(int id)
+    public async Task<ActionResponse<PayrollSettlement>> DeleteAsync(int id,DateTime date, string UserId)
     {
+
+        var start = new DateTime(date.Year, date.Month, date.Day, date.Hour, date.Minute, date.Second, date.Kind);
+        var end = start.AddSeconds(1);
+
         var entity = await _context.Set<PayrollSettlement>().AsNoTracking()
-            .FirstOrDefaultAsync(x => x.Id == id);
+            .Where(x => x.ChargeId == id && x.UserId==UserId && x.Date >= start && x.Date < end)
+            .ToListAsync();
+
         if (entity == null)
             return new ActionResponse<PayrollSettlement> { WasSuccess = false, Message = "ERR001" };
 
-        _context.Set<PayrollSettlement>().Remove(entity);
+        _context.Set<PayrollSettlement>().RemoveRange(entity);
+
         try
         {
             await _context.SaveChangesAsync();

@@ -17,7 +17,7 @@
                       Striped="true"
                       FixedHeader="true"
                       FixedFooter="true"
-                      Context="model">
+                      Context="model" class="mt-4">
                 <ToolBarContent>
                     @if (auth.User.IsInRole("work"))
                     {
@@ -67,14 +67,17 @@
                             <MudIcon Icon="@Icons.Material.Filled.Edit" />
                         </MudButton>
                     </MudTooltip>
-                    <MudTooltip Text="@Localizer["Delete"]">
-                        <MudButton Variant="Variant.Filled"
-                                    Color="Color.Error"
-                                    Size="Size.Small"
-                                    OnClick="@(() => DeleteAsync(@model))">
-                            <MudIcon Icon="@Icons.Material.Filled.Delete" />
-                        </MudButton>
-                    </MudTooltip>
+                        @if (auth.User.IsInRole("work"))
+                        {
+                            <MudTooltip Text="@Localizer["Delete"]">
+                                <MudButton Variant="Variant.Filled"
+                                            Color="Color.Error"
+                                            Size="Size.Small"
+                                            OnClick="@(() => DeleteAsync(@model))">
+                                    <MudIcon Icon="@Icons.Material.Filled.Delete" />
+                                </MudButton>
+                            </MudTooltip>                            
+                        }
                     <MudTooltip Text="@Localizer["Pdf"]">
                         <MudButton Variant="Variant.Filled"
                                     Color="Color.Error"

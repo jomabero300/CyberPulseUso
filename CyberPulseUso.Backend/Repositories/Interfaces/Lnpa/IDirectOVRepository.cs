@@ -8,6 +8,7 @@ namespace CyberPulseUso.Backend.Repositories.Interfaces.Lnpa;
 public interface IDirectOVRepository
 {
     Task<ActionResponse<DirectOV>> AddAsync(DirectOVDTO entity);
+    Task<ActionResponse<IEnumerable<DirectOV>>> AddAsync(List<DirectOVDTO> entity);
     Task<ActionResponse<DirectOV>> DeleteAsync(int id);
     Task<ActionResponse<IEnumerable<DirectOV>>> GetAsync();
     Task<ActionResponse<DirectOV>> GetAsync(int id);

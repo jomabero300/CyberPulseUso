@@ -71,9 +71,10 @@ public class DirectGroupsController : GenericController<DirectGroup>
         }
         return BadRequest();
     }
+    
 
-    [HttpGet("Combo")]
-    public async Task<IActionResult> GetComboAsync() => Ok(await _modelUnitOfWork.GetComboAsync());
+    [HttpGet("Combo/{id:int}")]
+    public async Task<IActionResult> GetComboAsync(int id) => Ok(await _modelUnitOfWork.GetComboAsync(id));
 
     [HttpGet("Report/{type}")]
     public async Task<IActionResult> GetAsync(string type)

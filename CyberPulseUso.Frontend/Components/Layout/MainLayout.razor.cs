@@ -8,7 +8,7 @@ namespace CyberPulseUso.Frontend.Components.Layout
     public partial class MainLayout
     {
         private bool _drawerOpen = true;
-        private bool _isDarkMode = true;
+        private bool _isDarkMode = false;
         private MudTheme? _theme = null;
         [Inject] private IStringLocalizer<Literals> Localizer { get; set; } = null!;
 

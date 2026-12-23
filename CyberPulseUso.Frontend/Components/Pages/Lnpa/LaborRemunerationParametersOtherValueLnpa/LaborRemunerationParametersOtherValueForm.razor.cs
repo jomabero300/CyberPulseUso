@@ -33,7 +33,6 @@ public partial class LaborRemunerationParametersOtherValueForm
         }
     }
 
-
     private async Task LoadLaborRemunerationParametersOtherValuesAsync()
     {
         var responseHttp = await repository.GetAsync<List<LaborRemunerationParametersOtherValueDTO>>("/api/LaborRemunerationParametersOtherValues");
@@ -49,7 +48,6 @@ public partial class LaborRemunerationParametersOtherValueForm
 
         laborRemunerationParametersOtherValueDTO =responseHttp.Response ?? new();
     }
-
 
     private async Task SaveUserAsync()
     {

@@ -72,13 +72,16 @@ public class ChargesController : GenericController<Charge>
         return BadRequest();
     }
 
-    [HttpGet("Combo")]
-    public async Task<IActionResult> GetComboAsync()
-    { 
-        if(User.IsInRole("Dire"))
-            return Ok(await _modelUnitOfWork.GetComboAsync(true));
-        else
-            return Ok(await _modelUnitOfWork.GetComboAsync()); 
+    [HttpGet("Combo/{indiEsta:bool}")]
+    public async Task<IActionResult> GetComboAsync(bool indiEsta)
+    {
+        //if(User.IsInRole("Dire"))
+        //    return Ok(await _modelUnitOfWork.GetComboAsync(true));
+        //else
+        //    return Ok(await _modelUnitOfWork.GetComboAsync()); 
+
+        return Ok(await _modelUnitOfWork.GetComboAsync(indiEsta));
+
     }
 
     [HttpGet("Report/{type}")]

@@ -47,7 +47,7 @@ public class PdfReportBuilder
                 {
                     c.Item().Scale(tamañoDeLetra).Text(t => { t.Span("Fecha: ").Bold(); t.Span($"{DateTime.Now:dd/MM/yyyy HH:mm}"); });
                     c.Item().Scale(tamañoDeLetra).Text(t => { t.Span("USO - ").Bold(); t.Span("Subdirectiva Arauca"); });
-                    c.Item().Scale(tamañoDeLetra).Text(t => { t.Span("Carrera ").Bold(); t.Span("22 No. 25-163"); });
+                    c.Item().Scale(tamañoDeLetra).Text(t => { t.Span("Carrera ").Bold(); t.Span("22 No. 25-50"); });
                     c.Item().Scale(tamañoDeLetra).Text(t => { t.Span("Nit: ").Bold(); t.Span("800.217.208-1"); });
                 });
         });

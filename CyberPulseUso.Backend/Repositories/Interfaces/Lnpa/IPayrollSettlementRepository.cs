@@ -9,7 +9,7 @@ namespace CyberPulseUso.Backend.Repositories.Interfaces.Lnpa;
 public interface IPayrollSettlementRepository
 {
     Task<ActionResponse<IEnumerable<PayrollSettlement>>> AddAsync(IEnumerable<PayrollSettlementDTO> entity);
-    Task<ActionResponse<PayrollSettlement>> DeleteAsync(int id);
+    Task<ActionResponse<PayrollSettlement>> DeleteAsync(int id, DateTime date, string UserId);
     Task<ActionResponse<IEnumerable<PayrollSettlement>>> GetAsync();
     Task<ActionResponse<PayrollSettlement>> GetAsync(int id);
     Task<ActionResponse<IEnumerable<PayrollSettlement>>> GetAsync(PaginationDTO pagination);

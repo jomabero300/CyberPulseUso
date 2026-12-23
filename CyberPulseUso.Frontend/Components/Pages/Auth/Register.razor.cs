@@ -22,6 +22,7 @@ public partial class Register
     private MudBlazor.MudTextField<string>? myTextField;
     private Country selectedCountry = new();
 
+    //private UserType? _tipoSeleccionado;
     private bool _isShow;
     private string PasswordInputIcon = Icons.Material.Filled.VisibilityOff;
     private InputType PasswordInput = InputType.Password;
@@ -210,7 +211,7 @@ public partial class Register
 
         string pattern = @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$";
 
-        if(!Regex.IsMatch(userDTO.Password, pattern))
+        if (!Regex.IsMatch(userDTO.Password, pattern))
         {
             Snackbar.Add(string.Format(Localizer["PasswordParameters"], string.Format(Localizer["Password"])), Severity.Error);
             hasErrors = true;
@@ -234,4 +235,9 @@ public partial class Register
         }
     }
 
+
+    //private IEnumerable<UserType> TiposVisibles()
+    //{
+    //    return Enum.GetValues<UserType>().Where(t => t != UserType.Admi && t != UserType.SAdm && t !=UserType.User);
+    //}
 }

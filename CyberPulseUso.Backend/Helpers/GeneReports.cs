@@ -17,7 +17,7 @@ public class GeneReports
             {
                 column.Item().Scale(tamañoDeLetra).PaddingTop(1).BorderColor(Colors.Grey.Medium).Text($"Fecha: {DateTime.Now:dd/MM/yyyy HH:mm}");
                 column.Item().Scale(tamañoDeLetra).Text("USO - Subdirectiva Arauca");
-                column.Item().Scale(tamañoDeLetra).Text("Carrera 22 No. 25-163");
+                column.Item().Scale(tamañoDeLetra).Text("Carrera 22 No. 25-50");
                 column.Item().Scale(tamañoDeLetra).Text("Nit: 000.000.000-1");
                 column.Item().Scale(0.9f).Text(titulo).FontSize(15).Bold().FontColor(Colors.Blue.Darken2).AlignCenter();
             });

@@ -10,6 +10,7 @@ public partial class DirectPayrollSettlementFormPage : ContentPage
     private readonly DirectPayrollSettlementsViewModel _viewModel;
     private readonly DirectPayrollSettlement? _settlement;
     private List<DirectPayrollSettlementDTO> _items = [];
+
     private bool _initialized;
     public DirectPayrollSettlementFormPage(DirectPayrollSettlementsViewModel viewModel, DirectPayrollSettlement? settlement)
     {
@@ -91,7 +92,7 @@ public partial class DirectPayrollSettlementFormPage : ContentPage
 
         RecalculateTotals();
     }
-
+   
     private void RecalculateTotals()
     {
         var totalAccrued = _items.Sum(x => x.AccruedValue);

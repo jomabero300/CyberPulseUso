@@ -21,6 +21,8 @@ public class NormativesViewModel : INotifyPropertyChanged
 
     public ObservableCollection<NormativeChapterDTO> Chapters { get; } = [];
 
+    public bool HasError => !string.IsNullOrWhiteSpace(ErrorMessage);
+
     public NormativeDTO? SelectedNormative
     {
         get => _selectedNormative;

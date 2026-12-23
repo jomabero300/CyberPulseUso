@@ -96,10 +96,28 @@ public class DirectGroupRepository : GenericRepository<DirectGroup>, IDirectGrou
         }
     }
 
-    public async Task<IEnumerable<DirectGroup>> GetComboAsync()
+    public async Task<IEnumerable<DirectGroup>> GetComboAsync(int id)
     {
-        return await _context.Set<DirectGroup>().AsNoTracking()
-            .OrderBy(x => x.Id).ToListAsync();
+        int[] ids = id switch
+        {
+            70 => [2, 3, 4],
+            75 => [1, 3, 4],
+            81 => [1, 2, 4],
+            _ => []
+        };
+
+        if(id==87)
+        {
+            return await _context.Set<DirectGroup>().AsNoTracking()
+                .Where(x=>x.Id>3)
+                .OrderBy(x => x.Id).ToListAsync();
+        } else
+        {
+            return await _context.Set<DirectGroup>().AsNoTracking()
+                .Where(x => !ids.Contains(x.Id) )
+                .OrderBy(x => x.Id).ToListAsync();
+
+        }
     }
 
     public async Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination)

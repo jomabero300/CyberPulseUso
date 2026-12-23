@@ -88,6 +88,15 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="Views\Lnpa\DirectPayrollSettlementNs\DirectPayrollSettlementListPage.xaml.cs">
+	    <DependentUpon>DirectPayrollSettlementListPage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\Lnpa\LaborRemunerationReport\DirectLRPVReportPage.xaml.cs">
+	    <DependentUpon>DirectLRPVReportPage.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
 	  <MauiXaml Update="Views\Gene\UsersPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -124,10 +133,19 @@
 	  <MauiXaml Update="Views\Lnpa\DirectGroups\DirectGroupsPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\Lnpa\DirectPayrollSettlementNs\DirectPayrollSettlementCreatePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Lnpa\DirectPayrollSettlementNs\DirectPayrollSettlementEditPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\Lnpa\DirectPayrollSettlements\DirectPayrollSettlementFormPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\Lnpa\DirectPayrollSettlements\DirectPayrollSettlementPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Lnpa\DirectPayrollSettlementNs\DirectPayrollSettlementListPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\Lnpa\Groups\GroupFormPage.xaml">
@@ -149,6 +167,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\Lnpa\LaborRemunerationParameter\LaborRemunerationParametersPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Lnpa\LaborRemunerationReport\DirectLRPVReportPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\Lnpa\LaborRemunerationReport\LaborRemunerationReportPage.xaml">

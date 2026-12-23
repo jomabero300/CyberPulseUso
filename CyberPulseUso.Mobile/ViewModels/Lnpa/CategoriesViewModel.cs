@@ -147,8 +147,7 @@ public class CategoriesViewModel : INotifyPropertyChanged
     {
         var query = BuildQuery();
 
-        var categories = await _apiRepository.GetAsync<List<Category>>(
-            $"{_baseUrl}/paginated?{query}");
+        var categories = await _apiRepository.GetAsync<List<Category>>($"{_baseUrl}/paginated?{query}");
 
         var total = await _apiRepository.GetAsync<int>(
             $"{_baseUrl}/TotalRecordsPaginated?{query}");

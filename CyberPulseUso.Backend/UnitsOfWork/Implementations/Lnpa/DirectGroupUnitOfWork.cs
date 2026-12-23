@@ -23,7 +23,7 @@ public class DirectGroupUnitOfWork : GenericUnitOfWork<DirectGroup>, IDirectGrou
     public override Task<ActionResponse<IEnumerable<DirectGroup>>> GetAsync(PaginationDTO pagination) => _repository.GetAsync(pagination);
     public override Task<ActionResponse<DirectGroup>> DeleteAsync(int id) => _repository.DeleteAsync(id);
     public Task<ActionResponse<DirectGroup>> AddAsync(DirectGroupDTO entity) => _repository.AddAsync(entity);
-    public Task<IEnumerable<DirectGroup>> GetComboAsync() => _repository.GetComboAsync();
+    public Task<IEnumerable<DirectGroup>> GetComboAsync(int id) => _repository.GetComboAsync(id);
     public Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination) => _repository.GetTotalRecordsAsync(pagination);
     public Task<ActionResponse<DirectGroup>> UpdateAsync(DirectGroupDTO entity) => _repository.UpdateAsync(entity);
 }

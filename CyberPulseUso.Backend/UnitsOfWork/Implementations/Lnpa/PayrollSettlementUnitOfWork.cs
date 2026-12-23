@@ -21,7 +21,7 @@ public class PayrollSettlementUnitOfWork : GenericUnitOfWork<PayrollSettlement>,
 
     public override Task<ActionResponse<PayrollSettlement>> GetAsync(int id) => _repository.GetAsync(id);
     public override Task<ActionResponse<IEnumerable<PayrollSettlement>>> GetAsync(PaginationDTO pagination) => _repository.GetAsync(pagination);
-    public override Task<ActionResponse<PayrollSettlement>> DeleteAsync(int id) => _repository.DeleteAsync(id);
+    public Task<ActionResponse<PayrollSettlement>> DeleteAsync(int id, DateTime date, string UserId) => _repository.DeleteAsync(id, date, UserId);
     public Task<ActionResponse<IEnumerable<PayrollSettlement>>> AddAsync(IEnumerable<PayrollSettlementDTO> entity) => _repository.AddAsync(entity);
     public Task<IEnumerable<PayrollSettlement>> GetComboAsync() => _repository.GetComboAsync();
     public Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination) => _repository.GetTotalRecordsAsync(pagination);

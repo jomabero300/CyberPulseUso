@@ -15,6 +15,7 @@
 
                 <MudNavLink Href="chargeTypes" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Bolt" IconColor="Color.Info"> @Localizer["ChargeTypes"]</MudNavLink>
                 <MudNavLink Href="charges" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Toll" IconColor="Color.Info"> @Localizer["Charges"]</MudNavLink>
+                <MudNavLink Href="facebooknewsitempers" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.PublishedWithChanges" IconColor="Color.Success"> @Localizer["Publish"]</MudNavLink>
 
                 <MudDivider Class="my-2" DividerType="DividerType.Middle" />
                 <MudNavLink Href="conventions" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.CreditCard" IconColor="Color.Warning"> @Localizer["Convention"]</MudNavLink>
@@ -31,10 +32,12 @@
                     <MudNavLink Href="directlrps" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Crib" IconColor="Color.Success"> @Localizer["LaborRemunerationParameterss"]</MudNavLink>
                     <MudNavLink Href="directlrpvs" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Crib" IconColor="Color.Secondary"> @Localizer["LaborRemunerationParametersValue"]</MudNavLink>
                     <MudNavLink Href="directpayrollconcepts" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Approval" IconColor="Color.Warning"> @Localizer["PayrollConcepts"]</MudNavLink>
-                    <MudNavLink Href="directlrpovs" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.FoodBank" IconColor="Color.Secondary"> @Localizer["laborremunerationparametersothervalues"]</MudNavLink>
-                    <MudNavLink Href="directovcs" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.FoodBank" IconColor="Color.Secondary"> @Localizer["OtherValues"]</MudNavLink>
 
+                    <MudNavLink Href="directovcs" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Approval" IconColor="Color.Secondary"> @Localizer["OtherValues"]</MudNavLink>
+                    <MudNavLink Href="directovs" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.GroupWork" IconColor="Color.Secondary"> @Localizer["ParameterOther"]</MudNavLink>
+                    <MudNavLink Href="directlrpovs" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.FoodBank" IconColor="Color.Secondary"> @Localizer["laborremunerationparametersothervalues"]</MudNavLink>
                 </MudNavGroup>
+                <MudDivider Class="my-2" DividerType="DividerType.Middle" />
              </MudNavGroup>
 
              <MudNavGroup Title="@Localizer["Reports"]" Icon="@Icons.Material.Filled.Report" IconColor="Color.Success" Expanded="false">
@@ -43,7 +46,13 @@
                             Match="NavLinkMatch.Prefix"
                             Icon="@Icons.Material.Filled.PictureAsPdf"
                             IconColor="Color.Error">
-                    Remuneración laboral
+                    @Localizer["LaborRemunerationReport"]
+                </MudNavLink>
+                <MudNavLink Href="laborremunerationdirectreport"
+                            Match="NavLinkMatch.Prefix"
+                            Icon="@Icons.Material.Filled.PictureAsPdf"
+                            IconColor="Color.Error">
+                    @Localizer["LaborRemunerationReportDirec"]
                 </MudNavLink>
              </MudNavGroup>
 

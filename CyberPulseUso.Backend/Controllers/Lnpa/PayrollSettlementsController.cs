@@ -63,10 +63,13 @@ public class PayrollSettlementsController : GenericController<PayrollSettlement>
         return response.WasSuccess ? Ok(response.Result) : BadRequest(response.Message);
     }
 
-    [HttpDelete("full/{id:int}")]
-    public override async Task<IActionResult> DeleteAsync(int id)
+    [HttpDelete("full")]
+    public async Task<IActionResult> DeleteAsync([FromQuery] PayrollSettlementDeleteDTO model)
     {
-        var response = await _modelUnitOfWork.DeleteAsync(id);
+        var result = await _userUnitOfWork.GetUserAsync(User.Identity!.Name!);
+
+        var response = await _modelUnitOfWork.DeleteAsync(model.ChargeId,model.Date, result.Id);
+
         return response.WasSuccess ? Ok(response.Result) : BadRequest(response.Message);
     }
 

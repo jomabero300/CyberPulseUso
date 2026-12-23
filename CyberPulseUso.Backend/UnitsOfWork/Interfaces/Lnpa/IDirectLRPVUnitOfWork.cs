@@ -10,6 +10,7 @@ public interface IDirectLRPVUnitOfWork
     Task<ActionResponse<DirectLRPV>> AddAsync(DirectLRPVDTO entity);
     Task<ActionResponse<DirectLRPV>> DeleteAsync(int id);
     Task<ActionResponse<IEnumerable<DirectLRPV>>> GetAsync();
+    Task<ActionResponse<IEnumerable<DirectLRPVPivotDTO>>> GetPivotAsync();
     Task<ActionResponse<DirectLRPV>> GetAsync(int id);
     Task<ActionResponse<IEnumerable<DirectLRPV>>> GetAsync(PaginationDTO pagination);
     Task<IEnumerable<DirectLRPV>> GetComboAsync();

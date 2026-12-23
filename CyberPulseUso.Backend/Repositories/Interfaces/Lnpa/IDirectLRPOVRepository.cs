@@ -7,7 +7,7 @@ namespace CyberPulseUso.Backend.Repositories.Interfaces.Lnpa;
 
 public interface IDirectLRPOVRepository
 {
-    Task<ActionResponse<DirectLRPOV>> AddAsync(DirectLRPOVDTO entity);
+    Task<ActionResponse<IEnumerable<DirectLRPOV>>> AddAsync(List<DirectLRPOVDTO> entity,bool indEsta);
     Task<ActionResponse<DirectLRPOV>> DeleteAsync(int id);
     Task<ActionResponse<IEnumerable<DirectLRPOV>>> GetAsync();
     Task<ActionResponse<DirectLRPOV>> GetAsync(int id);

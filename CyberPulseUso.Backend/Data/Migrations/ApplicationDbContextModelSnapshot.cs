@@ -772,6 +772,29 @@ namespace CyberPulseUso.Backend.Data.Migrations
                     b.ToTable("DirectPayrollSettlements", "Lnpa");
                 });
 
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.FacebookNewsItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("FacebookUrl")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("varchar(160)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("FacebookNewsItems", "Lnpa");
+                });
+
             modelBuilder.Entity("CyberPulseUso.Shared.Entities.Lnpa.Group", b =>
                 {
                     b.Property<int>("Id")

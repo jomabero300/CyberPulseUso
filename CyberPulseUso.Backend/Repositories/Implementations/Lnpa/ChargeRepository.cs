@@ -97,17 +97,26 @@ public class ChargeRepository : GenericRepository<Charge>, IChargeRepository
         }
     }
 
-    public async Task<IEnumerable<Charge>> GetComboAsync()
-    {
-        return await _context.Set<Charge>().AsNoTracking()
-            .OrderBy(x => x.Id).ToListAsync();
-    }
+    //public async Task<IEnumerable<Charge>> GetComboAsync()
+    //{
+    //    return await _context.Set<Charge>().AsNoTracking()
+    //        .OrderBy(x => x.Id).ToListAsync();
+    //}
     public async Task<IEnumerable<Charge>> GetComboAsync(bool IndiEst)
     {
-        var ids = new[] { 70, 75, 81, 87 };
-        return await _context.Set<Charge>().AsNoTracking()
-            .Where(x=> ids.Contains( x.Id))
-            .OrderBy(x => x.Id).ToListAsync();
+        if(IndiEst) //Direc
+        {
+            var ids = new[] { 70, 75, 81, 87 };
+            return await _context.Set<Charge>().AsNoTracking()
+                .Where(x=> ids.Contains( x.Id))
+                .OrderBy(x => x.Id).ToListAsync();
+        }
+        else //work
+        {
+            return await _context.Set<Charge>().AsNoTracking()
+                .OrderBy(x => x.Id).ToListAsync();
+
+        }
     }
 
     public async Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination)

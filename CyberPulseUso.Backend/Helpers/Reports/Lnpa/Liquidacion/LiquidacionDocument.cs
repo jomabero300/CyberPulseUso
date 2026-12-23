@@ -26,6 +26,19 @@ public static class LiquidacionDocument
                 page.Margin(20);
                 page.PageColor(Colors.White);
 
+
+                // Marca de agua diagonal
+                page.Background()
+                    .AlignCenter()
+                    .AlignMiddle()
+                    .OffsetY(-80)
+                    .Rotate(-45)
+                    .Text("SIMULACIÓN")
+                    .FontSize(65)
+                    .Bold()
+                    .FontColor(Colors.Grey.Lighten3);
+
+
                 // Aplicación de la API moderna sin métodos obsoletos
                 page.DefaultTextStyle(x => x.FontFamily("Lato").FontSize(8.5f).FontColor(Colors.Grey.Darken3));
                 
@@ -61,7 +74,7 @@ public static class LiquidacionDocument
                         .Bold()
                         .FontColor(PrimaryColor);
 
-                    col.Item().AlignCenter().Text("LIQUIDACIÓN PARCIAL TRABAJADORES CONTRATISTAS")
+                    col.Item().AlignCenter().Text("LIQUIDACIÓN PARCIAL TRABAJADORES")
                         .FontSize(9)
                         .Medium()
                         .FontColor(Colors.Grey.Darken1);
@@ -96,12 +109,22 @@ public static class LiquidacionDocument
     {
         container.Layers(layers =>
         {
+            // Marca de agua diagonal
+            //layers.Layer()
+            //    .AlignCenter()
+            //    .AlignMiddle()
+            //    .Rotate(-45)
+            //    .Text("SIMULACIÓN")
+            //    .FontSize(65)
+            //    .Bold()
+            //    .FontColor(Colors.Grey.Lighten3);
+
             // Contenido principal del reporte
             layers.PrimaryLayer().PaddingTop(15).Column(column =>
             {
                 // Aquí conservas SIN CAMBIOS tu tabla de conceptos financieros
                 // y el bloque de resumen de totales.
-
+                
                 column.Item().Table(table =>
                 {
                     table.ColumnsDefinition(columns =>
@@ -190,16 +213,6 @@ public static class LiquidacionDocument
                     .Italic()
                     .FontColor(Colors.Grey.Darken1);
             });
-
-            // Marca de agua diagonal
-            layers.Layer()
-                .AlignCenter()
-                .AlignMiddle()
-                .Rotate(-45)
-                .Text("SIMULACIÓN")
-                .FontSize(55)
-                .Bold()
-                .FontColor(Colors.Grey.Lighten3);
         });
     }
 

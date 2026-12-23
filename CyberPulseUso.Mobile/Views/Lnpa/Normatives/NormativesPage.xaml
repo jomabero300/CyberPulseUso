@@ -33,7 +33,11 @@
             <Label Grid.Row="2"
                    Text="{Binding ErrorMessage}"
                    TextColor="Red"
-                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" />
+                   IsVisible="{Binding HasError}"/>
+            
+            <!--IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" />-->
+            
+            
             <!-- Si no tienes converter, usa un bool HasError en el ViewModel -->
 
             <ScrollView Grid.Row="3"
@@ -47,44 +51,4 @@
         </Grid>
 
     </Grid>
-    <!--<Grid RowDefinitions="Auto,*"
-          Padding="15"
-          RowSpacing="12">
-
-        <Label Grid.Row="0"
-               Text="VISOR DE DOCUMENTOS NORMATIVOS"
-               FontSize="20"
-               FontAttributes="Bold"
-               HorizontalOptions="Center" />
-
-        <VerticalStackLayout Grid.Row="1"
-                             Spacing="12">
-
-            <Picker
-                x:Name="NormativesPicker"
-                Title="Seleccione un documento"
-                ItemsSource="{Binding Normatives}"
-                ItemDisplayBinding="{Binding Name}"
-                SelectedItem="{Binding SelectedNormative}" />
-            
-            <ActivityIndicator
-                IsRunning="{Binding IsBusy}"
-                IsVisible="{Binding IsBusy}"
-                HorizontalOptions="Center" />
-
-            <Label
-                Text="{Binding ErrorMessage}"
-                TextColor="Red"
-                IsVisible="False" />
-
-
-            <ScrollView>
-                <VerticalStackLayout
-                    x:Name="ChaptersContainer"
-                    Spacing="8" />
-            </ScrollView>
-        </VerticalStackLayout>
-
-    </Grid>-->
-
 </ContentPage>

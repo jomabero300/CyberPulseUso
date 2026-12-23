@@ -18,6 +18,7 @@ public class DirectLRPVUnitOfWork : GenericUnitOfWork<DirectLRPV>, IDirectLRPVUn
         _repository = modelRepository;
     }
     public override async Task<ActionResponse<IEnumerable<DirectLRPV>>> GetAsync() => await _repository.GetAsync();
+    public async Task<ActionResponse<IEnumerable<DirectLRPVPivotDTO>>> GetPivotAsync()=>await _repository.GetPivotAsync();
     public override Task<ActionResponse<DirectLRPV>> GetAsync(int id) => _repository.GetAsync(id);
     public override Task<ActionResponse<IEnumerable<DirectLRPV>>> GetAsync(PaginationDTO pagination) => _repository.GetAsync(pagination);
     public override Task<ActionResponse<DirectLRPV>> DeleteAsync(int id) => _repository.DeleteAsync(id);
@@ -25,4 +26,5 @@ public class DirectLRPVUnitOfWork : GenericUnitOfWork<DirectLRPV>, IDirectLRPVUn
     public Task<IEnumerable<DirectLRPV>> GetComboAsync() => _repository.GetComboAsync();
     public Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination) => _repository.GetTotalRecordsAsync(pagination);
     public Task<ActionResponse<DirectLRPV>> UpdateAsync(DirectLRPVDTO entity) => _repository.UpdateAsync(entity);
+
 }

@@ -22,7 +22,7 @@ public class DirectPayrollSettlementUnitOfWork : GenericUnitOfWork<DirectPayroll
     public override async Task<ActionResponse<IEnumerable<DirectPayrollSettlement>>> GetAsync() => await _repository.GetAsync();
     public override async Task<ActionResponse<DirectPayrollSettlement>> GetAsync(int id)=>await _repository.GetAsync(id);
     public override async Task<ActionResponse<IEnumerable<DirectPayrollSettlement>>> GetAsync(PaginationDTO pagination)=>await _repository.GetAsync(pagination);
-    public override async Task<ActionResponse<DirectPayrollSettlement>> DeleteAsync(int id)=>await _repository.DeleteAsync(id);
+    public async Task<ActionResponse<DirectPayrollSettlement>> DeleteAsync(int id, DateTime date, string UserId) =>await _repository.DeleteAsync(id,date,UserId);
 
     public async Task<ActionResponse<IEnumerable<DirectPayrollSettlement>>> AddAsync(IEnumerable<DirectPayrollSettlementDTO> entity)=>await _repository.AddAsync(entity);
     

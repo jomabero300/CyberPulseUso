@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="CyberPulseUso.Mobile.Views.HomePage"
+    x:Name="ThisHomePage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:CyberPulseUso.Mobile.Models"
     Title="Inicio"
     BackgroundColor="#F9F9F8">
 
@@ -50,23 +52,103 @@
                     BackgroundColor="#FFFFFF"
                     Stroke="#E5E3DF"
                     StrokeThickness="1"
-                    Padding="20">
+                    Padding="12">
 
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="18"/>
                     </Border.StrokeShape>
 
-                    <VerticalStackLayout Spacing="10">
-                        <Label
-                            Text="Panel de control"
-                            FontSize="18"
-                            FontAttributes="Bold"
-                            TextColor="#211E18"/>
+                    <VerticalStackLayout Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto" Margin="4,0">
+                            <Label Grid.Column="0"
+                                   Text="Noticias recientes"
+                                   FontAttributes="Bold"
+                                   FontSize="16"
+                                   TextColor="#211E18"
+                                   VerticalOptions="Center" />
 
-                        <Label
-                            Text="Tus módulos y opciones estarán disponibles aquí."
-                            FontSize="14"
-                            TextColor="#5A554E"/>
+                            <Button Grid.Column="1"
+                                    x:Name="PublishNewsButton"
+                                    Text="Publicar enlace"
+                                    BackgroundColor="#294E45"
+                                    TextColor="#FFFFFF"
+                                    Padding="12,6"
+                                    IsVisible="{Binding CanManageNews, Source={x:Reference ThisHomePage}}"
+                                    Clicked="OnAddFacebookNewsClicked" />
+                        </Grid>
+
+                        <CarouselView x:Name="FacebookNewsCarousel"
+                                      ItemsSource="{Binding NewsViewModel.News, Source={x:Reference ThisHomePage}}"
+                                      Position="{Binding NewsViewModel.CurrentIndex, Mode=TwoWay, Source={x:Reference ThisHomePage}}"
+                                      IndicatorView="NewsIndicator"
+                                      Loop="True"
+                                      HeightRequest="380">
+                            <CarouselView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:FacebookNewsCardItem">
+                                    <Border StrokeShape="RoundRectangle 14"
+                                            Stroke="#E5E3DF"
+                                            StrokeThickness="1"
+                                            Padding="12"
+                                            Margin="2,0"
+                                            BackgroundColor="#F8FAFC">
+                                        <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="8">
+                                            <Label Grid.Row="0"
+                                                   Text="{Binding DomainLabel}"
+                                                   FontSize="11"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#1877F2" />
+
+                                            <Border Grid.Row="1"
+                                                    StrokeShape="RoundRectangle 10"
+                                                    HeightRequest="200"
+                                                    IsVisible="{Binding HasPreviewImage}">
+                                                <Image Source="{Binding PreviewImageUrl}"
+                                                       Aspect="AspectFill" />
+                                            </Border>
+
+                                            <VerticalStackLayout Grid.Row="2" Spacing="1">
+                                                <!--<Label Text="{Binding DisplayTitle}"
+                                                       FontSize="15"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#211E18"
+                                                       MaxLines="2"
+                                                       LineBreakMode="TailTruncation" />-->
+
+                                                <Label Text="{Binding DisplayDescription}"
+                                                       FontSize="12"
+                                                       TextColor="#5A554E"
+                                                       MaxLines="3"
+                                                       LineBreakMode="TailTruncation" />
+                                            </VerticalStackLayout>
+
+                                            <Button Grid.Row="3"
+                                                    Text="Ver noticia completa en Facebook"
+                                                    BackgroundColor="#294E45"
+                                                    TextColor="#FFFFFF"
+                                                    CommandParameter="{Binding FacebookUrl}"
+                                                    Clicked="OnOpenFacebookClicked" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CarouselView.ItemTemplate>
+                        </CarouselView>
+
+                        <Grid ColumnDefinitions="Auto,*,Auto" Margin="4,0">
+                            <!--<Button Grid.Column="0"
+                                    Text="Anterior"
+                                    Clicked="OnPreviousNewsClicked" />-->
+
+                            <IndicatorView Grid.Column="1"
+                                           x:Name="NewsIndicator"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           IndicatorColor="#C5CCD6"
+                                           SelectedIndicatorColor="#1877F2" />
+
+                            <!--<Button Grid.Column="2"
+                                    Text="Siguiente"
+                                    Clicked="OnNextNewsClicked" />-->
+                        </Grid>
                     </VerticalStackLayout>
                 </Border>
 
@@ -74,83 +156,4 @@
         </ScrollView>
 
     </Grid>
-</ContentPage>    
-    <!--<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
-    x:Class="CyberPulseUso.Mobile.Views.HomePage"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Inicio"
-    BackgroundColor="#F5F7FB">
-
-    <Grid RowDefinitions="Auto,*">
-
-        --><!-- Encabezado --><!--
-        <Grid
-            Grid.Row="0"
-            Padding="20,18"
-            BackgroundColor="#172554"
-            ColumnDefinitions="*,Auto">
-
-            <VerticalStackLayout Spacing="3">
-                <Label
-                    Text="Subdirectiva Uso"
-                    FontSize="21"
-                    FontAttributes="Bold"
-                    TextColor="White"/>
-
-                <Label
-                    Text="Panel principal"
-                    FontSize="12"
-                    TextColor="#BFDBFE"/>
-            </VerticalStackLayout>
-        </Grid>
-
-        --><!-- Contenido --><!--
-        <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="22" Spacing="20">
-
-                <VerticalStackLayout Spacing="5">
-                    <Label
-                        Text="¡Bienvenido!"
-                        FontSize="26"
-                        FontAttributes="Bold"
-                        TextColor="#172554"/>
-
-                    <Label
-                        Text="Desde aquí podrás acceder a las funcionalidades de la aplicación."
-                        FontSize="14"
-                        TextColor="#64748B"/>
-                </VerticalStackLayout>
-
-                <Border
-                    BackgroundColor="White"
-                    Stroke="#E2E8F0"
-                    StrokeThickness="1"
-                    Padding="20">
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="18"/>
-                    </Border.StrokeShape>
-
-                    <VerticalStackLayout Spacing="10">
-                        <Label
-                            Text="Panel de control"
-                            FontSize="18"
-                            FontAttributes="Bold"
-                            TextColor="#1E293B"/>
-
-                        <Label
-                            Text="Tus módulos y opciones estarán disponibles aquí."
-                            FontSize="14"
-                            TextColor="#64748B"/>
-                    </VerticalStackLayout>
-                </Border>
-
-            </VerticalStackLayout>
-        </ScrollView>
-
-    </Grid>
-</ContentPage>-->
-    
-    
+</ContentPage>

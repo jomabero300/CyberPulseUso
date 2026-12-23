@@ -23,6 +23,14 @@ public class DirectOVsController : GenericController<DirectOV>
         _modelUnitOfWork = modelUnitOfWork;
     }
 
+    [HttpGet]
+    public override async Task<IActionResult> GetAsync()
+    {
+        var response=await _modelUnitOfWork.GetAsync();
+        return response.WasSuccess ? Ok(response.Result) : BadRequest(response.Message);
+    }
+
+    [HttpGet("{id}")]
     public override async Task<IActionResult> GetAsync(int id)
     {
         var response = await _modelUnitOfWork.GetAsync(id);
@@ -49,6 +57,14 @@ public class DirectOVsController : GenericController<DirectOV>
         var response = await _modelUnitOfWork.AddAsync(entity);
         return response.WasSuccess ? Ok(response.Result) : BadRequest(response.Message);
     }
+
+    [HttpPost("flis")]
+    public async Task<IActionResult> PostAsync([FromBody] List<DirectOVDTO> entity)
+    {
+        var response = await _modelUnitOfWork.AddAsync(entity);
+        return response.WasSuccess ? Ok(response.Result) : BadRequest(response.Message);
+    }
+
 
     [HttpPut("full")]
     public async Task<IActionResult> PutAsync([FromBody] DirectOVDTO entity)

@@ -61,7 +61,7 @@ public class DirectLRPVRepository : GenericRepository<DirectLRPV>, IDirectLRPVRe
     public override async Task<ActionResponse<IEnumerable<DirectLRPV>>> GetAsync(PaginationDTO pagination)
     {
         IQueryable<DirectLRPV> query = _context.Set<DirectLRPV>().AsNoTracking();
-        query = query.Include(x => x.Statu).Include(x=>x.DLRP).Include(x=>x.DirectGroup);
+        query = query.Include(x => x.Statu).Include(x => x.DLRP).Include(x => x.DirectGroup);
         if (!string.IsNullOrWhiteSpace(pagination.Filter))
         {
             var filter = pagination.Filter.Trim().ToLower();
@@ -167,6 +167,30 @@ public class DirectLRPVRepository : GenericRepository<DirectLRPV>, IDirectLRPVRe
                 continue;
 
             targetProperty.SetValue(target, value);
+        }
+    }
+
+    public async Task<ActionResponse<IEnumerable<DirectLRPVPivotDTO>>> GetPivotAsync()
+    {
+        try
+        {
+            var result = await _context.Database
+                                    .SqlQueryRaw<DirectLRPVPivotDTO>("EXEC Lnpa.Lrpv_Pivot_Direc")
+                                    .ToListAsync();
+
+            return new ActionResponse<IEnumerable<DirectLRPVPivotDTO>>
+            {
+                WasSuccess = true,
+                Result = result
+            };
+        }
+        catch (Exception ex)
+        {
+            return new ActionResponse<IEnumerable<DirectLRPVPivotDTO>>
+            {
+                WasSuccess = false,
+                Message = ex.Message
+            };
         }
     }
 }

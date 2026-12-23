@@ -118,4 +118,18 @@ public class DirectLRPVsController : GenericController<DirectLRPV>
         }
     }
 
+    [HttpGet("Pdf/Pivot")]
+    public async Task<IActionResult> GetPivotPdfAsync()
+    {
+        var response = await _modelUnitOfWork.GetPivotAsync();
+
+        if (!response.WasSuccess || response.Result == null)
+            return BadRequest(response);
+
+        var rutaPath = _env.WebRootPath;
+
+        var pdf = DirectLRPVPivotReport.DLRPVPivotPdf(response.Result.ToList(), rutaPath);
+
+        return File(pdf, "application/pdf", $"ParametrosRemuneracionDirectos_{DateTime.Now:yyyyMMddHHmmss}.pdf");
+    }
 }

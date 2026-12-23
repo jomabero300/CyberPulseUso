@@ -90,9 +90,12 @@
                                                      Spacing="5"
                                                      VerticalOptions="Center">
 
-                                    <Label Text="{Binding LaborRemunerationParameters.Name}"
+                                    <Label Text="{Binding LRP.Name, TargetNullValue='[SIN NOMBRE]'}"
                                            FontAttributes="Bold"
                                            FontSize="16" />
+                                    <!--<Label Text="{Binding LRPId, StringFormat='ParamId: {0}'}"
+                                           FontAttributes="Bold"
+                                           FontSize="16" />-->
 
                                     <Label Text="{Binding Group.Name,
                                                    StringFormat='Grupo: {0}'}"

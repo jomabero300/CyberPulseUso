@@ -12,7 +12,7 @@ public interface IChargeUnitOfWork
     Task<ActionResponse<IEnumerable<Charge>>> GetAsync();
     Task<ActionResponse<Charge>> GetAsync(int id);
     Task<ActionResponse<IEnumerable<Charge>>> GetAsync(PaginationDTO pagination);
-    Task<IEnumerable<Charge>> GetComboAsync();
+    //Task<IEnumerable<Charge>> GetComboAsync();
     Task<IEnumerable<Charge>> GetComboAsync(bool IndiEst);
 
     Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination);

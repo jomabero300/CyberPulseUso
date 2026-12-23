@@ -11,6 +11,7 @@ namespace CyberPulseUso.Frontend.Components.Pages.Lnpa.DirectLRPOVLnpa;
 public partial class DirectLRPOVForm
 {
     private List<DirectLRPOVDTO> directLRPOVDTO = new();
+    private Dictionary<int, double> originalValues = new(); // Snapshot del valor inicial por Id
     private bool loading = true;
 
     [Inject] private NavigationManager navigationManager { get; set; } = null!;
@@ -47,11 +48,16 @@ public partial class DirectLRPOVForm
         }
 
         directLRPOVDTO = responseHttp.Response ?? new();
+
+        originalValues = directLRPOVDTO.ToDictionary(x => x.Id, x => x.Value);
     }
 
 
     private async Task SaveUserAsync()
     {
+        var modifiedItems = GetModifiedItems();
+
+        bool indiEsta=modifiedItems.Count == 0?false:true;
 
         var model = directLRPOVDTO.Select(x => new DirectLRPOVDTO
         {
@@ -59,11 +65,9 @@ public partial class DirectLRPOVForm
             DLRPId=x.DLRPId,
             Value=x.Value,
             StatuId=x.StatuId,
-            DLRP=x.DLRP,
-            Statu=x.Statu,
         }).ToList();
 
-        var responseHttp = await repository.PostAsync("/api/directlrpovs/full", model);
+        var responseHttp = await repository.PostAsync($"/api/directlrpovs/full/{indiEsta}", model);
 
         if (responseHttp.Error)
         {
@@ -82,5 +86,40 @@ public partial class DirectLRPOVForm
     private void ReturnAction()
     {
         navigationManager.NavigateTo("/");
+    }
+
+
+    //private bool HasChanges()
+    //{
+    //    if (directLRPOVDTO.Count != originalValues.Count)
+    //        return true;
+
+    //    foreach (var item in directLRPOVDTO)
+    //    {
+    //        if (!originalValues.TryGetValue(item.Id, out var originalValue))
+    //            return true;
+
+    //        // Tolerancia para double (evita falsos positivos por punto flotante)
+    //        if (Math.Abs(item.Value - originalValue) > 1e-9)
+    //            return true;
+    //    }
+
+    //    return false;
+    //}
+
+    private List<DirectLRPOVDTO> GetModifiedItems()
+    {
+        return directLRPOVDTO
+            .Where(item =>
+                !originalValues.TryGetValue(item.Id, out var originalValue) ||
+                Math.Abs(item.Value - originalValue) > 1e-9)
+            .Select(item => new DirectLRPOVDTO
+            {
+                Id = item.Id,
+                DLRPId = item.Id,
+                StatuId = item.StatuId,
+                Value = item.Value
+            })
+            .ToList();
     }
 }

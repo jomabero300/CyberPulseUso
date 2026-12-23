@@ -191,8 +191,13 @@ public partial class DirectPayrollSettlementIndex
             return;
         }
 
+        var formattedDate = Uri.EscapeDataString(entity.Date.ToString("yyyy-MM-ddTHH:mm:ss"));
 
-        var responseHttp = await repository.DeleteAsync($"{baseUrl}/full/{entity.Id}");
+        var url = $"{baseUrl}/full/?chargeid={entity.ChargeId}&date={formattedDate}";
+
+        var responseHttp = await repository.DeleteAsync(url);
+
+
         if (responseHttp.Error)
         {
             if (responseHttp.HttpResponseMessage.StatusCode == HttpStatusCode.NotFound)

@@ -21,7 +21,7 @@
                     HorizontalTextAlignment="Center" />
 
                 <Label
-                    Text="Remuneración laboral"
+                    Text="Remuneración laboral trabajador"
                     FontSize="22"
                     FontAttributes="Bold"
                     HorizontalTextAlignment="Center" />

@@ -1,0 +1,12 @@
+﻿@if (facebookNewsItemDTO is null)
+{
+	<Loading />
+}
+else
+{
+	<MudDialog>
+		<DialogContent>
+			<FacebookNewsItemForm @ref="FacebookNewsItemFormRef" FacebookNewsItemDTO="facebookNewsItemDTO" OnValidSubmit="EditAsync" ReturnAction="Return" />
+		</DialogContent>
+	</MudDialog>
+}

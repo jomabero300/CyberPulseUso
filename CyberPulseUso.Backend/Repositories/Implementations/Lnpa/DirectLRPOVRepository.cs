@@ -66,23 +66,44 @@ public class DirectLRPOVRepository : GenericRepository<DirectLRPOV>, IDirectLRPO
         };
     }
 
-    public async Task<ActionResponse<DirectLRPOV>> AddAsync(DirectLRPOVDTO entity)
+    public async Task<ActionResponse<IEnumerable<DirectLRPOV>>> AddAsync(List<DirectLRPOVDTO> entity,bool indEsta)
     {
-        var model = new DirectLRPOV();
-        CopyMatchingProperties(entity, model, isUpdate: false);
-        _context.Set<DirectLRPOV>().Add(model);
         try
         {
-            await _context.SaveChangesAsync();
-            return new ActionResponse<DirectLRPOV> { WasSuccess = true, Result = model };
+            await using var transaction=await _context.Database.BeginTransactionAsync();
+
+
+            var model=entity.Select(x=>new DirectLRPOV { 
+                DLRPId=x.DLRPId,
+                StatuId=x.StatuId,
+                Value=x.Value
+            }).ToList();
+
+            if(indEsta)
+            {
+                var currentRecords = await _context.Set<DirectLRPOV>()
+                                                    .Where(x => x.StatuId == 1)
+                                                    .ExecuteUpdateAsync(setters => setters.SetProperty(x => x.StatuId, 2));
+
+                _context.Set<DirectLRPOV>().AddRange(model);
+
+                await _context.SaveChangesAsync();
+            }
+
+            await _context.Database.ExecuteSqlRawAsync("EXEC Lnpa.GenerateDirectLRPVs");
+
+            await transaction.CommitAsync();
+
+            return new ActionResponse<IEnumerable<DirectLRPOV>> { WasSuccess = true, Result = model };
         }
-        catch (DbUpdateException)
+        catch (DbUpdateException ex)
         {
-            return new ActionResponse<DirectLRPOV> { WasSuccess = false, Message = "ERR003" };
+
+            return new ActionResponse<IEnumerable<DirectLRPOV>> { WasSuccess = false, Message = "ERR003" };
         }
         catch (Exception ex)
         {
-            return new ActionResponse<DirectLRPOV> { WasSuccess = false, Message = ex.Message };
+            return new ActionResponse<IEnumerable<DirectLRPOV>> { WasSuccess = false, Message = ex.Message };
         }
     }
 

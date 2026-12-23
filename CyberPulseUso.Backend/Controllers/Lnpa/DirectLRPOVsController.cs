@@ -51,10 +51,10 @@ public class DirectLRPOVsController : GenericController<DirectLRPOV>
         return response.WasSuccess ? Ok(response.Result) : BadRequest(response.Message);
     }
 
-    [HttpPost("full")]
-    public async Task<IActionResult> PostAsync([FromBody] DirectLRPOVDTO entity)
+    [HttpPost("full/{indEsta:bool}")]
+    public async Task<IActionResult> PostAsync([FromBody] List<DirectLRPOVDTO> entity, bool indEsta)
     {
-        var response = await _modelUnitOfWork.AddAsync(entity);
+        var response = await _modelUnitOfWork.AddAsync(entity, indEsta);
         return response.WasSuccess ? Ok(response.Result) : BadRequest(response.Message);
     }
 

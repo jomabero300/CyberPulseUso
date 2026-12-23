@@ -781,11 +781,29 @@ namespace CyberPulseUso.Shared.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Direct employee compensation.
+        /// </summary>
+        public static string DirectLRPVReport {
+            get {
+                return ResourceManager.GetString("DirectLRPVReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Other concepts.
         /// </summary>
         public static string Directovcs {
             get {
                 return ResourceManager.GetString("Directovcs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Direct payrollSettlement.
+        /// </summary>
+        public static string DirectPayrollSettlement {
+            get {
+                return ResourceManager.GetString("DirectPayrollSettlement", resourceCulture);
             }
         }
         
@@ -1078,6 +1096,24 @@ namespace CyberPulseUso.Shared.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Publish.
+        /// </summary>
+        public static string FacebookNewsItem {
+            get {
+                return ResourceManager.GetString("FacebookNewsItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a URL to publish.
+        /// </summary>
+        public static string FacebookUrl {
+            get {
+                return ResourceManager.GetString("FacebookUrl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a No.
         /// </summary>
         public static string False {
@@ -1339,6 +1375,24 @@ namespace CyberPulseUso.Shared.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Labor remuneration report.
+        /// </summary>
+        public static string LaborRemunerationReport {
+            get {
+                return ResourceManager.GetString("LaborRemunerationReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Labor Remuneration Report Direc.
+        /// </summary>
+        public static string LaborRemunerationReportDirec {
+            get {
+                return ResourceManager.GetString("LaborRemunerationReportDirec", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Last name.
         /// </summary>
         public static string LastName {
@@ -1501,6 +1555,15 @@ namespace CyberPulseUso.Shared.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a New direct wages.
+        /// </summary>
+        public static string NewDirectWages {
+            get {
+                return ResourceManager.GetString("NewDirectWages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a New password.
         /// </summary>
         public static string NewPassword {
@@ -1587,6 +1650,15 @@ namespace CyberPulseUso.Shared.Resources {
         public static string OtherValues {
             get {
                 return ResourceManager.GetString("OtherValues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Parameter other.
+        /// </summary>
+        public static string ParameterOther {
+            get {
+                return ResourceManager.GetString("ParameterOther", resourceCulture);
             }
         }
         
@@ -1870,6 +1942,15 @@ namespace CyberPulseUso.Shared.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a publish.
+        /// </summary>
+        public static string Publish {
+            get {
+                return ResourceManager.GetString("Publish", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Pudget programs.
         /// </summary>
         public static string PudgetPrograms {
@@ -2019,6 +2100,15 @@ namespace CyberPulseUso.Shared.Resources {
         public static string RegularExpression {
             get {
                 return ResourceManager.GetString("RegularExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Regulatory Documents.
+        /// </summary>
+        public static string RegulatoryDocuments {
+            get {
+                return ResourceManager.GetString("RegulatoryDocuments", resourceCulture);
             }
         }
         
@@ -2833,7 +2923,7 @@ namespace CyberPulseUso.Shared.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Worker.
+        ///   Busca una cadena traducida similar a Contractor.
         /// </summary>
         public static string Work {
             get {

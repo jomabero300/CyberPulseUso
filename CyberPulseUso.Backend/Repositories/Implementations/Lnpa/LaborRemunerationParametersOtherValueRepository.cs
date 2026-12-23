@@ -95,14 +95,14 @@ public class LaborRemunerationParametersOtherValueRepository : GenericRepository
             var currentRecords = await _context
                 .Set<LaborRemunerationParametersOtherValue>()
                 .Where(x => x.StatuId == 1)
-                .ToListAsync();
+                .ExecuteUpdateAsync(setters => setters.SetProperty(x=>x.StatuId,2));
 
 
             // 2. Desactivar los registros anteriores
-            foreach (var item in currentRecords)
-            {
-                item.StatuId = 2;
-            }
+            //foreach (var item in currentRecords)
+            //{
+            //    item.StatuId = 2;
+            //}
 
             var model = entity.Select(x => new LaborRemunerationParametersOtherValue
             {

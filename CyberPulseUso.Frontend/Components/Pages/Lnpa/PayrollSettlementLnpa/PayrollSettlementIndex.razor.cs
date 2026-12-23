@@ -4,6 +4,7 @@ using CyberPulseUso.Shared.Entities.Lnpa;
 using CyberPulseUso.Shared.Resources;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Localization;
 using Microsoft.JSInterop;
 using MudBlazor;
@@ -191,9 +192,12 @@ public partial class PayrollSettlementIndex
         {
             return;
         }
+        
+        var formattedDate = Uri.EscapeDataString(entity.Date.ToString("yyyy-MM-ddTHH:mm:ss"));
 
+        var url = $"{baseUrl}/full/?chargeid={entity.ChargeId}&date={formattedDate}";
 
-        var responseHttp = await repository.DeleteAsync($"{baseUrl}/full/{entity.Id}");
+        var responseHttp = await repository.DeleteAsync(url);
         if (responseHttp.Error)
         {
             if (responseHttp.HttpResponseMessage.StatusCode == HttpStatusCode.NotFound)

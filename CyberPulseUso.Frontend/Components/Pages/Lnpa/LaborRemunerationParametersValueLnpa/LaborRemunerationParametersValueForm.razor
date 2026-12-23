@@ -18,7 +18,7 @@
 					 Value="selectedLRP"
 					 ValueChanged="LRPChanged"
 					 ToStringFunc="@(e=> e==null?null : $"{e.Name}")"
-					 For="@(() => LaborRemunerationParametersValueDTO.LaborRemunerationParameters)">
+					 For="@(() => LaborRemunerationParametersValueDTO.LRP)">
 		<ItemTemplate Context="itemContext">
 			@itemContext.Name
 		</ItemTemplate>

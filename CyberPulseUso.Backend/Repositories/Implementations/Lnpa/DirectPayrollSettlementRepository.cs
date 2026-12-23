@@ -29,14 +29,21 @@ public class DirectPayrollSettlementRepository : GenericRepository<DirectPayroll
         return new ActionResponse<DirectPayrollSettlement> { WasSuccess = true, Result = entity };
     }
 
-    public override async Task<ActionResponse<DirectPayrollSettlement>> DeleteAsync(int id)
+    public async Task<ActionResponse<DirectPayrollSettlement>> DeleteAsync(int id, DateTime date, string UserId)
     {
+        var start = new DateTime(date.Year, date.Month, date.Day, date.Hour, date.Minute, date.Second, date.Kind);
+        var end = start.AddSeconds(1);
+
         var entity = await _context.Set<DirectPayrollSettlement>().AsNoTracking()
-            .FirstOrDefaultAsync(x => x.Id == id);
+            .Where(x => x.ChargeId == id && x.UserId==UserId &&x.Date >= start && x.Date < end)
+            .ToListAsync();
+
+
         if (entity == null)
             return new ActionResponse<DirectPayrollSettlement> { WasSuccess = false, Message = "ERR001" };
 
-        _context.Set<DirectPayrollSettlement>().Remove(entity);
+        _context.Set<DirectPayrollSettlement>().RemoveRange(entity);
+
         try
         {
             await _context.SaveChangesAsync();
@@ -220,7 +227,22 @@ public class DirectPayrollSettlementRepository : GenericRepository<DirectPayroll
            }
        ).ToListAsync();
 
-        var list= resultado.Select(x=>new DirectPayrollSettlementDTO { 
+        var resultadoResto = await _context.Set<DirectPayrollConcept>().AsNoTracking().Where(x => x.DLRPId == null)
+            .Select(x=>new 
+            { 
+                x.Id,
+                x.Name,
+                Value = 0d
+            })
+            .ToListAsync();
+
+        var unionOrdenada = resultado
+                            .Concat(resultadoResto)
+                            .OrderBy(x => x.Id)
+                            .DistinctBy(x => x.Id)
+                            .ToList();
+
+        var list= unionOrdenada.Select(x=>new DirectPayrollSettlementDTO { 
             Id= 0,
             Date= date,
             UserId= UserId,
@@ -233,6 +255,61 @@ public class DirectPayrollSettlementRepository : GenericRepository<DirectPayroll
             DeductedValue=0,
             StatuId=1
         }).ToList();
+
+        // 1. Sumar el UnitValue de los conceptos 1 y 2
+        //double valorTotal = list
+        //    .Where(x => x.DirectPayrollConceptId == 1 || x.DirectPayrollConceptId == 2)
+        //    .Sum(x => x.UnitValue);
+        //var concept5 = list.FirstOrDefault(x => x.DirectPayrollConceptId == 5);
+        //if (concept5 != null)
+        //{
+        //    // Usamos sufijos 'm' si UnitValue es de tipo decimal para evitar divisiones de enteros/dobles
+        //    concept5.UnitValue = (valorTotal) / (7 * 0.75);
+        //}
+
+        /*Valores por defectos 
+        Retención En La Fuente (Verf Desprendible)
+        Aporte Salud 4 % (Ley)
+        Aporte Pension 4 % (Ley)
+        Descuento Cuota Sindical 2 %
+        Descuento Solidaridad 2 % */
+
+        var concept19 = list.FirstOrDefault(x => x.DirectPayrollConceptId == 19);
+
+        if (concept19 != null)
+        {
+            concept19.Amount = 2;
+        }
+
+        var concept20 = list.FirstOrDefault(x => x.DirectPayrollConceptId == 20);
+
+        if (concept20 != null)
+        {
+            // Usamos sufijos 'm' si UnitValue es de tipo decimal para evitar divisiones de enteros/dobles
+            concept20.Amount = 4;
+        }
+        var concept21 = list.FirstOrDefault(x => x.DirectPayrollConceptId == 21);
+
+        if (concept21 != null)
+        {
+            // Usamos sufijos 'm' si UnitValue es de tipo decimal para evitar divisiones de enteros/dobles
+            concept21.Amount = 4;
+        }
+        var concept22 = list.FirstOrDefault(x => x.DirectPayrollConceptId == 22);
+
+        if (concept22 != null)
+        {
+            // Usamos sufijos 'm' si UnitValue es de tipo decimal para evitar divisiones de enteros/dobles
+            concept22.Amount = 2;
+        }
+        var concept23 = list.FirstOrDefault(x => x.DirectPayrollConceptId == 23);
+
+        if (concept23 != null)
+        {
+            // Usamos sufijos 'm' si UnitValue es de tipo decimal para evitar divisiones de enteros/dobles
+            concept23.Amount = 2;
+        }
+
 
         return new ActionResponse<IEnumerable<DirectPayrollSettlementDTO>>
         {

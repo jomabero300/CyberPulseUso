@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:CyberPulseUso.Mobile.Views"
+    x:Name="RootShell"
     FlyoutBehavior="Flyout"
     FlyoutBackgroundColor="#F8FAFC"
     FlyoutWidth="290"
@@ -88,7 +89,62 @@
             </Grid>
         </Grid>
     </Shell.FlyoutHeader>
+    
+    
+    <Shell.FlyoutContent>
+        <CollectionView
+        ItemsSource="{Binding FlyoutGroups, Source={x:Reference RootShell}}"
+        IsGrouped="True"
+        SelectionMode="Single"
+        SelectionChanged="OnFlyoutSelectionChanged">
 
+            <!-- Encabezado de cada grupo -->
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate>
+                    <Grid Padding="18,15,18,8"
+                      RowDefinitions="Auto,1">
+
+                        <Label
+                        Text="{Binding Title}"
+                        FontSize="11"
+                        FontAttributes="Bold"
+                        CharacterSpacing="1.2"
+                        TextColor="#64748B"/>
+
+                        <BoxView
+                        Grid.Row="1"
+                        Margin="0,9,0,0"
+                        BackgroundColor="#CBD5E1"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+
+            <!-- Opciones del menú -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="18,11"
+                      ColumnDefinitions="28,*"
+                      ColumnSpacing="12">
+
+                        <Image
+                        Source="{Binding Icon}"
+                        WidthRequest="21"
+                        HeightRequest="21"
+                        VerticalOptions="Center"/>
+
+                        <Label
+                        Grid.Column="1"
+                        Text="{Binding Title}"
+                        FontSize="14"
+                        TextColor="#1E293B"
+                        VerticalOptions="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+    </Shell.FlyoutContent>
+    
     <Shell.FlyoutFooter>
         <Grid Padding="20,12">
             <Button

@@ -22,7 +22,7 @@ public class DirectLRPOVUnitOfWork : GenericUnitOfWork<DirectLRPOV>, IDirectLRPO
     public override Task<ActionResponse<DirectLRPOV>> GetAsync(int id) => _repository.GetAsync(id);
     public override Task<ActionResponse<IEnumerable<DirectLRPOV>>> GetAsync(PaginationDTO pagination) => _repository.GetAsync(pagination);
     public override Task<ActionResponse<DirectLRPOV>> DeleteAsync(int id) => _repository.DeleteAsync(id);
-    public Task<ActionResponse<DirectLRPOV>> AddAsync(DirectLRPOVDTO entity) => _repository.AddAsync(entity);
+    public Task<ActionResponse<IEnumerable<DirectLRPOV>>> AddAsync(List<DirectLRPOVDTO> entity, bool indEsta) => _repository.AddAsync(entity,indEsta);
     public Task<IEnumerable<DirectLRPOV>> GetComboAsync() => _repository.GetComboAsync();
     public Task<ActionResponse<int>> GetTotalRecordsAsync(PaginationDTO pagination) => _repository.GetTotalRecordsAsync(pagination);
     public Task<ActionResponse<DirectLRPOV>> UpdateAsync(DirectLRPOVDTO entity) => _repository.UpdateAsync(entity);

@@ -922,7 +922,7 @@
     <value>Administrador Soporte</value>
   </data>
   <data name="Work" xml:space="preserve">
-    <value>Trabajador</value>
+    <value>Contratista</value>
   </data>
   <data name="True" xml:space="preserve">
     <value>Si</value>
@@ -1012,7 +1012,7 @@
     <value>Permanecer conectado</value>
   </data>
   <data name="laborremunerationparametersothervalues" xml:space="preserve">
-    <value>Parametros</value>
+    <value>Parámetros</value>
   </data>
   <data name="Users" xml:space="preserve">
     <value>Usuarios</value>
@@ -1024,7 +1024,7 @@
     <value>Remuneración</value>
   </data>
   <data name="LaborRemunerationParametersValues" xml:space="preserve">
-    <value>Remuneraciones Valor</value>
+    <value>Remuneraciones Valores</value>
   </data>
   <data name="ChargeType" xml:space="preserve">
     <value>Tipo de Cargo</value>
@@ -1058,5 +1058,35 @@
   </data>
   <data name="OtherValues" xml:space="preserve">
     <value>Otros Valores</value>
+  </data>
+  <data name="FacebookUrl" xml:space="preserve">
+    <value>URL a publicar</value>
+  </data>
+  <data name="DirectPayrollSettlement" xml:space="preserve">
+    <value>Liquidación directa</value>
+  </data>
+  <data name="LaborRemunerationReport" xml:space="preserve">
+    <value>Remuneración laboral Trabajador</value>
+  </data>
+  <data name="RegulatoryDocuments" xml:space="preserve">
+    <value>Documentos normativos</value>
+  </data>
+  <data name="LaborRemunerationReportDirec" xml:space="preserve">
+    <value>Remuneración laboral Directos</value>
+  </data>
+  <data name="DirectLRPVReport" xml:space="preserve">
+    <value>Remuneración laboral directos</value>
+  </data>
+  <data name="ParameterOther" xml:space="preserve">
+    <value>Parámetros otros</value>
+  </data>
+  <data name="NewDirectWages" xml:space="preserve">
+    <value>Nuevos salarios directos</value>
+  </data>
+  <data name="Publish" xml:space="preserve">
+    <value>Publicidad</value>
+  </data>
+  <data name="FacebookNewsItem" xml:space="preserve">
+    <value>Publicida</value>
   </data>
 </root>

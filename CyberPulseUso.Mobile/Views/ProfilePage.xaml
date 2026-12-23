@@ -25,13 +25,13 @@
                 HorizontalOptions="Center"
                 Spacing="20">
 
-                    <Button
-                        Text="Galería"
-                        Command="{Binding SelectImageCommand}" />
+                <Button
+                    Text="Galería"
+                    Command="{Binding SelectImageCommand}" />
 
-                    <Button
-                        Text="Cámara"
-                        Command="{Binding TakePhotoCommand}" />
+                <Button
+                    Text="Cámara"
+                    Command="{Binding TakePhotoCommand}" />
 
             </HorizontalStackLayout>
 
@@ -68,8 +68,8 @@
 
                     <VerticalStackLayout>
                         <SearchBar
-                        Placeholder="Buscar país..."
-                        Text="{Binding CountryFilter}" />
+                            Placeholder="Buscar país..."
+                            Text="{Binding CountryFilter}" />
 
                         <CollectionView
                             ItemsSource="{Binding FilteredCountries}"
@@ -80,8 +80,8 @@
                             <CollectionView.ItemTemplate>
                                 <DataTemplate>
                                     <Label
-                            Text="{Binding Name}"
-                            Padding="10" />
+                                        Text="{Binding Name}"
+                                        Padding="10" />
                                 </DataTemplate>
                             </CollectionView.ItemTemplate>
                         </CollectionView>
@@ -89,17 +89,77 @@
                 </Border>
             </VerticalStackLayout>
 
+            <!-- ROL (UserType) -->
+            <Label Text="Rol" />
 
+            <VerticalStackLayout Spacing="3">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                    <Button
+                        Text="{Binding RoleDisplay}"
+                        Command="{Binding ToggleRoleListCommand}"
+                        BackgroundColor="#EEEEEE"
+                        TextColor="Black"
+                        HorizontalOptions="Fill" />
 
+                    <Button
+                        Grid.Column="1"
+                        Text="✕"
+                        Command="{Binding ClearRoleCommand}"
+                        BackgroundColor="#EEEEEE"
+                        TextColor="Black"
+                        WidthRequest="44"
+                        SemanticProperties.Description="Limpiar rol" />
+                </Grid>
+
+                <Border
+                    IsVisible="{Binding IsRoleListVisible}"
+                    Stroke="#CCCCCC"
+                    Padding="5">
+
+                    <VerticalStackLayout>
+                        <SearchBar
+                            Placeholder="Buscar rol..."
+                            Text="{Binding RoleFilter}" />
+
+                        <CollectionView
+                            ItemsSource="{Binding FilteredRoles}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedRole}"
+                            HeightRequest="120">
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Label
+                                        Text="{Binding DisplayName}"
+                                        Padding="10" />
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- CARGO (Charge) -->
             <Label Text="Cargo" />
 
             <VerticalStackLayout Spacing="3">
-                <Button
-                    Text="{Binding ChargeDisplay}"
-                    Command="{Binding ToggleChargeListCommand}"
-                    BackgroundColor="#EEEEEE"
-                    TextColor="Black"
-                    HorizontalOptions="Fill" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                    <Button
+                        Text="{Binding ChargeDisplay}"
+                        Command="{Binding ToggleChargeListCommand}"
+                        BackgroundColor="#EEEEEE"
+                        TextColor="Black"
+                        HorizontalOptions="Fill" />
+
+                    <Button
+                        Grid.Column="1"
+                        Text="✕"
+                        Command="{Binding ClearChargeCommand}"
+                        BackgroundColor="#EEEEEE"
+                        TextColor="Black"
+                        WidthRequest="44"
+                        SemanticProperties.Description="Limpiar cargo" />
+                </Grid>
 
                 <Border
                     IsVisible="{Binding IsChargeListVisible}"
@@ -120,8 +180,8 @@
                             <CollectionView.ItemTemplate>
                                 <DataTemplate>
                                     <Label
-                            Text="{Binding Name}"
-                            Padding="10" />
+                                        Text="{Binding Name}"
+                                        Padding="10" />
                                 </DataTemplate>
                             </CollectionView.ItemTemplate>
                         </CollectionView>
@@ -129,17 +189,30 @@
                 </Border>
             </VerticalStackLayout>
 
+            <!-- GRUPO DIRECTO (DirectGroup) - solo visible si Rol es Dire -->
+            <VerticalStackLayout
+                Spacing="3"
+                IsVisible="{Binding IsDirectorRole}">
 
-            <VerticalStackLayout Spacing="3"
-                                 IsVisible="{Binding IsDirectorRole}">
                 <Label Text="Grupo directo" />
 
-                <Button
-                    Text="{Binding DirectGroupDisplay}"
-                    Command="{Binding ToggleDirectGroupListCommand}"
-                    BackgroundColor="#EEEEEE"
-                    TextColor="Black"
-                    HorizontalOptions="Fill" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                    <Button
+                        Text="{Binding DirectGroupDisplay}"
+                        Command="{Binding ToggleDirectGroupListCommand}"
+                        BackgroundColor="#EEEEEE"
+                        TextColor="Black"
+                        HorizontalOptions="Fill" />
+
+                    <Button
+                        Grid.Column="1"
+                        Text="✕"
+                        Command="{Binding ClearDirectGroupCommand}"
+                        BackgroundColor="#EEEEEE"
+                        TextColor="Black"
+                        WidthRequest="44"
+                        SemanticProperties.Description="Limpiar grupo directo" />
+                </Grid>
 
                 <Border
                     IsVisible="{Binding IsDirectGroupListVisible}"
@@ -168,10 +241,6 @@
                     </VerticalStackLayout>
                 </Border>
             </VerticalStackLayout>
-
-            <ActivityIndicator
-                IsRunning="{Binding IsBusy}"
-                IsVisible="{Binding IsBusy}" />
 
             <ActivityIndicator
                 IsRunning="{Binding IsBusy}"

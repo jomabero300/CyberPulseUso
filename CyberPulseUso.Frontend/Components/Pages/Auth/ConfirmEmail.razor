@@ -1,13 +1,13 @@
 @page "/api/accounts/ConfirmEmail"
-<MudPaper Class="confirmation-container p-4 shadow-sm">
-    <MudGrid>
+<MudPaper Class="confirmation-container mt-4 ml-4 p-4 pb-6 shadow-sm">
+    <MudGrid Class="pl-4">
         <MudItem xs="12" Class="text-center mb-4">
             <MudText Typo="Typo.h3">@Localizer["ConfirmEmail"]</MudText>
         </MudItem>
         <MudItem xs="12" Class="text-center mb-4">
             <MudText Typo="Typo.body1">@Localizer["ConfirmEmailMessage"]</MudText>
         </MudItem>
-        <MudItem xs="12" Class="text-center">
+        <MudItem xs="12" Class="text-center mb-4">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="ConfirmAccountAsync">@Localizer["ConfirmEmail"]</MudButton>
         </MudItem>
     </MudGrid>

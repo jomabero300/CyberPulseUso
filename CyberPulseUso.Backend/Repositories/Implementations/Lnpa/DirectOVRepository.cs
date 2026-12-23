@@ -19,6 +19,12 @@ public class DirectOVRepository : GenericRepository<DirectOV>, IDirectOVReposito
         _context = context;
     }
 
+    public override async Task<ActionResponse<IEnumerable<DirectOV>>> GetAsync()
+    {
+        var entity = await _context.Set<DirectOV>().Include(x => x.DirectOVC).Include(x => x.Statu).Where(x=>x.StatuId==1).ToListAsync();
+
+        return new ActionResponse<IEnumerable<DirectOV>> { WasSuccess = true, Result = entity.OrderBy(x => x.Id).ToList() };
+    }
     public override async Task<ActionResponse<DirectOV>> GetAsync(int id)
     {
         var entity = await _context.Set<DirectOV>().AsNoTracking()
@@ -51,7 +57,7 @@ public class DirectOVRepository : GenericRepository<DirectOV>, IDirectOVReposito
     {
         IQueryable<DirectOV> query = _context.Set<DirectOV>().AsNoTracking();
         query = query.Include(x => x.Statu);
-                // El modelo no tiene una propiedad string 'Name'; se conserva el filtro recibido
+        // El modelo no tiene una propiedad string 'Name'; se conserva el filtro recibido
         // en PaginationDTO, pero no se aplica un filtro específico del modelo.
         query = query.OrderBy(x => x.Id);
         return new ActionResponse<IEnumerable<DirectOV>>
@@ -59,6 +65,42 @@ public class DirectOVRepository : GenericRepository<DirectOV>, IDirectOVReposito
             WasSuccess = true,
             Result = await query.Paginate(pagination).ToListAsync()
         };
+    }
+
+    public async Task<ActionResponse<IEnumerable<DirectOV>>> AddAsync(List<DirectOVDTO> entity)
+    {
+        var model = entity.Select(x => new DirectOV
+        {
+            DirectOVCId = x.DirectOVCId,
+            Value = x.Value,
+            StatuId = x.StatuId
+        }).ToList();
+
+        try
+        {
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+
+            var currentRecords = await _context.Set<DirectOV>()
+                                                .Where(x => x.StatuId == 1)
+                                                .ExecuteUpdateAsync(settes => settes.SetProperty(x => x.StatuId, 2));
+
+            _context.Set<DirectOV>().AddRange(model);
+
+            await _context.SaveChangesAsync();
+
+            await transaction.CommitAsync();
+
+            return new ActionResponse<IEnumerable<DirectOV>> { WasSuccess = true, Result = model };
+        }
+        catch (DbUpdateException ex)
+        {
+
+            return new ActionResponse<IEnumerable<DirectOV>> { WasSuccess = false, Message = "ERR003" };
+        }
+        catch (Exception ex)
+        {
+            return new ActionResponse<IEnumerable<DirectOV>> { WasSuccess = false, Message = ex.Message };
+        }
     }
 
     public async Task<ActionResponse<DirectOV>> AddAsync(DirectOVDTO entity)
@@ -91,7 +133,7 @@ public class DirectOVRepository : GenericRepository<DirectOV>, IDirectOVReposito
     {
         IQueryable<DirectOV> query = _context.Set<DirectOV>().AsNoTracking();
         query = query.Include(x => x.Statu);
-                // El modelo no tiene una propiedad string 'Name'; se conserva el filtro recibido
+        // El modelo no tiene una propiedad string 'Name'; se conserva el filtro recibido
         // en PaginationDTO, pero no se aplica un filtro específico del modelo.
         var totalRecords = await query.CountAsync();
         return new ActionResponse<int> { WasSuccess = true, Result = totalRecords };

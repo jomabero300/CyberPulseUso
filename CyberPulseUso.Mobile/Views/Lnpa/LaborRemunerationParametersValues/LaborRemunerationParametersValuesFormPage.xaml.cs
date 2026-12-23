@@ -187,7 +187,7 @@ public partial class LaborRemunerationParametersValuesFormPage : ContentPage
             {
                 Id = _id ?? 0,
                 LRPId = parameter.Id,
-                LaborRemunerationParameters = parameter,
+                LRP = parameter,
                 GroupId = group.Id,
                 Group = group,
                 Date = DtpDate.Date ?? DateTime.Today,

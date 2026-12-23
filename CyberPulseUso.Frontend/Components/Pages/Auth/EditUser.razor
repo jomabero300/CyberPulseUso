@@ -6,9 +6,9 @@
 }
 else
 {
-    <MudCard Class="p-4">
+    <MudCard Class="p-4 mt-5">
         <MudItem>
-            <MudText Typo="Typo.h5">@Localizer["EditUserProfile"]</MudText>
+            <MudText Typo="Typo.h5" class="ms-4 mt-4">@Localizer["EditUserProfile"]</MudText>
         </MudItem>
         <EditForm Model="user" OnValidSubmit="SaveUserAsync">
             <DataAnnotationsValidator />
@@ -28,13 +28,26 @@ else
                                       For="@(() => user.PhoneNumber)"
                                       InputType="InputType.Telephone" />
 
+                        <MudSelect T="UserType?"
+                                   Value="_tipoSeleccionado"
+                                   ValueChanged="OnTipoChanged"
+                                   Label="Tipo"
+                                   Placeholder="--Seleccionar un Rol--"
+                                   Clearable="true">
+                            @foreach (UserType tipo in TiposVisibles())
+                            {
+                                <MudSelectItem T="UserType?" Value="@((UserType?)tipo)">@tipo.GetDisplayName()</MudSelectItem>
+                            }
+                        </MudSelect>
+
                         <MudAutocomplete T="Charge"
-                                            Label=@Localizer["Charge"]
-                                            Placeholder=@Localizer["SelectACharge"]
-                                            SearchFunc="SearchCharges"
-                                            Value="selectedCharge"
-                                            ValueChanged="ChargeChanged"
-                                            ToStringFunc="@(e=> e==null?null : $"{e.Name}")">
+                                         Label=@Localizer["Charge"]
+                                         Placeholder=@Localizer["SelectACharge"]
+                                         SearchFunc="SearchCharges"
+                                         Clearable="true"
+                                         Value="selectedCharge"
+                                         ValueChanged="ChargeChanged"
+                                         ToStringFunc="@(e=> e==null?null : $"{e.Name}")">
                             <ItemTemplate Context="itemContext">
                                 @itemContext.Name
                             </ItemTemplate>
@@ -47,6 +60,7 @@ else
                                                 Placeholder=@Localizer["SelectAGroup"]
                                                 SearchFunc="SearchDirectGroups"
                                                 Value="selectedDirectGroup"
+                                                Clearable="true"
                                                 ValueChanged="DirectGroupChanged"
                                                 ToStringFunc="@(e=> e==null?null : $"{e.Name}   {e.Description}")">
                                 <ItemTemplate Context="itemContext">
@@ -76,7 +90,7 @@ else
                         <InputImg Label=@Localizer["Image"] ImageSelected="ImageSelected" ImageURL="@imageUrl" />
                     </MudItem>
                 </MudItem>
-                <MudGrid Justify="Justify.Center" Class="mt-4">
+                <MudGrid Justify="Justify.Center" Class="mt-4 mb-4">
                     <MudItem>
                         <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Check" Color="Color.Primary" OnClick="SaveUserAsync">
                             @Localizer["SaveChanges"]

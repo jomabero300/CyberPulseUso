@@ -13,7 +13,7 @@ using CyberPulseUso.Mobile.Views.Lnpa.Charges;
 using CyberPulseUso.Mobile.Views.Lnpa.Conventions;
 using CyberPulseUso.Mobile.Views.Lnpa.ConventionValues;
 using CyberPulseUso.Mobile.Views.Lnpa.DirectGroups;
-using CyberPulseUso.Mobile.Views.Lnpa.DirectPayrollSettlements;
+using CyberPulseUso.Mobile.Views.Lnpa.DirectPayrollSettlementNs;
 using CyberPulseUso.Mobile.Views.Lnpa.Groups;
 using CyberPulseUso.Mobile.Views.Lnpa.LaborRemunerationParameter;
 using CyberPulseUso.Mobile.Views.Lnpa.LaborRemunerationParametersValues;
@@ -133,8 +133,18 @@ public static class MauiProgram
         builder.Services.AddTransient<DirectGroupsViewModel>();
         builder.Services.AddTransient<DirectGroupsPage>();
 
-        builder.Services.AddTransient<DirectPayrollSettlementsViewModel>();
-        builder.Services.AddTransient<DirectPayrollSettlementPage>();
+        //builder.Services.AddTransient<DirectPayrollSettlementsViewModel>();
+        //builder.Services.AddTransient<DirectPayrollSettlementPage>();
+
+        builder.Services.AddTransient<DirectPayrollSettlementViewModel>();
+        builder.Services.AddTransient<DirectPayrollSettlementListPage>();
+
+        builder.Services.AddTransient<FacebookNewsViewModel>();
+        builder.Services.AddTransient<HomePage>();
+
+
+        builder.Services.AddTransient<DirectLRPVReportViewModel>();
+        builder.Services.AddTransient<DirectLRPVReportPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

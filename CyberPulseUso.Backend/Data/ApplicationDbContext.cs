@@ -41,6 +41,7 @@ public class ApplicationDbContext : IdentityDbContext<User>
     public DbSet<PayrollConcept> PayrollConcepts { get; set; }
     public DbSet<PayrollSettlement> PayrollSettlements { get; set; }
     public DbSet<LaborRemunerationParametersOtherValue> LaborRemunerationParametersOtherValues { get; set; }
+    public DbSet<FacebookNewsItem> FacebookNewsItems { get; set; }
 
 
     protected override void OnModelCreating(ModelBuilder builder)

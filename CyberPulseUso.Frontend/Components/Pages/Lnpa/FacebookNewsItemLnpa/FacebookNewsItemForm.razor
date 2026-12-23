@@ -1,0 +1,32 @@
+﻿<NavigationLock OnBeforeInternalNavigation="OnBeforeInternalNavigation" />
+
+<EditForm EditContext="editContext" OnValidSubmit="OnValidSubmit">
+
+	<DataAnnotationsValidator />
+
+	<MudTextField Label="@Localizer["Name"]"
+				  @bind-Value="@FacebookNewsItemDTO.Title"
+				  For="@(() => FacebookNewsItemDTO.Title)"
+				  class="mb-3" />
+
+	<MudTextField Label="@Localizer["FacebookUrl"]"
+				  @bind-Value="@FacebookNewsItemDTO.FacebookUrl"
+				  For="@(() => FacebookNewsItemDTO.FacebookUrl)"
+				  class="mb-3" />
+
+	<MudButton Variant="Variant.Outlined"
+			   class="mt-5"
+			   StartIcon="@Icons.Material.Filled.ArrowBack"
+			   Color="Color.Info"
+			   OnClick="ReturnAction">
+		@Localizer["Return"]
+	</MudButton>
+
+	<MudButton Variant="Variant.Outlined"
+  			   class="mt-5"
+			   StartIcon="@Icons.Material.Filled.Check"
+			   Color="Color.Primary"
+			   ButtonType="ButtonType.Submit">
+		@Localizer["SaveChanges"]
+	</MudButton>
+</EditForm>
