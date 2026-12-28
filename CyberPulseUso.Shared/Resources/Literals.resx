@@ -1069,4 +1069,13 @@
   <data name="FacebookNewsItem" xml:space="preserve">
     <value>Publish</value>
   </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="CreatedAt" xml:space="preserve">
+    <value>Created At</value>
+  </data>
 </root>

@@ -275,6 +275,47 @@ namespace CyberPulseUso.Backend.Data.Migrations
                     b.ToTable("Status", "Gene");
                 });
 
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Gene.SupportRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.Property<int>("StatuId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StatuId");
+
+                    b.ToTable("SupportRequests", "Admi");
+                });
+
             modelBuilder.Entity("CyberPulseUso.Shared.Entities.Gene.User", b =>
                 {
                     b.Property<string>("Id")
@@ -1282,6 +1323,17 @@ namespace CyberPulseUso.Backend.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Country");
+                });
+
+            modelBuilder.Entity("CyberPulseUso.Shared.Entities.Gene.SupportRequest", b =>
+                {
+                    b.HasOne("CyberPulseUso.Shared.Entities.Gene.Statu", "Statu")
+                        .WithMany()
+                        .HasForeignKey("StatuId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Statu");
                 });
 
             modelBuilder.Entity("CyberPulseUso.Shared.Entities.Gene.User", b =>

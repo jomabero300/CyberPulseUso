@@ -6,7 +6,7 @@
 }
 else
 {
-    <MudCard Class="p-2">
+    <MudCard Class="p-4 mt-4">
         <MudItem>
             <MudText Typo="Typo.h5">@titleLabel</MudText>
         </MudItem>
@@ -64,26 +64,7 @@ else
                             </ItemTemplate>
                         </MudAutocomplete>
 
-                        @* <MudSelect T="UserType" @bind-Value="@userDTO.UserType" Placeholder="--Seleccionar un Rol--" Label="Tipo" Clearable="true">
-                            @foreach (UserType tipo in TiposVisibles())
-                            {
-                                //<MudSelectItem Value="@tipo">@tipo.GetDisplayName()</MudSelectItem>
-                                <MudSelectItem T="UserType?" Value="@((UserType?)tipo)">@tipo.GetDisplayName()</MudSelectItem>
-                            }
-                        </MudSelect> *@
-@* 
-                        <MudSelect T="UserType?"
-                                   Value="_tipoSeleccionado"
-                                   ValueChanged="@(val => { _tipoSeleccionado = val; if (val.HasValue) userDTO.UserType = val.Value; })"
-                                   Label="Tipo"
-                                   Placeholder="--Seleccionar un Rol--"
-                                   Clearable="true">
-                            @foreach (UserType tipo in TiposVisibles())
-                            {
-                                <MudSelectItem T="UserType?" Value="@((UserType?)tipo)">@tipo.GetDisplayName()</MudSelectItem>
-                            }
-                        </MudSelect>
- *@
+
                     </MudCardContent>
                     <MudItem xs="12" sm="6">
                         <InputImg Label=@Localizer["Image"] ImageSelected="ImageSelected" ImageURL="@imageUrl" />

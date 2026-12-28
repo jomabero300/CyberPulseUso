@@ -1,0 +1,49 @@
+﻿@page "/soporte"
+
+<MudCard Class="p-4 mt-5">
+    <MudItem>
+        <MudText Typo="Typo.h5">Contactenos</MudText>
+    </MudItem>
+    <EditForm Model="SupportRequestDTO">
+        <DataAnnotationsValidator />
+        <MudGrid>
+            <MudItem xs="12" sm="6">
+                <MudCardContent>
+                    <MudTextField Label="@Localizer["Name"]" 
+                                    @bind-Value="@SupportRequestDTO!.Name" 
+                                    For="@(() => SupportRequestDTO!.Name)" 
+                                    Variant="Variant.Outlined" 
+                                    Class="mb-3" />
+
+                    <MudTextField Label="@Localizer["Email"]" 
+                                    @bind-Value="@SupportRequestDTO.Email" 
+                                    For="@(() => SupportRequestDTO.Email)" 
+                                    Variant="Variant.Outlined" 
+                                    Class="mb-3" />
+
+                    <MudTextField Label="@Localizer["Subject"]"
+                                  @bind-Value="@SupportRequestDTO.Subject"
+                                  For="@(() => SupportRequestDTO.Subject)"
+                                    Variant="Variant.Outlined" 
+
+                                    Class="mb-3" />
+                    <MudTextField Label="@Localizer["Message"]"
+                                  @bind-Value="@SupportRequestDTO.Message"
+                                  For="@(() => SupportRequestDTO.Message)"
+                                    Variant="Variant.Outlined" 
+                                    Class="mb-3" />
+                </MudCardContent>
+            </MudItem>
+        </MudGrid>
+
+        <MudStack Class="mb-2" Row="true">
+            <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.ArrowBack" Color="Color.Info" OnClick="ReturnAction" Class="ms-8">
+                @Localizer["Return"]
+            </MudButton>
+            <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Check" Color="Color.Primary" OnClick="CreateUserAsync">
+                @Localizer["SaveChanges"]
+            </MudButton>
+        </MudStack>
+
+    </EditForm>
+</MudCard>

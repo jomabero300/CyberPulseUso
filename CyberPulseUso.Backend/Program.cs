@@ -148,6 +148,9 @@ builder.Services.AddScoped<IDirectLRPOVRepository, DirectLRPOVRepository>();
 builder.Services.AddScoped<IDirectLRPOVUnitOfWork, DirectLRPOVUnitOfWork>(); 
         builder.Services.AddScoped<IFacebookNewsItemRepository, FacebookNewsItemRepository>();
         builder.Services.AddScoped<IFacebookNewsItemUnitOfWork, FacebookNewsItemUnitOfWork>(); 
+        builder.Services.AddScoped<ISupportRequestRepository, SupportRequestRepository>();
+        builder.Services.AddScoped<ISupportRequestUnitOfWork, SupportRequestUnitOfWork>(); 
+
 
 
 builder.Services.AddScoped<IMailHelper, MailHelper>();

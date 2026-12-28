@@ -18,6 +18,7 @@ public class ApplicationDbContext : IdentityDbContext<User>
     public DbSet<RefreshToken> RefreshTokens { get; set; }
     public DbSet<State> States { get; set; }
     public DbSet<Statu> Status { get; set; }
+
     public DbSet<LogAuditoria> LogAuditorias { get; set; }
     public DbSet<Category> Categories { get; set; }
     public DbSet<Charge> Charges { get; set; }
@@ -42,6 +43,7 @@ public class ApplicationDbContext : IdentityDbContext<User>
     public DbSet<PayrollSettlement> PayrollSettlements { get; set; }
     public DbSet<LaborRemunerationParametersOtherValue> LaborRemunerationParametersOtherValues { get; set; }
     public DbSet<FacebookNewsItem> FacebookNewsItems { get; set; }
+    public DbSet<SupportRequest> SupportRequests { get; set; }
 
 
     protected override void OnModelCreating(ModelBuilder builder)

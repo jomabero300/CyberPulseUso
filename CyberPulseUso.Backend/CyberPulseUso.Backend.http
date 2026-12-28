@@ -43,3 +43,7 @@ Content-Type: application/json
 POST {{CyberPulseUso.Backend_HostAddress}}/api/accounts/Logout
 
 ###
+
+GET {{CyberPulseUso.Backend_HostAddress}}/api/supportrequests/Combo
+
+###
